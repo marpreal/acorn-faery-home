@@ -8,13 +8,20 @@ import {
   PlayIcon,
   XMarkIcon,
 } from "@heroicons/react/24/solid";
+import axios from "axios";
+import { API_URL } from "../../../api";
+import { usePassword } from "../../Password/PasswordContext";
 import { randomOther, useAudioPlayer } from "../AudioPlayerContext";
 import { tracks as houseTracks } from "../Tracks/tracks";
 import { Bees, HoneyJar, JarIcon } from "./HoneyJar";
 import albums from "./bandcamp.json";
+import library from "./library.json";
 import "./HoneyPod.css";
 
 const songs = albums.flatMap((album) => album.tracks.map((track) => ({ ...track, album })));
+
+// Songs kept in the private storage, which play without Bandcamp's player
+const privateSongs = new Set(library);
 
 const artUrl = (album) => `https://f4.bcbits.com/img/a${album.art}_3.jpg`;
 
@@ -81,15 +88,19 @@ const HoneyPod = ({ isOpen, onClose }) => {
   // Screens visited, so Menu goes back one at a time like on an iPod
   const [screens, setScreens] = useState([{ name: "menu" }]);
   const [search, setSearch] = useState("");
-  // Bandcamp song loaded in the official player, or null for the house songs
+  const { isAuthenticated, showPasswordPrompt } = usePassword();
+  // Song from the collection, or null for the house songs. Its source is
+  // "bandcamp" (official player), "private" or "loading".
   const [song, setSong] = useState(null);
   const listRef = useRef(null);
+  const moveRef = useRef(null);
+  const lastRequest = useRef(0);
   const screen = screens[screens.length - 1];
 
   // Only one of the two players should sound at a time
   useEffect(() => {
-    if (isPlaying) setSong(null);
-  }, [isPlaying]);
+    if (isPlaying && !player.guest) setSong(null);
+  }, [isPlaying, player.guest]);
 
   useEffect(() => {
     listRef.current?.scrollTo(0, 0);
@@ -114,12 +125,39 @@ const HoneyPod = ({ isOpen, onClose }) => {
     setScreens((previous) => (previous.length > 1 ? previous.slice(0, -1) : previous));
   };
 
-  const playSong = (next) => {
+  const playSong = async (next) => {
+    const request = ++lastRequest.current;
+    const isLatest = () => request === lastRequest.current;
+    const useBandcamp = () => {
+      if (!isLatest()) return;
+      pauseMusic();
+      player.leaveGuest();
+      setSong({ ...next, source: "bandcamp" });
+    };
+
     pauseMusic();
-    setSong(next);
     showPlaying();
+    if (!isAuthenticated || !privateSongs.has(next.id)) {
+      useBandcamp();
+      return;
+    }
+    setSong({ ...next, source: "loading" });
+    try {
+      const { data } = await axios.get(`${API_URL}/music/${next.id}`);
+      if (!isLatest()) return;
+      setSong({ ...next, source: "private" });
+      player.playGuest({
+        src: data.url,
+        name: next.title,
+        move: (direction) => moveRef.current(direction),
+        fail: useBandcamp,
+      });
+    } catch {
+      useBandcamp();
+    }
   };
   const playHouse = (index) => {
+    lastRequest.current += 1;
     setSong(null);
     player.playTrack(index);
     showPlaying();
@@ -142,6 +180,8 @@ const HoneyPod = ({ isOpen, onClose }) => {
       ]
     );
   };
+
+  moveRef.current = move;
 
   const surprise = () => {
     if (!isShuffled) toggleShuffle();
@@ -198,7 +238,17 @@ const HoneyPod = ({ isOpen, onClose }) => {
 
           {/* Kept mounted on every screen so the music does not stop */}
           <div className="honeypod__playing" hidden={screen.name !== "playing"}>
-            {song ? (
+            {song && song.source !== "bandcamp" ? (
+              <>
+                <img src={artUrl(song.album)} alt="" />
+                <strong>{song.title}</strong>
+                {song.source === "loading" ? (
+                  <p>Pouring the honey...</p>
+                ) : (
+                  <Progress audioRef={player.audioRef} />
+                )}
+              </>
+            ) : song ? (
               <>
                 <iframe
                   key={`${song.album.id}-${song.id}`}
@@ -231,6 +281,13 @@ const HoneyPod = ({ isOpen, onClose }) => {
                   <Row title="Songs" detail={`${songs.length} from Bandcamp`} onClick={() => open("songs")} />
                   <Row title="Surprise me" detail="A random song" onClick={surprise} />
                   <Row title="Now playing" onClick={() => open("playing")} />
+                  {privateSongs.size > 0 && !isAuthenticated && (
+                    <Row
+                      title="Unlock my music"
+                      detail="Play it without Bandcamp"
+                      onClick={() => showPasswordPrompt(() => {})}
+                    />
+                  )}
                 </>
               )}
               {screen.name === "house" &&
@@ -303,10 +360,13 @@ const HoneyPod = ({ isOpen, onClose }) => {
             type="button"
             className="honeypod__center"
             // Bandcamp's player can only be started from inside it
-            onClick={song ? showPlaying : player.playPauseMusic}
-            aria-label={song ? "Show the Bandcamp player" : isPlaying ? "Pause" : "Play"}
+            onClick={song?.source === "bandcamp" ? showPlaying : player.playPauseMusic}
+            disabled={song?.source === "loading"}
+            aria-label={
+              song?.source === "bandcamp" ? "Show the Bandcamp player" : isPlaying ? "Pause" : "Play"
+            }
           >
-            {song ? <MusicalNoteIcon /> : isPlaying ? <PauseIcon /> : <PlayIcon />}
+            {song?.source === "bandcamp" ? <MusicalNoteIcon /> : isPlaying ? <PauseIcon /> : <PlayIcon />}
           </button>
         </div>
 

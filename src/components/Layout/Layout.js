@@ -2,7 +2,6 @@ import React, { Suspense, lazy, useCallback, useState } from "react";
 import { Outlet } from "react-router-dom";
 import { useAudioPlayer } from "../AudioPlayer/AudioPlayerContext";
 import image29 from "../../assets/images/image29.gif";
-import { tracks } from "../AudioPlayer/Tracks/tracks";
 import { PlayIcon, PauseIcon, ForwardIcon, BackwardIcon } from "@heroicons/react/24/solid";
 import { JarIcon } from "../AudioPlayer/HoneyPod/HoneyJar";
 import "../AudioPlayer/HoneyPod/HoneyPod.css";
@@ -11,7 +10,7 @@ import "../AudioPlayer/HoneyPod/HoneyPod.css";
 const HoneyPod = lazy(() => import("../AudioPlayer/HoneyPod/HoneyPod"));
 
 const Layout = () => {
-  const { isPlaying, playPauseMusic, nextTrack, previousTrack, trackIndex } = useAudioPlayer();
+  const { isPlaying, playPauseMusic, nextTrack, previousTrack, trackName } = useAudioPlayer();
   const [isJarOpen, setIsJarOpen] = useState(false);
   const [wasJarOpened, setWasJarOpened] = useState(false);
   const closeJar = useCallback(() => setIsJarOpen(false), []);
@@ -69,7 +68,7 @@ const Layout = () => {
                     padding: "4px",
                   }}
                 >
-                  {tracks[trackIndex].name}
+                  {trackName}
                 </p>
               </div>
             </div>

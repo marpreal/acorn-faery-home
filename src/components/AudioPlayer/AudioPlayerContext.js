@@ -16,6 +16,9 @@ export const AudioPlayerProvider = ({ children }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [trackIndex, setTrackIndex] = useState(0);
   const [isShuffled, setIsShuffled] = useState(false);
+  // A song from the private collection: { src, name, move, fail }. The jar
+  // knows which one goes next, so it brings its own move().
+  const [guest, setGuest] = useState(null);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -27,24 +30,38 @@ export const AudioPlayerProvider = ({ children }) => {
     } else {
       audio.pause();
     }
-  }, [trackIndex, isPlaying]);
+  }, [trackIndex, isPlaying, guest]);
 
   const playPauseMusic = () => setIsPlaying((previous) => !previous);
   const pauseMusic = () => setIsPlaying(false);
   const toggleShuffle = () => setIsShuffled((previous) => !previous);
 
+  const playGuest = (song) => {
+    setGuest(song);
+    setIsPlaying(true);
+  };
+
   const playTrack = (index) => {
+    setGuest(null);
     setTrackIndex(index);
     setIsPlaying(true);
   };
 
   const nextTrack = () => {
+    if (guest) {
+      guest.move(1);
+      return;
+    }
     setTrackIndex((prevIndex) =>
       isShuffled ? randomOther(tracks.length, prevIndex) : (prevIndex + 1) % tracks.length
     );
   };
 
   const previousTrack = () => {
+    if (guest) {
+      guest.move(-1);
+      return;
+    }
     setTrackIndex(
       (prevIndex) => (prevIndex - 1 + tracks.length) % tracks.length
     );
@@ -58,6 +75,10 @@ export const AudioPlayerProvider = ({ children }) => {
         playPauseMusic,
         pauseMusic,
         playTrack,
+        playGuest,
+        leaveGuest: () => setGuest(null),
+        guest,
+        trackName: guest ? guest.name : tracks[trackIndex].name,
         nextTrack,
         previousTrack,
         trackIndex,
@@ -68,10 +89,11 @@ export const AudioPlayerProvider = ({ children }) => {
       {children}
       <audio
         ref={audioRef}
-        src={tracks[trackIndex].src}
+        src={guest ? guest.src : tracks[trackIndex].src}
         preload="none"
-        loop={!isShuffled}
+        loop={!guest && !isShuffled}
         onEnded={nextTrack}
+        onError={() => guest?.fail()}
       />
     </AudioPlayerContext.Provider>
   );

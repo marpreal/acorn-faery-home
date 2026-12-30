@@ -215,7 +215,19 @@
   width: 4.5em;
 }
 
+.honeypod__playing > img {
+  width: 6.5em;
+  height: 6.5em;
+  object-fit: cover;
+  border-radius: 0.5em;
+}
+
 .honeypod__playing > strong {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.15;
   font-family: "Playball", cursive;
   font-size: 1.4em;
   font-weight: 400;
