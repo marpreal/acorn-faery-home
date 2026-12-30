@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import squirrels from "../../../../../../assets/images/food-background.jpg";
 import { getCategory, imageUrl, parseIngredients, parseSteps } from "../../recipeUtils";
+import RecipeDrawing from "../../RecipeDrawing";
 import "../../../wood.css";
 import "./RecipeBook.css";
 
@@ -37,6 +38,7 @@ const RecipeText = React.forwardRef(
         </header>
 
         <section data-ingredients>
+          <RecipeDrawing recipe={recipe} className="page__recipe-drawing" />
           <h2>Ingredients</h2>
           {parseIngredients(recipe.ingredients).map((section, sectionIndex) => (
             <React.Fragment key={sectionIndex}>

@@ -4,6 +4,7 @@ import axios from "axios";
 import acorn from "../../../../assets/images/image18.png";
 import loadingGif from "../../../../assets/images/image29.gif";
 import { usePassword } from "../../../Password/PasswordContext";
+import RecipeDrawing from "./RecipeDrawing";
 import AddRecipeForm from "./components/Form/AddRecipeForm";
 import {
   CATEGORIES,
@@ -24,9 +25,7 @@ const RecipeCard = ({ recipe, onEdit, onDelete }) => {
     <li className="recipe-card">
       <img src={acorn} alt="" className="recipe-card__pin" />
       <Link to={`/recipes/${recipe._id}`} className="recipe-card__link">
-        <span className="recipe-card__icon" aria-hidden="true">
-          {category.icon}
-        </span>
+        <RecipeDrawing recipe={recipe} className="recipe-card__icon" />
         <h2>{recipe.title}</h2>
         <p>
           {countItems(parseIngredients(recipe.ingredients))} ingredients,{" "}
