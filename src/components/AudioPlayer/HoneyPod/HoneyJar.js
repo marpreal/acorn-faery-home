@@ -1,4 +1,5 @@
 import React from "react";
+import { useBedtime } from "../../Cuckoo/hours";
 
 // Small jar for the button that opens the player
 export const JarIcon = () => (
@@ -45,8 +46,18 @@ const FUR = { fill: "#e2a552", stroke: "#6b3a0c", strokeWidth: 2.5 };
 
 // A greedy little bear hiding in the jar. It is drawn behind the glass, so it
 // only shows once it climbs above the honey.
-const Bear = () => (
-  <g className="honey-jar__bear">
+const Nightcap = () => (
+  <g stroke="#2f3a5c" strokeWidth="2.5" strokeLinejoin="round">
+    <path d="M100 26C102 2 112 -22 124 -26 110 -30 94 -24 88 -8 98 -14 104 -12 106 -10 118 -14 150 -4 156 26Z" fill="#6f86b8" />
+    <path d="M100 26C102 2 112 -22 124 -26 142 -22 154 0 156 26Z" fill="#6f86b8" />
+    <path d="M118 6l2 4 4 .6-3 3 .8 4.400-3.800-2.200-3.800 2.200.8-4.400-3-3 4-.6zM138 -4l1.500 3 3.200.5-2.300 2.300.6 3.400-3-1.700-3 1.700.6-3.400-2.300-2.300 3.200-.5z" fill="#ffe9a8" stroke="none" />
+    <path d="M98 20Q128 8 158 20Q163 24 159 31Q128 20 97 31Q93 24 98 20Z" fill="#fdf3d3" />
+    <circle cx="87" cy="-4" r="8" fill="#fdf3d3" />
+  </g>
+);
+
+const Bear = ({ isSleepy }) => (
+  <g className={`honey-jar__bear ${isSleepy ? "honey-jar__bear--sleepy" : ""}`}>
     <path d="M84 150C80 96 96 70 128 70S176 96 172 150Z" {...FUR} />
     <circle cx="97" cy="30" r="13" {...FUR} />
     <circle cx="159" cy="30" r="13" {...FUR} />
@@ -65,14 +76,29 @@ const Bear = () => (
     <circle cx="100" cy="66" r="6" fill="#ee8a4a" fillOpacity="0.45" />
     <circle cx="156" cy="66" r="6" fill="#ee8a4a" fillOpacity="0.45" />
     <path d="M137 74Q144 72 145 78 146 87 142.500 87T139 80Q136 79 137 74Z" fill="#ffbe38" stroke="#b86c0c" strokeWidth="1.2" />
+    {isSleepy && <Nightcap />}
+  </g>
+);
+
+// Raised from behind the rim to say hello
+const BearArm = () => (
+  <g className="honey-jar__arm">
+    <path d="M70 100V4C70 -13 95 -13 95 4V100Z" {...FUR} />
+    <ellipse cx="82.5" cy="11" rx="6" ry="5" fill="#b9762e" />
+    <circle cx="76" cy="1.5" r="2.2" fill="#b9762e" />
+    <circle cx="82.5" cy="-1" r="2.2" fill="#b9762e" />
+    <circle cx="89" cy="1.5" r="2.2" fill="#b9762e" />
   </g>
 );
 
 const BearPaws = () => (
   <g className="honey-jar__paws" {...FUR}>
-    <path d="M80 58C78 44 84 37 92 37S106 44 104 58C102 64 82 64 80 58Z" />
+    <g className="honey-jar__waving-paw">
+      <path d="M80 58C78 44 84 37 92 37S106 44 104 58C102 64 82 64 80 58Z" />
+      <path d="M88 60V54M96 60V54" strokeWidth="2" strokeLinecap="round" />
+    </g>
     <path d="M152 58C150 44 156 37 164 37S178 44 176 58C174 64 154 64 152 58Z" />
-    <path d="M88 60V54M96 60V54M160 60V54M168 60V54" strokeWidth="2" strokeLinecap="round" />
+    <path d="M160 60V54M168 60V54" strokeWidth="2" strokeLinecap="round" />
   </g>
 );
 
@@ -118,7 +144,8 @@ export const HoneyJar = () => (
       </g>
       <path d="M90 27H176M108 36H198" stroke="#5a2f0c" strokeOpacity="0.5" strokeWidth="2" strokeLinecap="round" />
     </g>
-    <Bear />
+    <BearArm />
+    <Bear isSleepy={useBedtime()} />
 
     <path d={BODY} fill="url(#jar-honey)" />
     <path d={BODY} fill="url(#jar-comb)" />

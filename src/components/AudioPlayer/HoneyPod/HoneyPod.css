@@ -106,6 +106,73 @@
   transition: opacity 0.15s 0.45s, transform 0.3s 0.45s;
 }
 
+/* The arm goes up, waves and comes back down to the rim */
+.honey-jar__arm {
+  opacity: 0;
+  transform: translateY(80px);
+  transform-origin: 88px 80px;
+}
+
+.honeypod__lid:is(:hover, :focus) ~ .honey-jar .honey-jar__arm {
+  animation: bear-wave 2.8s ease-in-out 0.75s;
+}
+
+.honeypod__lid:is(:hover, :focus) ~ .honey-jar .honey-jar__waving-paw {
+  animation: bear-paw-away 2.8s 0.75s;
+}
+
+@keyframes bear-wave {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translateY(80px);
+  }
+  18% {
+    opacity: 1;
+    transform: rotate(-20deg);
+  }
+  30%,
+  54%,
+  78% {
+    opacity: 1;
+    transform: rotate(-8deg);
+  }
+  42%,
+  66% {
+    opacity: 1;
+    transform: rotate(-28deg);
+  }
+}
+
+@keyframes bear-paw-away {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  8%,
+  92% {
+    opacity: 0;
+  }
+}
+
+/* Heavy eyelids after bedtime */
+.honey-jar__bear--sleepy .honey-jar__eyes {
+  animation-name: bear-doze;
+  animation-duration: 5s;
+}
+
+@keyframes bear-doze {
+  0%,
+  45%,
+  100% {
+    transform: scaleY(0.55);
+  }
+  60%,
+  85% {
+    transform: scaleY(0.12);
+  }
+}
+
 .honey-jar__eyes {
   transform-origin: 128px 52px;
   animation: bear-blink 3.6s infinite;
@@ -563,11 +630,13 @@
     transition: none;
   }
 
+  .honeypod .honey-jar__arm,
+  .honeypod .honey-jar__waving-paw,
   .honey-jar__drip,
   .honey-jar__eyes,
   .honey-drop,
   .bee,
   .bee__wings {
-    animation: none;
+    animation: none !important;
   }
 }

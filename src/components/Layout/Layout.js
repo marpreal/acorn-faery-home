@@ -4,6 +4,7 @@ import { useAudioPlayer } from "../AudioPlayer/AudioPlayerContext";
 import image29 from "../../assets/images/image29.gif";
 import { PlayIcon, PauseIcon, ForwardIcon, BackwardIcon } from "@heroicons/react/24/solid";
 import { JarIcon } from "../AudioPlayer/HoneyPod/HoneyJar";
+import Cuckoo from "../Cuckoo/Cuckoo";
 import "../AudioPlayer/HoneyPod/HoneyPod.css";
 
 // Loaded the first time the jar is opened
@@ -18,6 +19,7 @@ const Layout = () => {
   return (
     <div>
       <Outlet />
+      <Cuckoo />
       <div
         className="fixed top-0 right-0 z-50 flex flex-col items-start space-y-2 p-4"
         style={{
