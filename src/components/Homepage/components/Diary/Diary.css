@@ -222,6 +222,8 @@
 .diary-calendar__days {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
+  /* Always room for six weeks, so the picture and the signposts stay put */
+  grid-template-rows: auto repeat(6, clamp(1.9rem, 4.2vh, 2.6rem));
   gap: 0.1rem;
   line-height: 1.4;
   text-align: center;
@@ -234,7 +236,7 @@
 
 .diary-calendar__days button {
   position: relative;
-  height: clamp(1.9rem, 4.2vh, 2.6rem);
+  height: 100%;
   border-radius: 8px;
 }
 

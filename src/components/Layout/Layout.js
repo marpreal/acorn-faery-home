@@ -32,56 +32,31 @@ const Layout = () => {
             alt="Tiny Gif"
             className="w-6 sm:w-8 h-6 sm:h-8 object-cover"
           />
-          {isPlaying ? (
-            <div className="flex items-center space-x-2">
-              <button
-                onClick={previousTrack}
-                className="p-2 bg-yellow-800 text-white rounded-full hover:bg-yellow-700 transition"
-              >
-                <BackwardIcon className="w-8 h-8" />
-              </button>
-              <button
-                onClick={playPauseMusic}
-                className="p-2 bg-yellow-800 text-white rounded-full hover:bg-yellow-700 transition"
-              >
-                <PauseIcon className="w-8 h-8" />
-              </button>
-              <button
-                onClick={nextTrack}
-                className="p-2 bg-yellow-800 text-white rounded-full hover:bg-yellow-700 transition"
-              >
-                <ForwardIcon className="w-8 h-8" />
-              </button>
-              <div className="flex items-center">
-                <h3
-                  className="text-lg font-semibold"
-                  style={{
-                    fontFamily: "'Luxurious Roman', serif",
-                    color: "white",
-                    padding: "4px",
-                  }}
-                >
-                  Now Playing:
-                </h3>
-                <p
-                  style={{
-                    fontFamily: "'Luxurious Roman', serif",
-                    color: "white",
-                    padding: "4px",
-                  }}
-                >
-                  {trackName}
-                </p>
-              </div>
-            </div>
-          ) : (
-            <button
-              onClick={playPauseMusic}
-              className="p-2 bg-yellow-800 text-white rounded-full hover:bg-yellow-700 transition"
-            >
-              <PlayIcon className="w-8 h-8" />
-            </button>
-          )}
+          {/* The three are always there, so none moves when the music starts */}
+          <button
+            type="button"
+            onClick={previousTrack}
+            aria-label="Previous song"
+            className="p-2 bg-yellow-800 text-white rounded-full hover:bg-yellow-700 transition"
+          >
+            <BackwardIcon className="w-8 h-8" />
+          </button>
+          <button
+            type="button"
+            onClick={playPauseMusic}
+            aria-label={isPlaying ? "Pause" : "Play"}
+            className="p-2 bg-yellow-800 text-white rounded-full hover:bg-yellow-700 transition"
+          >
+            {isPlaying ? <PauseIcon className="w-8 h-8" /> : <PlayIcon className="w-8 h-8" />}
+          </button>
+          <button
+            type="button"
+            onClick={nextTrack}
+            aria-label="Next song"
+            className="p-2 bg-yellow-800 text-white rounded-full hover:bg-yellow-700 transition"
+          >
+            <ForwardIcon className="w-8 h-8" />
+          </button>
           <button
             type="button"
             className="honeypod-toggle"
@@ -95,6 +70,17 @@ const Layout = () => {
             <JarIcon />
           </button>
         </div>
+        {isPlaying && (
+          <p
+            className="absolute top-full right-4 -mt-3 max-w-[17rem] truncate text-white pointer-events-none"
+            style={{
+              fontFamily: "'Luxurious Roman', serif",
+              textShadow: "0 1px 4px #000, 0 0 10px #000",
+            }}
+          >
+            <span className="font-semibold">Now Playing:</span> {trackName}
+          </p>
+        )}
       </div>
       {wasJarOpened && (
         <Suspense fallback={null}>
