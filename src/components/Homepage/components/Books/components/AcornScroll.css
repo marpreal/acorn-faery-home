@@ -1,0 +1,74 @@
+.acorn-scroll {
+  --progress: 0;
+  --above: 0px;
+  --below: 0px;
+  position: relative;
+}
+
+.acorn-scroll__box {
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+  /* The books fade away where there are more to see */
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--above), #000 calc(100% - var(--below)), transparent);
+  mask-image: linear-gradient(transparent, #000 var(--above), #000 calc(100% - var(--below)), transparent);
+}
+
+.acorn-scroll__box::-webkit-scrollbar {
+  display: none;
+}
+
+.acorn-scroll__box:focus-visible {
+  outline: 2px solid #a57c4b;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.acorn-scroll--long .acorn-scroll__box {
+  padding-right: 2.75rem;
+}
+
+.acorn-scroll__bar {
+  display: none;
+  position: absolute;
+  top: 0.75rem;
+  right: 0.4rem;
+  bottom: 0.75rem;
+  width: 2.25rem;
+  touch-action: none;
+}
+
+.acorn-scroll--long .acorn-scroll__bar {
+  display: block;
+}
+
+.acorn-scroll__twig {
+  position: absolute;
+  inset: 0;
+  background: url("../../../../../assets/images/twig.svg") center top / 24px 80px repeat-y;
+}
+
+/* In leaf only as far as the acorn has rolled */
+.acorn-scroll__twig--leaves {
+  background-image: url("../../../../../assets/images/twig-leaves.svg");
+  clip-path: inset(0 0 calc((1 - var(--progress)) * 100%) 0);
+}
+
+.acorn-scroll__track {
+  position: absolute;
+  inset: 1rem 0;
+}
+
+.acorn-scroll__track img {
+  position: absolute;
+  top: calc(var(--progress) * 100%);
+  left: 50%;
+  width: 2.1rem;
+  max-width: none;
+  filter: drop-shadow(0 2px 3px rgba(40, 20, 5, 0.6));
+  transform: translate(-50%, -50%) rotate(calc(var(--progress) * 720deg));
+}
+
+.acorn-scroll__bar:hover img {
+  filter: drop-shadow(0 0 5px #f3c75a) brightness(1.12);
+}

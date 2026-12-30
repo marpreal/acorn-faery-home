@@ -33,7 +33,7 @@
 }
 
 .diary-cover__title {
-  font-family: "Uncial Antiqua", serif;
+  font-family: "UnifrakturCook", "Uncial Antiqua", serif;
   font-size: clamp(1.9rem, 6vh, 2.6rem);
   line-height: 1.1;
   color: #55713f;
@@ -112,8 +112,8 @@
 }
 
 .diary h1 {
-  font-family: "Uncial Antiqua", serif;
-  font-size: 2.2rem;
+  font-family: "UnifrakturCook", "Uncial Antiqua", serif;
+  font-size: 2.7rem;
   line-height: 1.1;
   text-align: center;
   color: var(--red);
@@ -147,8 +147,10 @@
   grid-template-columns: auto 1fr;
   column-gap: 0.75rem;
   align-items: center;
-  margin-bottom: 1rem;
-  font-family: "Uncial Antiqua", serif;
+  margin-bottom: 0.5rem;
+  padding-bottom: 2rem;
+  background: url("../../../../assets/images/ivy-branch.svg") left bottom / 6rem 1.8rem repeat-x;
+  font-family: "UnifrakturCook", "Uncial Antiqua", serif;
   color: var(--red);
 }
 
@@ -157,27 +159,25 @@
   grid-row: span 2;
   display: grid;
   place-items: center;
-  width: 5rem;
-  height: 5rem;
-  font-size: 3.4rem;
+  width: 6rem;
+  height: 6rem;
+  font-size: 3.5rem;
   line-height: 1;
   color: #fff6d6;
-  background: radial-gradient(circle, #6f9bd8 0 25%, #234f9c 60%);
-  border: 5px solid #b3211a;
-  border-radius: 1.4rem;
-  box-shadow: 0 0 0 3px #e0b64f, 0 0 0 4px #7a5212, inset 0 0 0 3px #e0b64f;
+  text-shadow: 0 0 3px #14264d, 0 0 3px #14264d, 0 0 6px #14264d, 0 2px 0 #14264d;
+  background: url("../../../../assets/images/gilded-square.svg") center / 100% 100% no-repeat;
 }
 
 .diary__letter img {
   position: absolute;
-  top: -1.5rem;
-  right: -0.9rem;
+  top: -1.3rem;
+  right: -0.6rem;
   width: 2.1rem;
 }
 
 .diary__weekday {
   align-self: end;
-  font-size: 1.9rem;
+  font-size: 2.6rem;
   line-height: 1.1;
 }
 
@@ -208,8 +208,8 @@
 
 .diary-calendar h2 {
   margin: 0;
-  font-family: "Uncial Antiqua", serif;
-  font-size: 1.35rem;
+  font-family: "UnifrakturCook", "Uncial Antiqua", serif;
+  font-size: 1.6rem;
   text-align: center;
   color: var(--blue);
 }
@@ -264,9 +264,9 @@
   flex: 1;
   min-height: 0;
   margin-bottom: 0.75rem;
-  padding: 0.25rem 0.5rem 0 3.25rem;
+  padding: 0.25rem 0.5rem 0 3.75rem;
   overflow-y: auto;
-  background: url("../../../../assets/images/vine.svg") left top / 2.4rem auto repeat-y;
+  background: url("../../../../assets/images/ivy-margin.svg") left top / 3rem auto repeat-y;
   scrollbar-color: #a57c4b transparent;
   scrollbar-width: thin;
 }
@@ -303,7 +303,7 @@
   min-width: 1.35em;
   margin: 0.08em 0.18em 0 0;
   padding: 0.1em 0.12em;
-  font-family: "Uncial Antiqua", serif;
+  font-family: "UnifrakturCook", "Uncial Antiqua", serif;
   font-size: 2.3rem;
   line-height: 1;
   text-align: center;
@@ -405,9 +405,9 @@
   }
 
   .diary__entry {
-    padding-left: 2.6rem;
+    padding-left: 2.9rem;
     overflow: visible;
-    background-size: 1.9rem auto;
+    background-size: 2.3rem auto;
   }
 }
 

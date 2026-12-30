@@ -10,6 +10,7 @@ import loadingGif from "../../../../assets/images/image29.gif";
 import "../wood.css";
 import "./Books.css";
 import { validMonths } from "./constants";
+import AcornScroll from "./components/AcornScroll";
 import BookCover from "./components/BookCover";
 import acorn from "../../../../assets/images/image18.png";
 import MushroomHome from "../MushroomHome";
@@ -216,7 +217,11 @@ const Books = () => {
         />
       </div>
       <div className="relative flex flex-col items-center justify-center w-4/5 max-w-lg z-10 mt-24">
-        <div className="relative w-full h-[45vh] xs:h-[35vh] p-4 xs:border-0 border-4 border-yellow-800 rounded-lg bg-[#f3e6bf] xs:bg-transparent overflow-auto scroll-container">
+        <AcornScroll
+          label="Books read"
+          page={currentYear}
+          className="w-full h-[45vh] xs:h-[35vh] p-4 xs:border-0 border-4 border-yellow-800 rounded-lg bg-[#f3e6bf] xs:bg-transparent"
+        >
           <div className="books-years">
             {hasPreviousYear && (
               <button
@@ -296,7 +301,7 @@ const Books = () => {
           ) : (
             <p className="text-center">No books available for this year.</p>
           )}
-        </div>
+        </AcornScroll>
       </div>
 
       <div className="books-add absolute bottom-8 left-8 flex flex-col gap-4">
