@@ -83,15 +83,13 @@ const Layout = () => {
           <button
             type="button"
             className="honeypod-toggle"
-            aria-label="Honey jar music player"
+            aria-label="Honey music player"
             aria-expanded={isJarOpen}
             onClick={() => {
               setWasJarOpened(true);
               setIsJarOpen((previous) => !previous);
             }}
-          >
-            🍯
-          </button>
+          />
         </div>
       </div>
       {wasJarOpened && (

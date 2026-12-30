@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import bgImage from "../../assets/images/bg.jpg";
 import frameImage from "../../assets/images/container07.png";
-import avatarImage from "../../assets/images/image07.gif";
+import avatarImage from "../../assets/images/arrietty.webp";
 import image01 from "../../assets/images/image01.png";
 import image18 from "../../assets/images/image18.png";
 import "./HomePage.css";
@@ -28,12 +28,13 @@ const HomePage = () => (
     <div className="absolute flex flex-col items-center justify-center w-4/5 max-w-lg z-10 mt-24">
       <div className="relative w-full p-4 xs:border-0 border-4 border-yellow-800 rounded-lg bg-opacity-30 bg-white xs:bg-transparent flex items-start flex-wrap sm:flex-nowrap mb-12 sm:mb-0">
         <div className="w-1/3 flex flex-col items-center justify-center">
-          <img src={image18} className="mb-2 w-8 h-8 object-cover" />
+          <img src={image18} alt="" className="mb-2 w-8 h-8 object-cover" />
           <img
             src={avatarImage}
+            alt="Arrietty"
             className="w-24 h-24 object-cover rounded-full"
           />
-          <img src={image01} className="mt-2 w-12 h-12 object-cover" />
+          <img src={image01} alt="" className="mt-2 w-12 h-12 object-cover" />
           <a
             href="https://bandcamp.com/koaxial"
             className="text-yellow-800 px-4 py-2 mb-2 sm:mb-0 rounded-lg hover:text-yellow-700 transition text-xl"

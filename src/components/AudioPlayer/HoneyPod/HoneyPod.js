@@ -1,49 +1,94 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
+  ArrowLeftIcon,
   ArrowsRightLeftIcon,
   BackwardIcon,
   ForwardIcon,
+  HomeIcon,
+  MusicalNoteIcon,
   PauseIcon,
   PlayIcon,
+  SparklesIcon,
+  Squares2X2Icon,
   XMarkIcon,
 } from "@heroicons/react/24/solid";
 import { randomOther, useAudioPlayer } from "../AudioPlayerContext";
 import { tracks as houseTracks } from "../Tracks/tracks";
+import honey from "../../../assets/images/honey.jpg";
+import HoneyScene from "./HoneyScene";
 import albums from "./bandcamp.json";
 import "./HoneyPod.css";
 
 const songs = albums.flatMap((album) => album.tracks.map((track) => ({ ...track, album })));
 
-const artUrl = (album) => `https://f4.bcbits.com/img/a${album.art}_3.jpg`;
+const artUrl = (album, size = 2) => `https://f4.bcbits.com/img/a${album.art}_${size}.jpg`;
 
 const playerUrl = (song) =>
-  `https://bandcamp.com/EmbeddedPlayer/album=${song.album.id}/size=large/bgcol=f7ebc8/linkcol=7a2f2a/tracklist=false/artwork=small/track=${song.id}/transparent=true/`;
+  `https://bandcamp.com/EmbeddedPlayer/album=${song.album.id}/size=large/bgcol=333333/linkcol=f3b02c/tracklist=false/artwork=small/track=${song.id}/`;
 
 const normalize = (text) =>
   text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-const Row = ({ art, title, detail, isCurrent, onClick }) => (
+const clock = (seconds) =>
+  Number.isFinite(seconds)
+    ? `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`
+    : "0:00";
+
+const SongRow = ({ number, art, title, detail, isCurrent, onClick }) => (
   <li>
     <button type="button" onClick={onClick} aria-current={isCurrent || undefined}>
-      {art && <img src={art} alt="" loading="lazy" />}
-      <span className="honeypod__row-text">
+      {art ? <img src={art} alt="" loading="lazy" /> : <span className="honeypod__number">{number}</span>}
+      <span className="honeypod__names">
         <span>{title}</span>
         {detail && <small>{detail}</small>}
       </span>
+      <PlayIcon className="honeypod__hint" />
     </button>
   </li>
 );
 
+const Progress = ({ audioRef }) => {
+  const [time, setTime] = useState({ now: 0, total: 0 });
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    const update = () => setTime({ now: audio.currentTime, total: audio.duration || 0 });
+    const events = ["timeupdate", "durationchange", "emptied"];
+    update();
+    events.forEach((name) => audio.addEventListener(name, update));
+    return () => events.forEach((name) => audio.removeEventListener(name, update));
+  }, [audioRef]);
+
+  return (
+    <div className="honeypod__progress">
+      <span>{clock(time.now)}</span>
+      <input
+        type="range"
+        min="0"
+        max={time.total || 1}
+        step="1"
+        value={time.now}
+        disabled={!time.total}
+        onChange={({ target }) => {
+          audioRef.current.currentTime = Number(target.value);
+        }}
+        aria-label="Position in the song"
+        aria-valuetext={`${clock(time.now)} of ${clock(time.total)}`}
+        style={{ "--played": `${time.total ? (time.now / time.total) * 100 : 0}%` }}
+      />
+      <span>{clock(time.total)}</span>
+    </div>
+  );
+};
+
 const HoneyPod = ({ isOpen, onClose }) => {
   const player = useAudioPlayer();
-  const { isPlaying, pauseMusic, isShuffled, toggleShuffle } = player;
-  // Screens visited, so Menu goes back one at a time like on an iPod
-  const [screens, setScreens] = useState([{ name: "menu" }]);
+  const { isPlaying, pauseMusic, isShuffled, toggleShuffle, audioRef } = player;
+  const [view, setView] = useState({ name: "home" });
   const [search, setSearch] = useState("");
   // Bandcamp song loaded in the official player, or null for the house songs
   const [song, setSong] = useState(null);
-  const listRef = useRef(null);
-  const screen = screens[screens.length - 1];
+  const mainRef = useRef(null);
 
   // Only one of the two players should sound at a time
   useEffect(() => {
@@ -51,8 +96,8 @@ const HoneyPod = ({ isOpen, onClose }) => {
   }, [isPlaying]);
 
   useEffect(() => {
-    listRef.current?.scrollTo(0, 0);
-  }, [screen]);
+    mainRef.current?.scrollTo(0, 0);
+  }, [view, search]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -61,27 +106,18 @@ const HoneyPod = ({ isOpen, onClose }) => {
     return () => window.removeEventListener("keydown", handleKey);
   }, [isOpen, onClose]);
 
-  const open = (name, extra) => {
+  const show = (name, album) => {
     setSearch("");
-    setScreens((previous) => [...previous, { name, ...extra }]);
-  };
-  const showPlaying = () => {
-    if (screen.name !== "playing") open("playing");
-  };
-  const goBack = () => {
-    setSearch("");
-    setScreens((previous) => (previous.length > 1 ? previous.slice(0, -1) : previous));
+    setView({ name, album });
   };
 
   const playSong = (next) => {
     pauseMusic();
     setSong(next);
-    showPlaying();
   };
   const playHouse = (index) => {
     setSong(null);
     player.playTrack(index);
-    showPlaying();
   };
 
   const move = (direction) => {
@@ -108,169 +144,227 @@ const HoneyPod = ({ isOpen, onClose }) => {
   };
 
   const query = normalize(search.trim());
-  const foundAlbums = useMemo(
-    () => albums.filter(({ title, artist }) => normalize(`${title} ${artist}`).includes(query)),
-    [query]
-  );
-  const foundSongs = useMemo(
-    () =>
-      songs.filter(({ title, album }) => normalize(`${title} ${album.artist}`).includes(query)),
-    [query]
+  const found = useMemo(() => {
+    const matches = (...texts) => normalize(texts.join(" ")).includes(query);
+    return {
+      albums: albums.filter(({ title, artist }) => matches(title, artist)),
+      songs: songs.filter(({ title, album }) => matches(title, album.artist)),
+    };
+  }, [query]);
+
+  const isCurrent = (track, album) => song?.id === track.id && song.album.id === album.id;
+
+  const albumGrid = (list) => (
+    <ul className="honeypod__albums">
+      {list.map((album) => (
+        <li key={album.id}>
+          <button type="button" onClick={() => show("album", album)}>
+            <img src={artUrl(album)} alt="" loading="lazy" />
+            <span>{album.title}</span>
+            <small>{album.artist}</small>
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 
-  const titles = {
-    menu: "Honeypod",
-    house: "House songs",
-    albums: "Albums",
-    songs: "Songs",
-    album: screen.album?.title,
-    playing: "Now playing",
+  const songList = (list) => (
+    <ul className="honeypod__songs">
+      {list.map((track) => (
+        <SongRow
+          key={`${track.album.id}-${track.id}`}
+          art={artUrl(track.album, 3)}
+          title={track.title}
+          detail={track.album.artist}
+          isCurrent={isCurrent(track, track.album)}
+          onClick={() => playSong(track)}
+        />
+      ))}
+    </ul>
+  );
+
+  const houseList = (
+    <ul className="honeypod__songs">
+      {houseTracks.map((track, index) => (
+        <SongRow
+          key={track.name}
+          number={index + 1}
+          title={track.name}
+          isCurrent={!song && index === player.trackIndex}
+          onClick={() => playHouse(index)}
+        />
+      ))}
+    </ul>
+  );
+
+  const sections = [
+    { name: "home", label: "Home", Icon: HomeIcon },
+    { name: "albums", label: "Albums", Icon: Squares2X2Icon },
+    { name: "songs", label: "Songs", Icon: MusicalNoteIcon },
+  ];
+
+  const renderView = () => {
+    if (query) {
+      return (
+        <>
+          <h3>Albums</h3>
+          {found.albums.length ? albumGrid(found.albums) : <p>No albums found</p>}
+          <h3>Songs</h3>
+          {found.songs.length ? songList(found.songs) : <p>No songs found</p>}
+        </>
+      );
+    }
+    if (view.name === "album") {
+      const { album } = view;
+      return (
+        <>
+          <header className="honeypod__album">
+            <img src={artUrl(album)} alt="" />
+            <div>
+              <h3>{album.title}</h3>
+              <p>{album.artist}</p>
+              <a href={album.url} target="_blank" rel="noreferrer">
+                See it on Bandcamp
+              </a>
+            </div>
+          </header>
+          <ul className="honeypod__songs">
+            {album.tracks.map((track, index) => (
+              <SongRow
+                key={track.id}
+                number={index + 1}
+                title={track.title}
+                isCurrent={isCurrent(track, album)}
+                onClick={() => playSong({ ...track, album })}
+              />
+            ))}
+          </ul>
+        </>
+      );
+    }
+    if (view.name === "albums") {
+      return (
+        <>
+          <h3>{albums.length} albums</h3>
+          {albumGrid(albums)}
+        </>
+      );
+    }
+    if (view.name === "songs") {
+      return (
+        <>
+          <h3>{songs.length} songs</h3>
+          {songList(songs)}
+        </>
+      );
+    }
+    return (
+      <>
+        <h3>House songs</h3>
+        {houseList}
+        <h3>From the Bandcamp hive</h3>
+        {albumGrid(albums.slice(0, 12))}
+      </>
+    );
   };
-
-  const isSong = (track, album) => song?.id === track.id && song.album.id === album.id;
 
   return (
     <section
       className={`honeypod ${isOpen ? "" : "honeypod--closed"}`}
-      aria-label="Honey jar music player"
+      aria-label="Honey music player"
     >
-      <div className="honeypod__lid">
-        <button type="button" onClick={onClose} aria-label="Close the honey jar">
-          <XMarkIcon />
-        </button>
+      <aside className="honeypod__side">
+        <h2>Honeypod</h2>
+        <nav aria-label="Music">
+          {sections.map(({ name, label, Icon }) => (
+            <button
+              key={name}
+              type="button"
+              onClick={() => show(name)}
+              aria-current={(!query && view.name === name) || undefined}
+            >
+              <Icon /> {label}
+            </button>
+          ))}
+          <button type="button" onClick={surprise}>
+            <SparklesIcon /> Surprise me
+          </button>
+        </nav>
+      </aside>
+
+      <div className="honeypod__body">
+        <div className="honeypod__top">
+          {view.name === "album" && !query && (
+            <button type="button" onClick={() => show("albums")} aria-label="Back to albums">
+              <ArrowLeftIcon />
+            </button>
+          )}
+          <input
+            type="search"
+            value={search}
+            onChange={({ target }) => setSearch(target.value)}
+            placeholder="Search albums and songs"
+            aria-label="Search albums and songs"
+          />
+          <button type="button" onClick={onClose} aria-label="Close the player">
+            <XMarkIcon />
+          </button>
+        </div>
+        <div className="honeypod__main" ref={mainRef}>
+          {renderView()}
+        </div>
       </div>
 
-      <div className="honeypod__jar">
-        <div className="honeypod__screen">
-          <header>
-            <h2>{titles[screen.name]}</h2>
-            {isShuffled && <ArrowsRightLeftIcon aria-label="Shuffle is on" />}
-          </header>
-
-          {(screen.name === "albums" || screen.name === "songs") && (
-            <input
-              type="search"
-              value={search}
-              onChange={({ target }) => setSearch(target.value)}
-              placeholder="Search"
-              aria-label={`Search ${screen.name}`}
+      <footer className="honeypod__bar">
+        {song ? (
+          <div className="honeypod__bandcamp">
+            <p>
+              <strong>Press this play button</strong>
+              <span>Bandcamp only starts from its own</span>
+            </p>
+            <iframe
+              key={`${song.album.id}-${song.id}`}
+              src={playerUrl(song)}
+              title={`${song.title} by ${song.album.artist}, on Bandcamp`}
+              allow="autoplay"
             />
-          )}
-
-          {/* Kept mounted on every screen so the music does not stop */}
-          <div className="honeypod__playing" hidden={screen.name !== "playing"}>
-            {song ? (
-              <>
-                <iframe
-                  key={`${song.album.id}-${song.id}`}
-                  src={playerUrl(song)}
-                  title={`${song.title} by ${song.album.artist}, on Bandcamp`}
-                  allow="autoplay"
-                />
-                <p>Press play above to pour the honey</p>
-                <a href={song.album.url} target="_blank" rel="noreferrer">
-                  See the album on Bandcamp
-                </a>
-              </>
-            ) : (
-              <>
-                <span className="honeypod__note" aria-hidden="true">
-                  🍯
-                </span>
-                <strong>{houseTracks[player.trackIndex].name}</strong>
-                <p>{isPlaying ? "Playing" : "Paused"}</p>
-              </>
-            )}
           </div>
-
-          {screen.name !== "playing" && (
-            <ul ref={listRef}>
-              {screen.name === "menu" && (
-                <>
-                  <Row title="House songs" detail={`${houseTracks.length} songs`} onClick={() => open("house")} />
-                  <Row title="Albums" detail={`${albums.length} from Bandcamp`} onClick={() => open("albums")} />
-                  <Row title="Songs" detail={`${songs.length} from Bandcamp`} onClick={() => open("songs")} />
-                  <Row title="Surprise me" detail="A random song" onClick={surprise} />
-                  <Row title="Now playing" onClick={() => open("playing")} />
-                </>
-              )}
-              {screen.name === "house" &&
-                houseTracks.map((track, index) => (
-                  <Row
-                    key={track.name}
-                    title={track.name}
-                    isCurrent={!song && index === player.trackIndex}
-                    onClick={() => playHouse(index)}
-                  />
-                ))}
-              {screen.name === "albums" &&
-                foundAlbums.map((album) => (
-                  <Row
-                    key={album.id}
-                    art={artUrl(album)}
-                    title={album.title}
-                    detail={album.artist}
-                    isCurrent={song?.album.id === album.id}
-                    onClick={() => open("album", { album })}
-                  />
-                ))}
-              {screen.name === "album" &&
-                screen.album.tracks.map((track) => (
-                  <Row
-                    key={track.id}
-                    title={track.title}
-                    isCurrent={isSong(track, screen.album)}
-                    onClick={() => playSong({ ...track, album: screen.album })}
-                  />
-                ))}
-              {screen.name === "songs" &&
-                foundSongs.map((track) => (
-                  <Row
-                    key={`${track.album.id}-${track.id}`}
-                    title={track.title}
-                    detail={track.album.artist}
-                    isCurrent={isSong(track, track.album)}
-                    onClick={() => playSong(track)}
-                  />
-                ))}
-              {((screen.name === "albums" && !foundAlbums.length) ||
-                (screen.name === "songs" && !foundSongs.length)) && (
-                <li className="honeypod__empty">Nothing in the jar</li>
-              )}
-            </ul>
-          )}
+        ) : (
+          <div className="honeypod__current">
+            <img src={honey} alt="" />
+            <span className="honeypod__names">
+              <span>{houseTracks[player.trackIndex].name}</span>
+              <small>House song</small>
+            </span>
+          </div>
+        )}
+        <div className="honeypod__controls">
+          <div>
+            <button type="button" onClick={toggleShuffle} aria-pressed={isShuffled} aria-label="Shuffle">
+              <ArrowsRightLeftIcon />
+            </button>
+            <button type="button" onClick={() => move(-1)} aria-label="Previous song">
+              <BackwardIcon />
+            </button>
+            {!song && (
+              <button
+                type="button"
+                className="honeypod__play"
+                onClick={player.playPauseMusic}
+                aria-label={isPlaying ? "Pause" : "Play"}
+              >
+                {isPlaying ? <PauseIcon /> : <PlayIcon />}
+              </button>
+            )}
+            <button type="button" onClick={() => move(1)} aria-label="Next song">
+              <ForwardIcon />
+            </button>
+          </div>
+          {!song && <Progress audioRef={audioRef} />}
         </div>
+      </footer>
 
-        <div className="honeypod__wheel">
-          <button type="button" className="honeypod__menu" onClick={goBack}>
-            Menu
-          </button>
-          <button type="button" className="honeypod__previous" onClick={() => move(-1)} aria-label="Previous song">
-            <BackwardIcon />
-          </button>
-          <button type="button" className="honeypod__next" onClick={() => move(1)} aria-label="Next song">
-            <ForwardIcon />
-          </button>
-          <button
-            type="button"
-            className="honeypod__shuffle"
-            onClick={toggleShuffle}
-            aria-pressed={isShuffled}
-            aria-label="Shuffle"
-          >
-            <ArrowsRightLeftIcon />
-          </button>
-          <button
-            type="button"
-            className="honeypod__center"
-            // Bandcamp's player can only be started from inside it
-            onClick={song ? showPlaying : player.playPauseMusic}
-            aria-label={song ? "Show the Bandcamp player" : isPlaying ? "Pause" : "Play"}
-          >
-            {isPlaying ? <PauseIcon /> : <PlayIcon />}
-          </button>
-        </div>
-      </div>
+      <HoneyScene />
     </section>
   );
 };
