@@ -6,73 +6,83 @@
 }
 
 .fairy svg {
-  width: min(13rem, 60vw);
+  width: min(15rem, 55vw, 32vh);
   overflow: visible;
 }
 
+/* There it shares the room with the form */
+.password-note .fairy svg {
+  width: min(11rem, 45vw, 26vh);
+}
+
+/* Balancing on one foot */
 .fairy__body {
-  animation: fairy-hover 2.6s ease-in-out infinite;
+  transform-origin: 150px 338px;
+  animation: fairy-sway 4.2s ease-in-out infinite alternate;
 }
 
-.fairy__wings {
-  transform-origin: 80px 80px;
-  animation: fairy-flutter 0.28s ease-in-out infinite alternate;
+.fairy__wing {
+  transform-origin: 149px 174px;
+  animation: fairy-flutter 0.9s ease-in-out infinite alternate;
 }
 
-.fairy__legs {
-  transform-origin: 80px 106px;
-  animation: fairy-legs 2.6s ease-in-out infinite;
+/* The bellflower is a lantern */
+.fairy__glow {
+  transform-origin: 250px 166px;
+  animation: fairy-glow 2.4s ease-in-out infinite alternate;
 }
 
-.fairy__wand {
-  transform-origin: 89px 80px;
-  animation: fairy-wand 1.3s ease-in-out infinite alternate;
+.fairy__dust {
+  fill: #f0b429;
+  stroke: #fff3bf;
+  stroke-width: 0.8;
+  animation: fairy-dust 4.4s ease-in-out infinite;
 }
 
-/* The place of each star is in its transform attribute: only fade it here */
-.fairy__spark {
-  animation: fairy-spark 1.8s ease-in-out infinite;
-}
-
-@keyframes fairy-hover {
-  50% {
-    transform: translateY(-9px) rotate(2deg);
+@keyframes fairy-sway {
+  from {
+    transform: rotate(-2.5deg);
+  }
+  to {
+    transform: rotate(2.5deg);
   }
 }
 
 @keyframes fairy-flutter {
   to {
-    transform: scaleX(0.72);
+    transform: scaleX(0.78);
   }
 }
 
-@keyframes fairy-legs {
-  50% {
-    transform: rotate(8deg);
-  }
-}
-
-@keyframes fairy-wand {
+@keyframes fairy-glow {
   from {
-    transform: rotate(-10deg);
+    opacity: 0.45;
+    transform: scale(0.85);
   }
   to {
-    transform: rotate(12deg);
+    opacity: 1;
+    transform: scale(1.1);
   }
 }
 
-@keyframes fairy-spark {
+@keyframes fairy-dust {
   0%,
   100% {
-    opacity: 0.1;
+    opacity: 0;
+    transform: translateY(8px);
   }
   50% {
     opacity: 1;
+    transform: translateY(-8px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .fairy svg * {
     animation: none !important;
+  }
+
+  .fairy__dust {
+    opacity: 1;
   }
 }
