@@ -19,6 +19,10 @@ export const AudioPlayerProvider = ({ children }) => {
   // A song from the private collection: { src, name, move, fail, startAt }. The jar
   // knows which one goes next, so it brings its own move().
   const [guest, setGuest] = useState(null);
+  // A song that this player cannot play itself, because it is on Bandcamp's
+  // or waits for something: { name, source, act, move }. While there is one,
+  // the buttons are for it and never start another song on their own.
+  const [outside, setOutside] = useState(null);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -32,7 +36,8 @@ export const AudioPlayerProvider = ({ children }) => {
     }
   }, [trackIndex, isPlaying, guest]);
 
-  const playPauseMusic = () => setIsPlaying((previous) => !previous);
+  const playPauseMusic = () =>
+    outside ? outside.act() : setIsPlaying((previous) => !previous);
   const pauseMusic = () => setIsPlaying(false);
   const toggleShuffle = () => setIsShuffled((previous) => !previous);
 
@@ -48,8 +53,8 @@ export const AudioPlayerProvider = ({ children }) => {
   };
 
   const nextTrack = () => {
-    if (guest) {
-      guest.move(1);
+    if (outside || guest) {
+      (outside || guest).move(1);
       return;
     }
     setTrackIndex((prevIndex) =>
@@ -58,8 +63,8 @@ export const AudioPlayerProvider = ({ children }) => {
   };
 
   const previousTrack = () => {
-    if (guest) {
-      guest.move(-1);
+    if (outside || guest) {
+      (outside || guest).move(-1);
       return;
     }
     setTrackIndex(
@@ -78,7 +83,9 @@ export const AudioPlayerProvider = ({ children }) => {
         playGuest,
         leaveGuest: () => setGuest(null),
         guest,
-        trackName: guest ? guest.name : tracks[trackIndex].name,
+        outside,
+        setOutside,
+        trackName: outside ? outside.name : guest ? guest.name : tracks[trackIndex].name,
         nextTrack,
         previousTrack,
         trackIndex,

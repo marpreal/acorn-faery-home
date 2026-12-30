@@ -45,7 +45,15 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 0 1.1em rgba(255, 176, 40, 0.5)) drop-shadow(0 0.8em 0.8em rgba(0, 0, 0, 0.5));
+}
+
+/* The glow of the honey. Not a filter: it would be redrawn with every drip */
+.honeypod::before {
+  content: "";
+  position: absolute;
+  inset: 5em 0.8em 1em;
+  border-radius: 6em;
+  box-shadow: 0 0 1.6em 0.5em rgba(255, 176, 40, 0.4), 0 1em 1.4em 0.4em rgba(0, 0, 0, 0.5);
 }
 
 .honey-jar__drip {
@@ -215,10 +223,7 @@
   width: 12.5em;
   height: 13.6em;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 45%, #fff8df 55%, #ffe6a3);
-  border-radius: 1.6em;
-  /* Melts into the honey instead of ending in a hard edge */
-  box-shadow: 0 0 0.5em 0.3em #ffdf8f, 0 0 1.3em 0.7em rgba(255, 205, 95, 0.75);
+  border-radius: 1.4em;
 }
 
 .honeypod__screen header {
@@ -347,6 +352,18 @@
   text-decoration: underline;
 }
 
+.honeypod__playing button {
+  padding: 0.2em 0.9em;
+  color: #fff6d8;
+  background: #2a6d4a;
+  border: 2px solid #17442a;
+  border-radius: 999px;
+}
+
+.honeypod__playing button:hover {
+  background: #37835b;
+}
+
 .honeypod__playing > svg {
   width: 4.5em;
 }
@@ -358,7 +375,14 @@
   border-radius: 0.5em;
 }
 
+/* Room for the message and its button */
+.honeypod__playing:has(> button) > img {
+  width: 3.8em;
+  height: 3.8em;
+}
+
 .honeypod__playing > strong {
+  flex: none;
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
@@ -400,10 +424,7 @@
   left: 4.75em;
   width: 8.5em;
   height: 8.5em;
-  color: #6b3c10;
-  background: radial-gradient(circle at 45% 30%, #fffdf0, #fbe5a8 75%, #efcb74);
-  border: 0.15em solid #8a4a14;
-  border-radius: 50%;
+  color: #54280a;
 }
 
 .honeypod__wheel button {
@@ -458,14 +479,13 @@
   inset: calc(50% - 1.65em);
   width: 3.3em;
   height: 3.3em;
-  color: #5a2f0c;
-  background: radial-gradient(circle at 38% 28%, #ffe79a, #f3ab2a 60%, #cf7c10);
+  color: #3d1c06;
   border-radius: 50%;
 }
 
 .honeypod__wheel .honeypod__center:hover {
-  color: #5a2f0c;
-  filter: brightness(1.1);
+  color: #3d1c06;
+  background: rgba(255, 246, 200, 0.35);
 }
 
 /* Drops falling from the long drips, and bees around the jar */
