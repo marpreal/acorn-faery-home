@@ -26,7 +26,12 @@ const transformBooksData = (books) => {
   }, {});
 };
 
-const findYearIndex = (data, year) => Object.keys(data).indexOf(year) || 0;
+const findYearIndex = (data, year) => {
+  const years = Object.keys(data);
+  const index = years.indexOf(String(year));
+  // No books for that year yet: show the most recent one instead
+  return index === -1 ? Math.max(0, years.length - 1) : index;
+};
 
 const updateBooksData = (books, isMultiple, prevData, setCurrentYearIndex) => {
   const newBooksData = transformBooksData(

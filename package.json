@@ -1,7 +1,7 @@
 {
   "name": "acorn-faery-home",
   "version": "0.1.0",
-  "homepage": "https://marpreal.github.io/acorn-faery-home",
+  "homepage": ".",
   "private": true,
   "dependencies": {
     "@heroicons/react": "^2.1.5",
