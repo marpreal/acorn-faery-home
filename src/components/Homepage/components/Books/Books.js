@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
+import { PencilSquareIcon, TrashIcon } from "@heroicons/react/24/solid";
 import bgImage from "../../../../assets/images/bg.jpg";
 import frameImage from "../../../../assets/images/container07.png";
 import AddBookForm from "./components/AddBookForm";
 import { usePassword } from "../../../Password/PasswordContext";
 import PasswordPrompt from "../../../Password/PasswordPrompt";
 import loadingGif from "../../../../assets/images/image29.gif";
+import "../wood.css";
 import "./Books.css";
 import { validMonths } from "./constants";
 import BookCover from "./components/BookCover";
@@ -218,22 +220,26 @@ const Books = () => {
       </div>
       <div className="relative flex flex-col items-center justify-center w-4/5 max-w-lg z-10 mt-24">
         <div className="relative w-full h-[45vh] xs:h-[35vh] p-4 xs:border-0 border-4 border-yellow-800 rounded-lg bg-[#f3e6bf] xs:bg-transparent overflow-auto scroll-container">
-          <div className="flex justify-center items-center mb-6 relative">
+          <div className="books-years">
             {hasPreviousYear && (
               <button
+                type="button"
                 onClick={() => handleYearNavigation(-1)}
-                className="absolute left-0 px-4 py-2 bg-yellow-800 text-white rounded-full hover:bg-yellow-700 transition-transform transform hover:scale-105"
+                aria-label={`Go to ${years[currentYearIndex - 1]}`}
+                className="wood-signpost wood-signpost--left"
               >
-                &lt; Prev
+                {years[currentYearIndex - 1]}
               </button>
             )}
-            <h1 className="text-2xl font-bold text-center">{currentYear}</h1>
+            <h1>{currentYear}</h1>
             {hasNextYear && (
               <button
+                type="button"
                 onClick={() => handleYearNavigation(1)}
-                className="absolute right-0 px-4 py-2 bg-yellow-800 text-white rounded-full hover:bg-yellow-700 transition-transform transform hover:scale-105"
+                aria-label={`Go to ${years[currentYearIndex + 1]}`}
+                className="wood-signpost wood-signpost--right"
               >
-                Next &gt;
+                {years[currentYearIndex + 1]}
               </button>
             )}
           </div>
@@ -270,16 +276,16 @@ const Books = () => {
                               setIsFormVisible(true);
                             }}
                             aria-label={`Edit ${book.title}`}
-                            className="mr-1 p-1 rounded-full hover:bg-yellow-500 transition-transform transform hover:scale-105"
+                            className="books-icon"
                           >
-                            ✎
+                            <PencilSquareIcon />
                           </button>
                           <button
                             onClick={() => handleDelete(book._id)}
                             aria-label={`Delete ${book.title}`}
-                            className="p-1 rounded-full hover:bg-red-500 transition-transform transform hover:scale-105"
+                            className="books-icon books-icon--delete"
                           >
-                            🗑
+                            <TrashIcon />
                           </button>
                         </div>
                       </li>
@@ -299,13 +305,13 @@ const Books = () => {
       <div className="absolute bottom-8 left-8 flex flex-col gap-4">
         <button
           onClick={() => openAddForm(false)}
-          className="px-4 py-2 bg-green-600 text-white rounded-full border border-green-800 shadow-lg hover:bg-green-500 transition-transform transform hover:scale-105"
+          className="wood-plaque"
         >
           Add Single Book
         </button>
         <button
           onClick={() => openAddForm(true)}
-          className="px-4 py-2 bg-yellow-600 text-white rounded-full border border-yellow-800 shadow-lg hover:bg-yellow-500 transition-transform transform hover:scale-105"
+          className="wood-plaque"
         >
           Add Multiple Books
         </button>
@@ -313,7 +319,7 @@ const Books = () => {
 
       <Link
         to="/"
-        className="absolute bottom-8 right-8 px-5 py-2 bg-green-600 text-white rounded-full border border-green-800 shadow-lg hover:bg-green-500 transition-transform transform hover:scale-105"
+        className="wood-plaque absolute bottom-8 right-8"
       >
         Back to Homepage
       </Link>

@@ -1,0 +1,71 @@
+/* Wooden signposts (arrows) and plaques (buttons) */
+.wood-signpost,
+.wood-plaque {
+  color: #f8e7b5;
+  font-family: "Pirata One", cursive;
+  background: linear-gradient(rgba(122, 72, 30, 0.6), rgba(70, 36, 12, 0.7)),
+    url("../../../assets/images/wood.jpg") center / cover;
+  transition: transform 0.2s ease-out, filter 0.2s ease-out;
+}
+
+.wood-signpost {
+  height: 2.5rem;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.wood-signpost--left {
+  padding: 0 1rem 0 1.9rem;
+  clip-path: polygon(0 50%, 1.25rem 0, 100% 0, calc(100% - 0.4rem) 50%, 100% 100%, 1.25rem 100%);
+}
+
+.wood-signpost--right {
+  padding: 0 1.9rem 0 1rem;
+  clip-path: polygon(0 0, calc(100% - 1.25rem) 0, 100% 50%, calc(100% - 1.25rem) 100%, 0 100%, 0.4rem 50%);
+}
+
+.wood-plaque {
+  padding: 0.5rem 1.25rem 0.6rem;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  text-align: center;
+  border: 3px solid #7a4d24;
+  border-radius: 10px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+}
+
+.wood-signpost:hover,
+.wood-plaque:hover {
+  filter: brightness(1.25);
+}
+
+.wood-signpost--left:hover {
+  transform: translateX(-4px);
+}
+
+.wood-signpost--right:hover {
+  transform: translateX(4px);
+}
+
+.wood-plaque:hover {
+  transform: translateY(-3px);
+}
+
+/* The signposts are clipped, so an outline would not show on them */
+.wood-signpost:focus-visible {
+  outline: none;
+  color: #3b2314;
+  background: #e9b949;
+}
+
+.wood-plaque:focus-visible {
+  outline: 3px solid #e9b949;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wood-signpost,
+  .wood-plaque {
+    transition: none;
+  }
+}

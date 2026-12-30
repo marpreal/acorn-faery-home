@@ -1,0 +1,307 @@
+/* The book always fits the screen: longer recipes get more pages */
+.pantry--reading {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 26rem;
+  padding: 4.75rem 1.25rem 1rem;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.book {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 72rem;
+  min-height: 0;
+  margin: 0 auto;
+  perspective: 2400px;
+  background: var(--wood);
+  border: 10px solid var(--wood);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  padding: 1.75rem 2.5rem 0.5rem;
+  background-color: #f3e6bf;
+}
+
+/* The fold in the middle */
+.page--left {
+  background-image: linear-gradient(to left, rgba(91, 55, 25, 0.35), transparent 3rem),
+    radial-gradient(circle at 60% 40%, #fbf2d5, #f3e6bf 60%, #e4cf98);
+  border-radius: 6px 0 0 6px;
+}
+
+.page--right {
+  background-image: linear-gradient(to right, rgba(91, 55, 25, 0.35), transparent 3rem),
+    radial-gradient(circle at 40% 40%, #fbf2d5, #f3e6bf 60%, #e4cf98);
+  border-radius: 0 6px 6px 0;
+}
+
+.page--single {
+  background-image: radial-gradient(circle at 50% 40%, #fbf2d5, #f3e6bf 60%, #e4cf98);
+  border-radius: 6px;
+}
+
+.page__window {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.page__flow {
+  height: 100%;
+  column-count: 1;
+  column-gap: 48px;
+  column-fill: auto;
+  transform: translateX(calc(var(--page) * (-100% - 48px)));
+}
+
+.page__number {
+  height: 1.75rem;
+  text-align: center;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+.page__drawing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* Text */
+.page__title {
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  text-align: center;
+  border-bottom: 3px double #a57c4b;
+}
+
+.page__title p,
+.page h3 {
+  font-family: "IM Fell English", Georgia, serif;
+  font-style: italic;
+}
+
+.page__title h1 {
+  font-family: "Pirata One", cursive;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.page h2 {
+  margin-bottom: 0.6rem;
+  font-family: "Playball", cursive;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  color: var(--moss);
+}
+
+.page h3 {
+  margin: 0.75rem 0 0.4rem;
+  font-size: 1.3rem;
+  color: var(--berry);
+}
+
+.page h2,
+.page h3 {
+  break-after: avoid;
+}
+
+.page li,
+.page__title,
+.page__photo {
+  break-inside: avoid;
+}
+
+.page__steps-start {
+  break-before: column;
+}
+
+.page__ingredients label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.15rem 0;
+  cursor: pointer;
+}
+
+.page__ingredients input {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--moss);
+  transform: translateY(2px);
+}
+
+.page__ingredients input:checked + span {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+}
+
+.page__steps li {
+  position: relative;
+  min-height: 2.25rem;
+  padding: 0.2rem 0 0.8rem 3.1rem;
+  line-height: 1.45;
+  white-space: pre-line;
+  counter-increment: step;
+}
+
+.page__steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: #fdf6dc;
+  background: var(--berry);
+  border-radius: 50%;
+}
+
+.page__photo {
+  max-height: 14rem;
+  margin: 1rem auto 0;
+  border: 6px solid #fdf8e6;
+}
+
+/* The turning leaf */
+.leaf {
+  position: absolute;
+  inset: 0 0 0 50%;
+  z-index: 1;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  animation: turn-leaf 0.9s cubic-bezier(0.45, 0.05, 0.35, 1) both;
+}
+
+.leaf--previous {
+  animation-direction: reverse;
+}
+
+.leaf__side {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.leaf__side--back {
+  transform: rotateY(180deg);
+}
+
+.leaf__side::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(60, 32, 10, 0.45), rgba(60, 32, 10, 0.1));
+  animation: shade-leaf 0.9s ease-in-out both;
+}
+
+@keyframes turn-leaf {
+  from {
+    transform: rotateY(0);
+  }
+  to {
+    transform: rotateY(-180deg);
+  }
+}
+
+@keyframes shade-leaf {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.book-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.book-nav > * {
+  grid-area: 1 / 2;
+}
+
+/* Lighter than on parchment, to stand out on the dark room */
+.book-nav .wood-signpost {
+  height: 2.75rem;
+  font-size: 1.4rem;
+  background: linear-gradient(rgba(176, 112, 52, 0.75), rgba(130, 76, 30, 0.8)),
+    url("../../../../../../assets/images/wood.jpg") center / cover;
+}
+
+.book-nav .wood-signpost--left {
+  grid-area: 1 / 1;
+  justify-self: start;
+}
+
+.book-nav .wood-signpost--right {
+  grid-area: 1 / 3;
+  justify-self: end;
+}
+
+@media (max-width: 760px) {
+  .pantry--reading {
+    padding-inline: 0.75rem;
+  }
+
+  .book {
+    grid-template-columns: 1fr;
+    border-width: 6px;
+  }
+
+  .page {
+    padding: 1.25rem 1.25rem 0.25rem;
+  }
+
+  .leaf {
+    left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .book-nav .wood-signpost--right {
+    animation: nudge 2.4s ease-in-out 1s 2;
+  }
+}
+
+@keyframes nudge {
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+.book-nav .wood-signpost:focus-visible {
+  background: #e9b949;
+}
