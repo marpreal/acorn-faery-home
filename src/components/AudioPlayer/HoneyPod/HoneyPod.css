@@ -2,9 +2,11 @@
   width: 3rem;
   height: 3rem;
   padding: 0.35rem;
-  background: #854d0e;
+  /* Darker than the other buttons, so the honey stands out */
+  background: radial-gradient(circle at 40% 30%, #6b4226, #3d2110);
+  box-shadow: inset 0 0 0 2px #a9764a;
   border-radius: 50%;
-  transition: background 0.2s, transform 0.2s;
+  transition: transform 0.2s;
 }
 
 .honeypod-toggle:hover,
@@ -199,18 +201,17 @@
 
 .honeypod__close {
   position: absolute;
-  top: 0.4em;
-  right: 1.2em;
-  width: 2em;
-  height: 2em;
-  padding: 0.4em;
-  color: #fdf6dc;
-  background: #7a3a12;
+  top: 0.1em;
+  right: 0.7em;
+  width: 2.7em;
+  height: 2.7em;
   border-radius: 50%;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
+  transition: transform 0.2s;
 }
 
 .honeypod__close:hover {
-  background: #a5521c;
+  transform: rotate(12deg) scale(1.1);
 }
 
 /* The label of the jar is the screen */
@@ -530,8 +531,9 @@
 }
 
 .bee--two {
-  top: 2.5em;
-  right: -0.5em;
+  /* Low enough not to land on the twigs that close the jar */
+  top: 6.5em;
+  right: -0.9em;
   width: 1.6em;
   animation: bee-two 11s ease-in-out infinite;
 }

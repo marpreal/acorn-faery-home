@@ -6,7 +6,6 @@ import {
   MusicalNoteIcon,
   PauseIcon,
   PlayIcon,
-  XMarkIcon,
 } from "@heroicons/react/24/solid";
 import axios from "axios";
 import { API_URL, getSession } from "../../../api";
@@ -18,6 +17,7 @@ import JarIcon from "./JarIcon";
 import listedAlbums from "./bandcamp.json";
 import extras from "./extras.json";
 import library from "./library.json";
+import closeTwigs from "../../../assets/images/honey-jar/close.webp";
 import "./HoneyPod.css";
 
 // Bonus songs and albums that Bandcamp only shows to buyers. They can only be
@@ -300,7 +300,7 @@ const HoneyPod = ({ isOpen, onOpen, onClose }) => {
       <button type="button" className="honeypod__lid" aria-label="Lift the lid" />
       <HoneyJar />
       <button type="button" className="honeypod__close" onClick={onClose} aria-label="Close the honey jar">
-        <XMarkIcon />
+        <img src={closeTwigs} alt="" />
       </button>
 
         <div className="honeypod__screen">

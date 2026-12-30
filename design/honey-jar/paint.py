@@ -41,6 +41,7 @@ DEFS = f'''<defs>
 <linearGradient id="drip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe184"/><stop offset=".45" stop-color="#fbb42c"/><stop offset="1" stop-color="#cf6f0b"/></linearGradient>
 <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b97845"/><stop offset=".5" stop-color="#8d5228"/><stop offset="1" stop-color="#5f3013"/></linearGradient>
 <linearGradient id="leafwood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c99263"/><stop offset="1" stop-color="#7c4722"/></linearGradient>
+<linearGradient id="twig" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e2b07a"/><stop offset=".55" stop-color="#b87a42"/><stop offset="1" stop-color="#7d4a22"/></linearGradient>
 <radialGradient id="ball" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d8a57a"/><stop offset=".6" stop-color="#985c34"/><stop offset="1" stop-color="#552a12"/></radialGradient>
 <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ccbd0"/><stop offset=".45" stop-color="#3f8fa6"/><stop offset="1" stop-color="#1d4f6e"/></linearGradient>
 <radialGradient id="red" cx=".45" cy=".3" r=".8"><stop offset="0" stop-color="#e2483f"/><stop offset="1" stop-color="#7d1015"/></radialGradient>
@@ -129,6 +130,13 @@ def arm():
     return f'<path d="M70 100V4C70 -13 95 -13 95 4V100Z" {FUR}/>' + hairs([(74,24,-1),(90,30,1),(75,46,-1),(90,54,1),(80,38,1)]) + '<ellipse cx="82.5" cy="11" rx="6" ry="5" fill="#8d4f2a"/>' + "".join(f'<circle cx="{x}" cy="{y}" r="2.3" fill="#8d4f2a"/>' for x, y in ((76,1.5),(82.5,-1),(89,1.5)))
 def paw():
     return f'<path d="M80 58C78 44 84 37 92 37S106 44 104 58C102 64 82 64 80 58Z" {FUR}/>' + stroke("M88 60V54M96 60V54", "#4a2409", 2.4)
+def close():
+    """Two twigs, crossed, to close the jar"""
+    def twig(a, bud):
+        bark = shape("M-4 -19C-1 -21 3 -20 4 -18L3.4 -6 4.6 4 3.600 18C1 20.500 -3 20 -4.500 18L-3.400 7 -4.800 -5Z", "url(#twig)", 2.6)
+        knot = shape("M3.500 -9L9 -13.500 10.500 -11 4 -5Z", "url(#twig)", 2.2) if bud else shape("M-4 8L-9 4.500 -10 7.500 -4 12Z", "url(#twig)", 2.2)
+        return at(20, 20, a, .92, knot, bark, stroke("M-1.500 -16L-2 -4M1.500 -2L1 14M-1.800 4V13", "#5f3013", 1.3, .75), stroke("M1.200 -17V-8", "#ffe9c4", 1.6, .9), '<ellipse cx="0" cy="-19" rx="3" ry="1.300" fill="#f7dcae"/>')
+    return twig(-45, False) + twig(45, True)
 def nightcap():
     s = shape("M100 26C102 2 112 -22 124 -26 110 -30 94 -24 88 -8 98 -14 104 -12 106 -10 118 -14 150 -4 156 26Z", "url(#cap)", 3) + shape("M100 26C102 2 112 -22 124 -26 142 -22 154 0 156 26Z", "url(#cap)", 3)
     s += star(121, 11, 6) + star(140, 2, 5) + star(131, -13, 3.5) + stroke("M110 2Q114 -10 121 -17", "#d5f1ea", 3, .6)
@@ -138,6 +146,7 @@ def nightcap():
 LAYERS = {
     "body": (body, -4, 50, 296, 482), "lid": (lid, 66, -8, 156, 68), "drip": (drip, 20, 34, 254, 180),
     "bear": (bear, 74, 6, 108, 150), "arm": (arm, 60, -20, 46, 126), "nightcap": (nightcap, 70, -36, 100, 76), "paw": (paw, 74, 32, 36, 36),
+    "close": (close, 0, 0, 40, 40),
 }
 SCALE = 2.5
 if __name__ == "__main__":
