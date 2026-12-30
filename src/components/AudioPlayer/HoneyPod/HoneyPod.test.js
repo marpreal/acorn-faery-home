@@ -65,3 +65,23 @@ test("a private song that fails falls back to Bandcamp", async () => {
   await act(async () => fireEvent.error(audio));
   expect(frame().src).toContain(`track=${first.id}`);
 });
+
+test("songs only for buyers appear with the password", async () => {
+  const open = async () => {
+    const view = render(
+      <PasswordProvider>
+        <AudioPlayerProvider>
+          <HoneyPod isOpen onClose={() => {}} />
+        </AudioPlayerProvider>
+      </PasswordProvider>
+    );
+    await click(/^Albums/);
+    return view;
+  };
+  const { unmount } = await open();
+  expect(screen.queryByText("Nocturnal rituals, Vol II")).toBeNull();
+  unmount();
+  setSession({ token: "t", expiresAt: Date.now() + 60000 });
+  await open();
+  expect(screen.getByText("Nocturnal rituals, Vol II")).toBeTruthy();
+});

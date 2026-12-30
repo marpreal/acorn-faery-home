@@ -14,11 +14,29 @@ import { usePassword } from "../../Password/PasswordContext";
 import { randomOther, useAudioPlayer } from "../AudioPlayerContext";
 import { tracks as houseTracks } from "../Tracks/tracks";
 import { Bees, HoneyJar, JarIcon } from "./HoneyJar";
-import albums from "./bandcamp.json";
+import listedAlbums from "./bandcamp.json";
+import extras from "./extras.json";
 import library from "./library.json";
 import "./HoneyPod.css";
 
-const songs = albums.flatMap((album) => album.tracks.map((track) => ({ ...track, album })));
+// Bonus songs and albums that Bandcamp only shows to buyers. They can only be
+// played from the private storage, so they appear once the password is entered.
+const extraTracks = new Map(extras.map(({ id, tracks }) => [id, tracks]));
+const allAlbums = [
+  ...listedAlbums.map((album) => ({
+    ...album,
+    tracks: [...album.tracks, ...(extraTracks.get(album.id) || [])],
+  })),
+  ...extras.filter(({ title }) => title),
+];
+
+const withSongs = (albums) => ({
+  albums,
+  songs: albums.flatMap((album) => album.tracks.map((track) => ({ ...track, album }))),
+});
+const listedCollection = withSongs(listedAlbums);
+const fullCollection = withSongs(allAlbums);
+const listedSongs = new Set(listedCollection.songs.map(({ id }) => id));
 
 // Songs kept in the private storage, which play without Bandcamp's player
 const privateSongs = new Set(library);
@@ -89,8 +107,9 @@ const HoneyPod = ({ isOpen, onClose }) => {
   const [screens, setScreens] = useState([{ name: "menu" }]);
   const [search, setSearch] = useState("");
   const { isAuthenticated, showPasswordPrompt } = usePassword();
+  const { albums, songs } = isAuthenticated ? fullCollection : listedCollection;
   // Song from the collection, or null for the house songs. Its source is
-  // "bandcamp" (official player), "private" or "loading".
+  // "bandcamp" (official player), "private", "loading" or "failed".
   const [song, setSong] = useState(null);
   const listRef = useRef(null);
   const moveRef = useRef(null);
@@ -132,7 +151,7 @@ const HoneyPod = ({ isOpen, onClose }) => {
       if (!isLatest()) return;
       pauseMusic();
       player.leaveGuest();
-      setSong({ ...next, source: "bandcamp" });
+      setSong({ ...next, source: listedSongs.has(next.id) ? "bandcamp" : "failed" });
     };
 
     pauseMusic();
@@ -191,12 +210,12 @@ const HoneyPod = ({ isOpen, onClose }) => {
   const query = normalize(search.trim());
   const foundAlbums = useMemo(
     () => albums.filter(({ title, artist }) => normalize(`${title} ${artist}`).includes(query)),
-    [query]
+    [albums, query]
   );
   const foundSongs = useMemo(
     () =>
       songs.filter(({ title, album }) => normalize(`${title} ${album.artist}`).includes(query)),
-    [query]
+    [songs, query]
   );
 
   const titles = {
@@ -244,6 +263,8 @@ const HoneyPod = ({ isOpen, onClose }) => {
                 <strong>{song.title}</strong>
                 {song.source === "loading" ? (
                   <p>Pouring the honey...</p>
+                ) : song.source === "failed" ? (
+                  <p>The honey is stuck, try again later</p>
                 ) : (
                   <Progress audioRef={player.audioRef} />
                 )}
@@ -361,7 +382,7 @@ const HoneyPod = ({ isOpen, onClose }) => {
             className="honeypod__center"
             // Bandcamp's player can only be started from inside it
             onClick={song?.source === "bandcamp" ? showPlaying : player.playPauseMusic}
-            disabled={song?.source === "loading"}
+            disabled={song?.source === "loading" || song?.source === "failed"}
             aria-label={
               song?.source === "bandcamp" ? "Show the Bandcamp player" : isPlaying ? "Pause" : "Play"
             }
