@@ -1,12 +1,19 @@
-import React from "react";
+import React, { Suspense, lazy, useCallback, useState } from "react";
 import { Outlet } from "react-router-dom";
 import { useAudioPlayer } from "../AudioPlayer/AudioPlayerContext";
 import image29 from "../../assets/images/image29.gif";
 import { tracks } from "../AudioPlayer/Tracks/tracks";
 import { PlayIcon, PauseIcon, ForwardIcon, BackwardIcon } from "@heroicons/react/24/solid";
+import "../AudioPlayer/HoneyPod/HoneyPod.css";
+
+// Loaded the first time the jar is opened
+const HoneyPod = lazy(() => import("../AudioPlayer/HoneyPod/HoneyPod"));
 
 const Layout = () => {
   const { isPlaying, playPauseMusic, nextTrack, previousTrack, trackIndex } = useAudioPlayer();
+  const [isJarOpen, setIsJarOpen] = useState(false);
+  const [wasJarOpened, setWasJarOpened] = useState(false);
+  const closeJar = useCallback(() => setIsJarOpen(false), []);
 
   return (
     <div>
@@ -73,8 +80,25 @@ const Layout = () => {
               <PlayIcon className="w-8 h-8" />
             </button>
           )}
+          <button
+            type="button"
+            className="honeypod-toggle"
+            aria-label="Honey jar music player"
+            aria-expanded={isJarOpen}
+            onClick={() => {
+              setWasJarOpened(true);
+              setIsJarOpen((previous) => !previous);
+            }}
+          >
+            🍯
+          </button>
         </div>
       </div>
+      {wasJarOpened && (
+        <Suspense fallback={null}>
+          <HoneyPod isOpen={isJarOpen} onClose={closeJar} />
+        </Suspense>
+      )}
     </div>
   );
 };

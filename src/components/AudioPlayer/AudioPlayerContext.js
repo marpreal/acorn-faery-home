@@ -5,36 +5,43 @@ const AudioPlayerContext = createContext();
 
 export const useAudioPlayer = () => useContext(AudioPlayerContext);
 
+export const randomOther = (length, current) => {
+  if (length < 2) return 0;
+  const index = Math.floor(Math.random() * (length - 1));
+  return index >= current ? index + 1 : index;
+};
+
 export const AudioPlayerProvider = ({ children }) => {
   const audioRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [trackIndex, setTrackIndex] = useState(0);
+  const [isShuffled, setIsShuffled] = useState(false);
 
   useEffect(() => {
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.src = tracks[trackIndex].src;
-      audioRef.current.load();
-
-      if (isPlaying) {
-        audioRef.current.play();
-      }
+    const audio = audioRef.current;
+    if (isPlaying) {
+      // Changing songs interrupts the previous play(), which is fine
+      audio.play()?.catch((error) => {
+        if (error.name !== 'AbortError') setIsPlaying(false);
+      });
+    } else {
+      audio.pause();
     }
   }, [trackIndex, isPlaying]);
 
-  const playPauseMusic = () => {
-    if (audioRef.current) {
-      if (isPlaying) {
-        audioRef.current.pause();
-      } else {
-        audioRef.current.play();
-      }
-      setIsPlaying(!isPlaying);
-    }
+  const playPauseMusic = () => setIsPlaying((previous) => !previous);
+  const pauseMusic = () => setIsPlaying(false);
+  const toggleShuffle = () => setIsShuffled((previous) => !previous);
+
+  const playTrack = (index) => {
+    setTrackIndex(index);
+    setIsPlaying(true);
   };
 
   const nextTrack = () => {
-    setTrackIndex((prevIndex) => (prevIndex + 1) % tracks.length);
+    setTrackIndex((prevIndex) =>
+      isShuffled ? randomOther(tracks.length, prevIndex) : (prevIndex + 1) % tracks.length
+    );
   };
 
   const previousTrack = () => {
@@ -49,13 +56,23 @@ export const AudioPlayerProvider = ({ children }) => {
         audioRef,
         isPlaying,
         playPauseMusic,
+        pauseMusic,
+        playTrack,
         nextTrack,
         previousTrack,
         trackIndex,
+        isShuffled,
+        toggleShuffle,
       }}
     >
       {children}
-      <audio ref={audioRef} src={tracks[trackIndex].src} loop />
+      <audio
+        ref={audioRef}
+        src={tracks[trackIndex].src}
+        preload="none"
+        loop={!isShuffled}
+        onEnded={nextTrack}
+      />
     </AudioPlayerContext.Provider>
   );
 };

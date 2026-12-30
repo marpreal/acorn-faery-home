@@ -34,7 +34,7 @@ const HomePage = () => (
           />
           <img src={image01} className="mt-2 w-12 h-12 object-cover" />
           <a
-            href="https://bandcamp.com/hobbitina"
+            href="https://bandcamp.com/koaxial"
             className="text-yellow-800 px-4 py-2 mb-2 sm:mb-0 rounded-lg hover:text-yellow-700 transition text-xl"
           >
             ⚔️🔥⚔️
