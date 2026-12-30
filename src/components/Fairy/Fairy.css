@@ -1,0 +1,78 @@
+.fairy {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.fairy svg {
+  width: min(13rem, 60vw);
+  overflow: visible;
+}
+
+.fairy__body {
+  animation: fairy-hover 2.6s ease-in-out infinite;
+}
+
+.fairy__wings {
+  transform-origin: 80px 80px;
+  animation: fairy-flutter 0.28s ease-in-out infinite alternate;
+}
+
+.fairy__legs {
+  transform-origin: 80px 106px;
+  animation: fairy-legs 2.6s ease-in-out infinite;
+}
+
+.fairy__wand {
+  transform-origin: 89px 80px;
+  animation: fairy-wand 1.3s ease-in-out infinite alternate;
+}
+
+/* The place of each star is in its transform attribute: only fade it here */
+.fairy__spark {
+  animation: fairy-spark 1.8s ease-in-out infinite;
+}
+
+@keyframes fairy-hover {
+  50% {
+    transform: translateY(-9px) rotate(2deg);
+  }
+}
+
+@keyframes fairy-flutter {
+  to {
+    transform: scaleX(0.72);
+  }
+}
+
+@keyframes fairy-legs {
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes fairy-wand {
+  from {
+    transform: rotate(-10deg);
+  }
+  to {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes fairy-spark {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fairy svg * {
+    animation: none !important;
+  }
+}

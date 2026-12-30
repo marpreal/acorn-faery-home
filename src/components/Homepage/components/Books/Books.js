@@ -10,6 +10,7 @@ import loadingGif from "../../../../assets/images/image29.gif";
 import "../wood.css";
 import "./Books.css";
 import { validMonths } from "./constants";
+import { callCuckoo } from "../../../Cuckoo/Cuckoo";
 import AcornScroll from "./components/AcornScroll";
 import BookCover from "./components/BookCover";
 import acorn from "../../../../assets/images/image18.png";
@@ -210,11 +211,10 @@ const Books = () => {
       }}
     >
       <div className="absolute inset-0 z-0 flex justify-center items-center hidden lg:flex">
-        <img
-          src={frameImage}
-          alt="Decorative Frame"
-          className="w-11/12 max-w-screen-xl max-h-screen object-contain"
-        />
+        <div className="books-frame">
+          <img src={frameImage} alt="" />
+          <button type="button" onClick={callCuckoo} aria-label="Make the cuckoo sing" />
+        </div>
       </div>
       <div className="relative flex flex-col items-center justify-center w-4/5 max-w-lg z-10 mt-24">
         <AcornScroll

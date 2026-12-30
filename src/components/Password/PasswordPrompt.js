@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import '../Homepage/components/wood.css';
+import Fairy from '../Fairy/Fairy';
 import './PasswordPrompt.css';
 
 const messages = {
@@ -34,7 +35,7 @@ const PasswordPrompt = ({ onSubmit, onClose }) => {
   return (
     <div className="password-overlay">
       <form
-        className="password-note"
+        className={`password-note ${isChecking ? 'password-note--waiting' : ''}`}
         onSubmit={handleSubmit}
         role="dialog"
         aria-modal="true"
@@ -52,9 +53,11 @@ const PasswordPrompt = ({ onSubmit, onClose }) => {
           autoFocus
           required
         />
-        <p role="status">
-          {error || (isChecking && 'Knocking... the server may take a minute to wake up.')}
-        </p>
+        {isChecking ? (
+          <Fairy>A fairy is off to wake the server... it can take a minute.</Fairy>
+        ) : (
+          <p role="status">{error}</p>
+        )}
         <div>
           <button type="button" className="wood-plaque" onClick={onClose}>
             Close

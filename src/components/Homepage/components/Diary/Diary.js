@@ -8,6 +8,7 @@ import midsummerEve from "../../../../assets/images/midsummer-eve.jpg";
 import { usePassword } from "../../../Password/PasswordContext";
 import { fromKey, longDate, monthDays, partLabel, toKey } from "./diaryUtils";
 import { monthPicture } from "./monthPictures";
+import Fairy from "../../../Fairy/Fairy";
 import StoryText from "./StoryText";
 import "../wood.css";
 import "../Recipes/Recipes.css";
@@ -236,7 +237,7 @@ const OpenDiary = ({ onLock }) => {
             onSelect={selectDay}
           />
           <p className="diary__hint">
-            {status === "loading" && "Turning the key... it can take a minute."}
+            {status === "loading" && "It can take a minute"}
             {status === "error" && "The diary would not open. Reload the page to try again."}
             {status === "ready" &&
               (marked.size === 0
@@ -255,29 +256,35 @@ const OpenDiary = ({ onLock }) => {
             <span className="diary__day">{day}</span>
           </h2>
           <div className="diary__entry">
-            {parts.map((part, index) => (
-              <Part
-                key={part._id}
-                part={part}
-                label={partLabel(selected, part, parts[index - 1])}
-                onSave={(text) => send("put", `${selected}/parts/${part._id}`, { text })}
-                onDelete={() => send("delete", `${selected}/parts/${part._id}`)}
-              />
-            ))}
-            <form onSubmit={addPart}>
-              <textarea
-                value={draft}
-                onChange={({ target }) => changeDraft(target.value)}
-                rows={parts.length ? 4 : 9}
-                maxLength={20000}
-                placeholder={parts.length ? "Keep writing..." : "Dear diary..."}
-                aria-label="New text"
-              />
-              {error && <p role="alert">{error}</p>}
-              <button type="submit" className="wood-plaque" disabled={isSaving || status !== "ready" || !draft.trim()}>
-                {isSaving ? "Saving..." : parts.length ? "Add to this day" : "Save this day"}
-              </button>
-            </form>
+            {status === "loading" ? (
+              <Fairy>A fairy is fetching your pages...</Fairy>
+            ) : (
+              <>
+                {parts.map((part, index) => (
+                  <Part
+                    key={part._id}
+                    part={part}
+                    label={partLabel(selected, part, parts[index - 1])}
+                    onSave={(text) => send("put", `${selected}/parts/${part._id}`, { text })}
+                    onDelete={() => send("delete", `${selected}/parts/${part._id}`)}
+                  />
+                ))}
+                <form onSubmit={addPart}>
+                  <textarea
+                    value={draft}
+                    onChange={({ target }) => changeDraft(target.value)}
+                    rows={parts.length ? 4 : 9}
+                    maxLength={20000}
+                    placeholder={parts.length ? "Keep writing..." : "Dear diary..."}
+                    aria-label="New text"
+                  />
+                  {error && <p role="alert">{error}</p>}
+                  <button type="submit" className="wood-plaque" disabled={isSaving || status !== "ready" || !draft.trim()}>
+                    {isSaving ? "Saving..." : parts.length ? "Add to this day" : "Save this day"}
+                  </button>
+                </form>
+              </>
+            )}
           </div>
         </div>
       </article>

@@ -271,6 +271,12 @@
   scrollbar-width: thin;
 }
 
+.diary__entry .fairy {
+  padding-top: 1.5rem;
+  font-size: 1.45rem;
+  color: var(--blue);
+}
+
 /* The pause: a line with the time in the middle */
 .diary-part h3 {
   display: flex;
