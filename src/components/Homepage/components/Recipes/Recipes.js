@@ -14,6 +14,7 @@ import {
   parseIngredients,
   parseSteps,
 } from "./recipeUtils";
+import { searchRecipes } from "./searchRecipes";
 import "./Recipes.css";
 import MushroomHome from "../MushroomHome";
 
@@ -69,11 +70,15 @@ const RecipeCard = ({ recipe, onEdit, onDelete }) => {
   );
 };
 
+// Kept while a recipe is open, so that coming back shows the same search
+const lastSearch = { query: "", category: "" };
+
 const Recipes = () => {
   const [recipes, setRecipes] = useState([]);
   const [status, setStatus] = useState("loading");
   const [notice, setNotice] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState(lastSearch.category);
+  const [query, setQuery] = useState(lastSearch.query);
   // null: closed, {}: new recipe, recipe: editing it
   const [formRecipe, setFormRecipe] = useState(null);
   const { isAuthenticated, showPasswordPrompt } = usePassword();
@@ -90,6 +95,11 @@ const Recipes = () => {
         setStatus("error");
       });
   }, []);
+
+  useEffect(() => {
+    lastSearch.query = query;
+    lastSearch.category = selectedCategory;
+  }, [query, selectedCategory]);
 
   const withPassword = (action) =>
     isAuthenticated ? action() : showPasswordPrompt(action);
@@ -108,6 +118,10 @@ const Recipes = () => {
             ? previous.map((recipe) => (recipe._id === id ? data : recipe))
             : [...previous, data]
         );
+        if (!id) {
+          setQuery("");
+          setSelectedCategory("");
+        }
         setFormRecipe(null);
       } catch (error) {
         console.error("Error saving recipe:", error);
@@ -127,7 +141,9 @@ const Recipes = () => {
       }
     });
 
-  const visibleRecipes = recipes.filter(
+  const isSearching = query.trim() !== "";
+  const foundRecipes = searchRecipes(recipes, query);
+  const visibleRecipes = foundRecipes.filter(
     (recipe) => !selectedCategory || recipe.category === selectedCategory
   );
 
@@ -137,6 +153,25 @@ const Recipes = () => {
         <h1>The Acorn Pantry</h1>
         <p>Recipes from a small forest kitchen</p>
       </header>
+
+      <div className="pantry__search" role="search">
+        <span aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          onKeyDown={(event) => event.key === "Escape" && setQuery("")}
+          placeholder="Banana, chocolate, bread..."
+          aria-label="Search recipes by name or ingredient"
+          autoComplete="off"
+          enterKeyHint="search"
+        />
+        {query && (
+          <button type="button" onClick={() => setQuery("")} aria-label="Clear the search">
+            ✕
+          </button>
+        )}
+      </div>
 
       <div className="pantry__filters" role="group" aria-label="Filter by category">
         {[{ id: "", label: "All", icon: "🍄" }, ...CATEGORIES].map(
@@ -170,8 +205,28 @@ const Recipes = () => {
           The pantry door is stuck. Reload the page to try again.
         </p>
       )}
+      {status === "ready" && (
+        <p className="pantry__count" role="status">
+          {isSearching &&
+            visibleRecipes.length > 0 &&
+            `${visibleRecipes.length} ${visibleRecipes.length === 1 ? "recipe" : "recipes"} found`}
+        </p>
+      )}
       {status === "ready" && visibleRecipes.length === 0 && (
-        <p className="pantry__message">Nothing on this shelf yet.</p>
+        <div className="pantry__message">
+          <p>
+            {isSearching
+              ? `No recipe with “${query.trim()}” on ${
+                  selectedCategory ? "this shelf" : "any shelf"
+                }.`
+              : "Nothing on this shelf yet."}
+          </p>
+          {isSearching && foundRecipes.length > 0 && (
+            <button type="button" onClick={() => setSelectedCategory("")}>
+              Look on all the shelves ({foundRecipes.length})
+            </button>
+          )}
+        </div>
       )}
 
       <ul className="pantry__cards">
