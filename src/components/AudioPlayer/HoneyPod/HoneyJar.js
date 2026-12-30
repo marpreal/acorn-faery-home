@@ -39,11 +39,11 @@ export const Bees = () => (
 );
 
 const BODY =
-  "M76 62C30 84 8 130 8 214V360C8 446 42 492 96 492H192C246 492 280 446 280 360V214C280 130 258 84 212 62Z";
+  "M76 62C30 84 8 130 8 214V388C8 474 42 520 96 520H192C246 520 280 474 280 388V214C280 130 258 84 212 62Z";
 
 // The player itself: a pot of honey overflowing from under its wooden lid
 export const HoneyJar = () => (
-  <svg className="honey-jar" viewBox="0 0 288 500" aria-hidden="true">
+  <svg className="honey-jar" viewBox="0 0 288 528" aria-hidden="true">
     <defs>
       <linearGradient id="jar-honey" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stopColor="#ffc94d" />
@@ -79,8 +79,8 @@ export const HoneyJar = () => (
     <path d={BODY} fill="url(#jar-honey)" />
     <path d={BODY} fill="url(#jar-comb)" />
     <path d={BODY} fill="url(#jar-shade)" stroke="#6b3a0c" strokeWidth="4" />
-    <path d="M24 330V220C24 160 36 122 58 98" fill="none" stroke="#fff6d2" strokeOpacity="0.8" strokeWidth="8" strokeLinecap="round" />
-    <path d="M25 372V356" stroke="#fff6d2" strokeOpacity="0.8" strokeWidth="8" strokeLinecap="round" />
+    <path d="M24 352V220C24 160 36 122 58 98" fill="none" stroke="#fff6d2" strokeOpacity="0.8" strokeWidth="8" strokeLinecap="round" />
+    <path d="M25 394V378" stroke="#fff6d2" strokeOpacity="0.8" strokeWidth="8" strokeLinecap="round" />
 
     <g stroke="#5a2f0c" strokeWidth="3">
       <rect x="126" y="3" width="36" height="16" rx="8" fill="url(#jar-wood)" />
