@@ -4,6 +4,7 @@ import { useAudioPlayer } from "../AudioPlayer/AudioPlayerContext";
 import image29 from "../../assets/images/image29.gif";
 import { tracks } from "../AudioPlayer/Tracks/tracks";
 import { PlayIcon, PauseIcon, ForwardIcon, BackwardIcon } from "@heroicons/react/24/solid";
+import { JarIcon } from "../AudioPlayer/HoneyPod/HoneyJar";
 import "../AudioPlayer/HoneyPod/HoneyPod.css";
 
 // Loaded the first time the jar is opened
@@ -83,13 +84,15 @@ const Layout = () => {
           <button
             type="button"
             className="honeypod-toggle"
-            aria-label="Honey music player"
+            aria-label="Honey jar music player"
             aria-expanded={isJarOpen}
             onClick={() => {
               setWasJarOpened(true);
               setIsJarOpen((previous) => !previous);
             }}
-          />
+          >
+            <JarIcon />
+          </button>
         </div>
       </div>
       {wasJarOpened && (
