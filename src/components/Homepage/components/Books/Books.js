@@ -13,7 +13,7 @@ import { validMonths } from "./constants";
 import AcornScroll from "./components/AcornScroll";
 import BookCover from "./components/BookCover";
 import acorn from "../../../../assets/images/image18.png";
-import MushroomHome from "../MushroomHome";
+import LittleHouse from "../LittleHouse";
 
 const BASE_URL = `${API_URL}/books`;
 
@@ -316,7 +316,7 @@ const Books = () => {
       </div>
 
       <div className="home-corner">
-        <MushroomHome />
+        <LittleHouse house="toadstool" />
       </div>
 
       {isFormVisible && (

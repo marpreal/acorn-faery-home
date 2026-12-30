@@ -1,35 +1,51 @@
-/* Little wooden signs, one per section */
+/* Little wooden signs, one per section, painted by design/houses/paint.py */
 .home-menu {
   display: flex;
   flex-direction: column;
   flex: none;
-  gap: 0.75rem;
-  width: 7.9rem;
+  gap: 0.6rem;
+  width: 8.5rem;
+}
+
+/* Inside the cuckoo frame there is room up to the wood */
+@media (min-width: 1024px) {
+  .home-menu {
+    width: 9.75rem;
+    margin-right: -1.85rem;
+  }
 }
 
 .home-menu a {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.4rem 1.4rem 0.5rem 0.75rem;
-  color: #f8e7b5;
-  font-size: 1.25rem;
-  line-height: 1.2;
-  background: linear-gradient(rgba(150, 92, 40, 0.65), rgba(92, 50, 18, 0.7)),
-    url("../../assets/images/wood.jpg") center / cover;
-  clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 50%, calc(100% - 1rem) 100%, 0 100%, 0.35rem 50%);
+  position: relative;
+  color: #fff3cf;
+  font-size: 1.35rem;
+  line-height: 1;
+  text-shadow: 0 1px 1px #2e1708, 0 0 5px #2e1708;
+  filter: drop-shadow(0 3px 4px rgba(46, 23, 8, 0.45));
   transition: transform 0.2s ease-out, filter 0.2s ease-out;
 }
 
+.home-menu img {
+  display: block;
+  width: 100%;
+}
+
+.home-menu span {
+  position: absolute;
+  top: 48%;
+  left: 60.5%;
+  transform: translate(-50%, -50%);
+}
+
 .home-menu a:hover {
-  filter: brightness(1.2);
-  transform: translateX(5px);
+  filter: drop-shadow(0 4px 5px rgba(46, 23, 8, 0.5)) brightness(1.12);
+  transform: translateX(4px) rotate(-1.5deg);
 }
 
 .home-menu a:focus-visible {
-  outline: none;
-  color: #3b2314;
-  background: #e9b949;
+  outline: 3px solid #2c6a7c;
+  outline-offset: 1px;
+  border-radius: 8px;
 }
 
 @media (max-width: 639px) {
@@ -38,6 +54,10 @@
     justify-content: center;
     width: 100%;
     margin-top: 1rem;
+  }
+
+  .home-menu a {
+    width: 8.5rem;
   }
 }
 

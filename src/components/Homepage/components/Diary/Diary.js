@@ -14,7 +14,7 @@ import "../wood.css";
 import "../Recipes/Recipes.css";
 import "../Recipes/components/Details/RecipeBook.css";
 import "./Diary.css";
-import MushroomHome from "../MushroomHome";
+import LittleHouse from "../LittleHouse";
 
 const DIARY_URL = `${API_URL}/diary`;
 const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
@@ -290,7 +290,7 @@ const OpenDiary = ({ onLock }) => {
       </article>
 
       <nav className="pantry__actions">
-        <MushroomHome />
+        <LittleHouse house="acorn" />
         <button type="button" className="wood-plaque" onClick={onLock}>
           Lock the diary
         </button>
@@ -317,7 +317,7 @@ const Diary = () => {
         </span>
         <span className="diary-cover__note">Private. Tap to unlock</span>
       </button>
-      <MushroomHome />
+      <LittleHouse house="acorn" />
     </main>
   );
 };

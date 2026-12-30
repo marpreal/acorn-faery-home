@@ -16,7 +16,7 @@ import {
 } from "./recipeUtils";
 import { searchRecipes } from "./searchRecipes";
 import "./Recipes.css";
-import MushroomHome from "../MushroomHome";
+import LittleHouse from "../LittleHouse";
 
 const RecipeCard = ({ recipe, onEdit, onDelete }) => {
   const [confirming, setConfirming] = useState(false);
@@ -241,7 +241,7 @@ const Recipes = () => {
       </ul>
 
       <nav className="pantry__actions">
-        <MushroomHome />
+        <LittleHouse house="teapot" />
         <button
           type="button"
           className="pantry-button"

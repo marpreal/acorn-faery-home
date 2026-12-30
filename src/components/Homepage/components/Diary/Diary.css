@@ -71,6 +71,12 @@
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
 }
 
+@media (max-width: 480px) {
+  .diary-cover__clasp {
+    right: -0.9rem;
+  }
+}
+
 .diary-cover__clasp svg {
   width: 1.9rem;
 }

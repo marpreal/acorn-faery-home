@@ -1,0 +1,140 @@
+/* Painted by design/houses/paint.py. The walls and the door are two pictures of
+   the same size, so the places below are parts of that picture */
+.little-house {
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--size);
+  --size: 6.5rem;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.5));
+  transition: transform 0.25s ease-out;
+}
+
+.little-house--toadstool {
+  --hinge: 35.7%;
+  --smoke-x: 69.5%;
+  --smoke-y: 2%;
+}
+
+.little-house--teapot {
+  --hinge: 31.4%;
+  --smoke-x: 94%;
+  --smoke-y: 31%;
+}
+
+.little-house--acorn {
+  --hinge: 42.4%;
+  --smoke-x: 67%;
+  --smoke-y: 2%;
+}
+
+.little-house img {
+  display: block;
+  width: 100%;
+}
+
+/* On wide screens it stands in the corner, the same in every section */
+@media (min-width: 1440px) {
+  .little-house {
+    position: fixed;
+    bottom: 1.25rem;
+    left: 1.75rem;
+    z-index: 30;
+    --size: 11rem;
+  }
+}
+
+.little-house .little-house__door {
+  position: absolute;
+  inset: 0;
+  transform-origin: var(--hinge) 80%;
+  transition: transform 0.4s ease-in-out;
+}
+
+.little-house:is(:hover, :focus-visible, .little-house--open) .little-house__door {
+  transform: skewY(12deg) scaleX(0.2);
+}
+
+.little-house:hover {
+  transform: scale(1.05);
+}
+
+.little-house:focus-visible {
+  outline: 3px solid #e9b949;
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+.little-house__sign {
+  position: absolute;
+  top: 78.3%;
+  left: 80.5%;
+  color: #fdf0c8;
+  font-family: "Pirata One", cursive;
+  font-size: calc(var(--size) * 0.092);
+  line-height: 1;
+  text-shadow: 0 1px 2px #2e1708;
+  transform: translate(-50%, -50%) rotate(-1deg);
+}
+
+.little-house__smoke i {
+  position: absolute;
+  top: var(--smoke-y);
+  left: var(--smoke-x);
+  width: calc(var(--size) * 0.07);
+  height: calc(var(--size) * 0.07);
+  background: #fdf6dc;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.little-house:is(:hover, :focus-visible, .little-house--open) .little-house__smoke i {
+  animation: little-house-smoke 2.4s ease-out infinite;
+}
+
+.little-house .little-house__smoke i:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.little-house .little-house__smoke i:nth-child(3) {
+  animation-delay: 1s;
+}
+
+@keyframes little-house-smoke {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.5);
+  }
+  30% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(20%, -350%) scale(1.2);
+  }
+}
+
+/* The way in is on the right in the books: their buttons make room for it */
+.home-corner {
+  position: absolute;
+  right: 2rem;
+  bottom: 1.5rem;
+}
+
+@media (min-width: 1440px) {
+  .books-add {
+    right: 2rem;
+    left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .little-house,
+  .little-house .little-house__door {
+    transition: none;
+  }
+
+  .little-house .little-house__smoke i {
+    animation: none !important;
+  }
+}

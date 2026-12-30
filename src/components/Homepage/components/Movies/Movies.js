@@ -7,7 +7,7 @@ import AddBookForm from "./components/AddBookForm";
 import { usePassword } from "../../../Password/PasswordContext";
 import loadingGif from "../../../../assets/images/image29.gif";
 import "./Movies.css";
-import MushroomHome from "../MushroomHome";
+import LittleHouse from "../LittleHouse";
 
 const BASE_URL = `${API_URL}/books`;
 
@@ -280,7 +280,7 @@ const Movies = () => {
       </div>
 
       <div className="home-corner">
-        <MushroomHome />
+        <LittleHouse house="toadstool" />
       </div>
 
       {isFormVisible && (

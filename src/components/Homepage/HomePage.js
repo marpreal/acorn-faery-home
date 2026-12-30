@@ -5,6 +5,9 @@ import CuckooFrame from "./components/CuckooFrame/CuckooFrame";
 import avatarImage from "../../assets/images/arrietty.webp";
 import image01 from "../../assets/images/image01.png";
 import image18 from "../../assets/images/image18.png";
+import signBooks from "../../assets/images/houses/sign-books.webp";
+import signDiary from "../../assets/images/houses/sign-diary.webp";
+import signRecipes from "../../assets/images/houses/sign-recipes.webp";
 import "./HomePage.css";
 
 const HomePage = () => (
@@ -102,13 +105,16 @@ const HomePage = () => (
 
         <nav className="home-menu" aria-label="Sections">
           <Link to="/books">
-            <span aria-hidden="true">📖</span> Books
+            <img src={signBooks} alt="" />
+            <span>Books</span>
           </Link>
           <Link to="/recipes">
-            <span aria-hidden="true">🍯</span> Recipes
+            <img src={signRecipes} alt="" />
+            <span>Recipes</span>
           </Link>
           <Link to="/diary">
-            <span aria-hidden="true">🪶</span> Diary
+            <img src={signDiary} alt="" />
+            <span>Diary</span>
           </Link>
         </nav>
       </div>
