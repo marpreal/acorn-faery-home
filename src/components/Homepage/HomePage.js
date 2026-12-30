@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import bgImage from "../../assets/images/bg.jpg";
-import frameImage from "../../assets/images/container07.png";
+import CuckooFrame from "./components/CuckooFrame/CuckooFrame";
 import avatarImage from "../../assets/images/arrietty.webp";
 import image01 from "../../assets/images/image01.png";
 import image18 from "../../assets/images/image18.png";
@@ -18,11 +18,7 @@ const HomePage = () => (
     }}
   >
     <div className="absolute inset-0 z-0 flex justify-center items-center hidden lg:flex">
-      <img
-        src={frameImage}
-        alt="Decorative Frame"
-        className="w-11/12 max-w-screen-xl max-h-screen object-contain"
-      />
+      <CuckooFrame />
     </div>
 
     <div className="absolute flex flex-col items-center justify-center w-4/5 max-w-lg z-10 mt-24">

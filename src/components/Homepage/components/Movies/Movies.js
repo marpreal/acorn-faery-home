@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { API_URL } from "../../../../api";
 import bgImage from "../../../../assets/images/bg.jpg";
-import frameImage from "../../../../assets/images/container07.png";
+import CuckooFrame from "../CuckooFrame/CuckooFrame";
 import AddBookForm from "./components/AddBookForm";
 import { usePassword } from "../../../Password/PasswordContext";
 import loadingGif from "../../../../assets/images/image29.gif";
@@ -189,11 +189,7 @@ const Movies = () => {
       }}
     >
       <div className="absolute inset-0 z-0 flex justify-center items-center hidden lg:flex">
-        <img
-          src={frameImage}
-          alt="Decorative Frame"
-          className="w-11/12 max-w-screen-xl max-h-screen object-contain"
-        />
+        <CuckooFrame />
       </div>
 
       <div className="relative flex flex-col items-center justify-center w-4/5 max-w-lg z-10 mt-24">

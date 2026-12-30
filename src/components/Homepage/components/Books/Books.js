@@ -3,14 +3,13 @@ import axios from "axios";
 import { API_URL } from "../../../../api";
 import { PencilSquareIcon, TrashIcon } from "@heroicons/react/24/solid";
 import bgImage from "../../../../assets/images/bg.jpg";
-import frameImage from "../../../../assets/images/container07.png";
+import CuckooFrame from "../CuckooFrame/CuckooFrame";
 import AddBookForm from "./components/AddBookForm";
 import { usePassword } from "../../../Password/PasswordContext";
 import loadingGif from "../../../../assets/images/image29.gif";
 import "../wood.css";
 import "./Books.css";
 import { validMonths } from "./constants";
-import { callCuckoo } from "../../../Cuckoo/Cuckoo";
 import AcornScroll from "./components/AcornScroll";
 import BookCover from "./components/BookCover";
 import acorn from "../../../../assets/images/image18.png";
@@ -211,10 +210,7 @@ const Books = () => {
       }}
     >
       <div className="absolute inset-0 z-0 flex justify-center items-center hidden lg:flex">
-        <div className="books-frame">
-          <img src={frameImage} alt="" />
-          <button type="button" onClick={callCuckoo} aria-label="Make the cuckoo sing" />
-        </div>
+        <CuckooFrame />
       </div>
       <div className="relative flex flex-col items-center justify-center w-4/5 max-w-lg z-10 mt-24">
         <AcornScroll
