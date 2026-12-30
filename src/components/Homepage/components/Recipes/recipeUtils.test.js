@@ -1,4 +1,7 @@
-import { countItems, parseIngredients, parseSteps } from "./recipeUtils";
+import {
+  FAVORITES,
+  favoritesFirst,
+  isOnShelf, countItems, parseIngredients, parseSteps } from "./recipeUtils";
 
 test("splits ingredients into sections and drops the dashes", () => {
   expect(
@@ -31,4 +34,18 @@ test("treats each line as a step when nothing is numbered", () => {
 test("copes with empty recipes", () => {
   expect(parseIngredients(undefined)).toEqual([]);
   expect(parseSteps([""])).toEqual([]);
+});
+
+test("favourites come first, and have a shelf across the others", () => {
+  const recipes = [
+    { title: "A", category: "desserts" },
+    { title: "B", category: "desserts", favorite: true },
+    { title: "C", category: "main", favorite: true },
+    { title: "D", category: "main", favorite: false },
+  ];
+  const titles = (list) => list.map(({ title }) => title).join("");
+  expect(titles(favoritesFirst(recipes))).toBe("BCAD");
+  expect(titles(recipes.filter((recipe) => isOnShelf(recipe, FAVORITES)))).toBe("BC");
+  expect(titles(recipes.filter((recipe) => isOnShelf(recipe, "desserts")))).toBe("AB");
+  expect(titles(recipes.filter((recipe) => isOnShelf(recipe, "")))).toBe("ABCD");
 });

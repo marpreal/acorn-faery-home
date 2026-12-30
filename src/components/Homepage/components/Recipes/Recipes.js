@@ -8,9 +8,12 @@ import RecipeDrawing from "./RecipeDrawing";
 import AddRecipeForm from "./components/Form/AddRecipeForm";
 import {
   CATEGORIES,
+  FAVORITES,
   RECIPES_URL,
   countItems,
+  favoritesFirst,
   getCategory,
+  isOnShelf,
   parseIngredients,
   parseSteps,
 } from "./recipeUtils";
@@ -18,7 +21,7 @@ import { searchRecipes } from "./searchRecipes";
 import "./Recipes.css";
 import LittleHouse from "../LittleHouse";
 
-const RecipeCard = ({ recipe, onEdit, onDelete }) => {
+const RecipeCard = ({ recipe, onEdit, onDelete, onFavorite }) => {
   const [confirming, setConfirming] = useState(false);
   const category = getCategory(recipe.category);
 
@@ -33,6 +36,19 @@ const RecipeCard = ({ recipe, onEdit, onDelete }) => {
           {countItems(parseSteps(recipe.instructions))} steps
         </p>
       </Link>
+      <button
+        type="button"
+        className="recipe-card__heart"
+        aria-pressed={Boolean(recipe.favorite)}
+        aria-label={`${recipe.title}, favourite`}
+        title={recipe.favorite ? "Take off the favourites" : "Add to the favourites"}
+        onClick={onFavorite}
+      >
+        <svg viewBox="0 0 32 30" aria-hidden="true">
+          <path d="M16 27C7 20 2 15 3 9C4 2 13 1 16 8C19 1 28 2 29 9C30 15 25 20 16 27Z" />
+          <path className="recipe-card__shine" d="M7 11Q7 6 11 6" />
+        </svg>
+      </button>
       <div className="recipe-card__foot">
         {confirming ? (
           <>
@@ -141,11 +157,21 @@ const Recipes = () => {
       }
     });
 
+  const toggleFavorite = ({ _id, favorite }) =>
+    withPassword(async () => {
+      setNotice("");
+      try {
+        const { data } = await axios.put(`${RECIPES_URL}/${_id}`, { favorite: !favorite });
+        setRecipes((previous) => previous.map((recipe) => (recipe._id === _id ? data : recipe)));
+      } catch (error) {
+        console.error("Error saving the favourite:", error);
+        setNotice("The favourite could not be saved. Please try again.");
+      }
+    });
+
   const isSearching = query.trim() !== "";
-  const foundRecipes = searchRecipes(recipes, query);
-  const visibleRecipes = foundRecipes.filter(
-    (recipe) => !selectedCategory || recipe.category === selectedCategory
-  );
+  const foundRecipes = searchRecipes(favoritesFirst(recipes), query);
+  const visibleRecipes = foundRecipes.filter((recipe) => isOnShelf(recipe, selectedCategory));
 
   return (
     <main className="pantry">
@@ -174,7 +200,11 @@ const Recipes = () => {
       </div>
 
       <div className="pantry__filters" role="group" aria-label="Filter by category">
-        {[{ id: "", label: "All", icon: "🍄" }, ...CATEGORIES].map(
+        {[
+          { id: "", label: "All", icon: "🍄" },
+          { id: FAVORITES, label: "Favourites", icon: "❤️" },
+          ...CATEGORIES,
+        ].map(
           ({ id, label, icon }) => (
             <button
               key={label}
@@ -235,6 +265,7 @@ const Recipes = () => {
             key={recipe._id}
             recipe={recipe}
             onEdit={() => setFormRecipe(recipe)}
+            onFavorite={() => toggleFavorite(recipe)}
             onDelete={() => deleteRecipe(recipe._id)}
           />
         ))}

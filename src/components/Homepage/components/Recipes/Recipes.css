@@ -279,6 +279,46 @@
   color: var(--ink-soft);
 }
 
+.recipe-card__heart {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 2.6rem;
+  padding: 0.4rem;
+  transition: transform 0.2s ease-out;
+}
+
+.recipe-card__heart path {
+  fill: transparent;
+  stroke: #a57c4b;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.recipe-card__heart .recipe-card__shine {
+  stroke: none;
+}
+
+.recipe-card__heart[aria-pressed="true"] path {
+  fill: #c23a34;
+  stroke: #4a2a14;
+}
+
+.recipe-card__heart[aria-pressed="true"] .recipe-card__shine {
+  fill: none;
+  stroke: #f7b0a0;
+  stroke-linecap: round;
+}
+
+.recipe-card__heart:hover {
+  transform: scale(1.15) rotate(-6deg);
+}
+
+.recipe-card__heart:focus-visible {
+  outline: 3px solid #e9b949;
+  border-radius: 8px;
+}
+
 .recipe-card__foot {
   display: flex;
   align-items: center;

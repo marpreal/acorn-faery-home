@@ -10,6 +10,18 @@ export const CATEGORIES = [
   { id: "drinks", label: "Drinks", icon: "🍵" },
 ];
 
+// Not a shelf of its own: the recipes with a heart, from all of them
+export const FAVORITES = "favorites";
+
+export const isOnShelf = (recipe, shelf) =>
+  !shelf || (shelf === FAVORITES ? Boolean(recipe.favorite) : recipe.category === shelf);
+
+// Favourites first, and the rest as they were
+export const favoritesFirst = (recipes) => [
+  ...recipes.filter((recipe) => recipe.favorite),
+  ...recipes.filter((recipe) => !recipe.favorite),
+];
+
 export const getCategory = (id) =>
   CATEGORIES.find((category) => category.id === id) || {
     id: "",
