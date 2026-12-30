@@ -128,7 +128,7 @@ const HoneyPod = ({ isOpen, onClose }) => {
   const playSong = async (next) => {
     const request = ++lastRequest.current;
     const isLatest = () => request === lastRequest.current;
-    const useBandcamp = () => {
+    const fallBackToBandcamp = () => {
       if (!isLatest()) return;
       pauseMusic();
       player.leaveGuest();
@@ -138,7 +138,7 @@ const HoneyPod = ({ isOpen, onClose }) => {
     pauseMusic();
     showPlaying();
     if (!isAuthenticated || !privateSongs.has(next.id)) {
-      useBandcamp();
+      fallBackToBandcamp();
       return;
     }
     setSong({ ...next, source: "loading" });
@@ -150,10 +150,10 @@ const HoneyPod = ({ isOpen, onClose }) => {
         src: data.url,
         name: next.title,
         move: (direction) => moveRef.current(direction),
-        fail: useBandcamp,
+        fail: fallBackToBandcamp,
       });
     } catch {
-      useBandcamp();
+      fallBackToBandcamp();
     }
   };
   const playHouse = (index) => {
