@@ -6,7 +6,7 @@
   aspect-ratio: 1440 / 897;
 }
 
-.cuckoo-frame svg {
+.cuckoo-frame__hands {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -15,13 +15,14 @@
   filter: drop-shadow(0.5px 1.5px 0.8px rgba(90, 50, 20, 0.45));
 }
 
-.cuckoo-frame img {
+.cuckoo-frame > img {
+  position: relative;
   width: 100%;
   height: 100%;
 }
 
 /* Over the bird painted on the frame */
-.cuckoo-frame button {
+.cuckoo-frame > button {
   position: absolute;
   top: 1%;
   left: 41%;
@@ -30,6 +31,6 @@
   border-radius: 45%;
 }
 
-.cuckoo-frame button:focus-visible {
+.cuckoo-frame > button:focus-visible {
   outline: 3px solid #e9b949;
 }

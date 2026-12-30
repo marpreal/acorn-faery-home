@@ -1,0 +1,76 @@
+/* Over the whole frame, in the coordinates of its picture */
+.crank {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.crank svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.crank button {
+  position: absolute;
+  top: 35%;
+  right: 0;
+  width: 18.5%;
+  height: 22%;
+  border-radius: 1rem;
+  pointer-events: auto;
+}
+
+.crank button:focus-visible {
+  outline: 3px solid #e9b949;
+}
+
+/* Seen from the side a turn goes down and up again: the handle keeps its shape
+   and the arm folds over the axle, which is at y = 452 */
+.crank__arm {
+  transform-origin: 1240px 452px;
+  transition: transform 0.2s ease-out;
+}
+
+.crank__handle {
+  transition: transform 0.2s ease-out;
+}
+
+.crank:not(.crank--turning):has(button:hover) .crank__arm {
+  transform: scaleY(0.93);
+}
+
+.crank:not(.crank--turning):has(button:hover) .crank__handle {
+  transform: translateY(7px);
+}
+
+.crank--turning .crank__arm {
+  animation: crank-arm calc(var(--turning) / 2) 2;
+}
+
+.crank--turning .crank__handle {
+  animation: crank-handle calc(var(--turning) / 2) 2;
+}
+
+.crank--turning :is(.crank__arm, .crank__handle) {
+  animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+@keyframes crank-arm {
+  50% {
+    transform: scaleY(-1);
+  }
+}
+
+@keyframes crank-handle {
+  50% {
+    transform: translateY(196px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crank--turning :is(.crank__arm, .crank__handle) {
+    animation: none;
+  }
+}
