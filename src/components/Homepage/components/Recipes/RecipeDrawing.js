@@ -1,5 +1,7 @@
 import React from "react";
 import drawings from "./drawings.json";
+// The drawings keep the English name some recipes had: { new: old }
+import translated from "./translatedDrawings.json";
 import { getCategory } from "./recipeUtils";
 
 // For recipes without a drawing of their own: the first that sounds alike
@@ -39,7 +41,7 @@ export const toSlug = (title) =>
     .replace(/^-|-$/g, "");
 
 export const findDrawing = (title = "") => {
-  const slug = toSlug(title);
+  const slug = translated[toSlug(title)] || toSlug(title);
   if (drawings.includes(slug)) return slug;
   const words = slug.replace(/-/g, " ");
   return ALIKE.find(([pattern]) => pattern.test(words))?.[1] || null;

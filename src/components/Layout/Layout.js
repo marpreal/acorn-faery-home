@@ -2,16 +2,14 @@ import React, { Suspense, lazy, useCallback, useState } from "react";
 import { Outlet } from "react-router-dom";
 import { useAudioPlayer } from "../AudioPlayer/AudioPlayerContext";
 import image29 from "../../assets/images/image29.gif";
-import {
-  PlayIcon,
-  PauseIcon,
-  ForwardIcon,
-  BackwardIcon,
-  MusicalNoteIcon,
-} from "@heroicons/react/24/solid";
+import note from "../../assets/images/player-buttons/note.webp";
+import pause from "../../assets/images/player-buttons/pause.webp";
+import play from "../../assets/images/player-buttons/play.webp";
+import skip from "../../assets/images/player-buttons/skip.webp";
 import JarIcon from "../AudioPlayer/HoneyPod/JarIcon";
 import Cuckoo from "../Cuckoo/Cuckoo";
 import "../AudioPlayer/HoneyPod/HoneyPod.css";
+import "./Layout.css";
 
 // Loaded the first time the jar is opened
 const HoneyPod = lazy(() => import("../AudioPlayer/HoneyPod/HoneyPod"));
@@ -45,31 +43,25 @@ const Layout = () => {
             type="button"
             onClick={previousTrack}
             aria-label="Previous song"
-            className="p-2 bg-yellow-800 text-white rounded-full hover:bg-yellow-700 transition"
+            className="music-button"
           >
-            <BackwardIcon className="w-8 h-8" />
+            <img src={skip} alt="" />
           </button>
           <button
             type="button"
             onClick={playPauseMusic}
             aria-label={isOnBandcamp ? "Show the Bandcamp player" : isPlaying ? "Pause" : "Play"}
-            className="p-2 bg-yellow-800 text-white rounded-full hover:bg-yellow-700 transition"
+            className="music-button music-button--play"
           >
-            {isOnBandcamp ? (
-              <MusicalNoteIcon className="w-8 h-8" />
-            ) : isPlaying ? (
-              <PauseIcon className="w-8 h-8" />
-            ) : (
-              <PlayIcon className="w-8 h-8" />
-            )}
+            <img src={isOnBandcamp ? note : isPlaying ? pause : play} alt="" />
           </button>
           <button
             type="button"
             onClick={nextTrack}
             aria-label="Next song"
-            className="p-2 bg-yellow-800 text-white rounded-full hover:bg-yellow-700 transition"
+            className="music-button music-button--next"
           >
-            <ForwardIcon className="w-8 h-8" />
+            <img src={skip} alt="" />
           </button>
           <button
             type="button"
@@ -85,14 +77,10 @@ const Layout = () => {
           </button>
         </div>
         {(isPlaying || isOnBandcamp) && (
-          <p
-            className="absolute top-full right-4 -mt-3 max-w-[17rem] truncate text-white pointer-events-none"
-            style={{
-              fontFamily: "'Luxurious Roman', serif",
-              textShadow: "0 1px 4px #000, 0 0 10px #000",
-            }}
-          >
-            <span className="font-semibold">{isOnBandcamp ? "On Bandcamp:" : "Now Playing:"}</span> {trackName}
+          // Focusable, so that on a phone a tap shows the whole title too
+          <p className="now-playing" tabIndex={0}>
+            <small>{isOnBandcamp ? "On Bandcamp" : "Now playing"}</small>
+            <span>{trackName}</span>
           </p>
         )}
       </div>

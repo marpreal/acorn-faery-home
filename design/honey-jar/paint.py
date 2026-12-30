@@ -149,13 +149,16 @@ LAYERS = {
     "close": (close, 0, 0, 40, 40),
 }
 SCALE = 2.5
+
+def render(name, paint, x, y, w, h, out=OUT, scale=SCALE):
+    os.makedirs(out, exist_ok=True)
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x} {y} {w} {h}" width="{w*scale:g}" height="{h*scale:g}">{DEFS}<g filter="url(#paint)">{paint()}</g></svg>'
+    with tempfile.TemporaryDirectory() as tmp:
+        page, png = os.path.join(tmp, "p.html"), os.path.join(tmp, "p.png")
+        open(page, "w").write(f"<body style='margin:0;overflow:hidden'>{svg}")
+        subprocess.run(["google-chrome", "--headless=new", "--disable-gpu", "--no-first-run", f"--user-data-dir={tmp}/profile", "--default-background-color=00000000", "--hide-scrollbars", "--force-device-scale-factor=1", f"--window-size={math.ceil(w*scale)},{math.ceil(h*scale)}", f"--screenshot={png}", f"file://{page}"], check=True, stderr=subprocess.DEVNULL, stdout=subprocess.DEVNULL, timeout=50)
+        subprocess.run(["magick", png, "-quality", "86", os.path.join(out, name + ".webp")], check=True)
+
 if __name__ == "__main__":
-    os.makedirs(OUT, exist_ok=True)
     for name in sys.argv[1:] or LAYERS:
-        paint, x, y, w, h = LAYERS[name]
-        svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x} {y} {w} {h}" width="{w*SCALE:g}" height="{h*SCALE:g}">{DEFS}<g filter="url(#paint)">{paint()}</g></svg>'
-        with tempfile.TemporaryDirectory() as tmp:
-            page, png = os.path.join(tmp, "p.html"), os.path.join(tmp, "p.png")
-            open(page, "w").write(f"<body style='margin:0;overflow:hidden'>{svg}")
-            subprocess.run(["google-chrome", "--headless=new", "--disable-gpu", "--no-first-run", f"--user-data-dir={tmp}/profile", "--default-background-color=00000000", "--hide-scrollbars", "--force-device-scale-factor=1", f"--window-size={math.ceil(w*SCALE)},{math.ceil(h*SCALE)}", f"--screenshot={png}", f"file://{page}"], check=True, stderr=subprocess.DEVNULL, stdout=subprocess.DEVNULL, timeout=50)
-            subprocess.run(["magick", png, "-quality", "86", os.path.join(OUT, name + ".webp")], check=True)
+        render(name, *LAYERS[name])
