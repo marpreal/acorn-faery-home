@@ -1,27 +1,31 @@
-/* Closed diary: a leather book with a clasp */
+/* Closed diary: an ivory storybook with golden bands and a painting */
 .diary-cover {
+  --gold: linear-gradient(100deg, #8f6218, #f3d77f 25%, #b98427 50%, #f8e4a0 75%, #94661a);
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  width: min(20rem, 80vw);
-  aspect-ratio: 3 / 4;
-  padding: 2.75rem 2rem 2rem;
-  color: #f0d48c;
-  background: linear-gradient(to right, rgba(0, 0, 0, 0.45) 0 6%, rgba(255, 255, 255, 0.08) 8%, transparent 12%),
-    radial-gradient(circle at 55% 40%, #7a3a26, #4c1f14);
-  border-radius: 6px 16px 16px 6px;
-  box-shadow: 8px 8px 0 -2px #e4cf98, 10px 12px 28px rgba(0, 0, 0, 0.6);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 0.75rem;
+  width: min(25rem, 86vw, 60vh);
+  aspect-ratio: 5 / 7;
+  padding: 1.75rem 1.9rem 1.4rem 4.25rem;
+  color: #5b4312;
+  background: linear-gradient(110deg, #fffdf4, #f4ead0 60%, #e2d2a8);
+  border-radius: 6px 14px 14px 6px;
+  box-shadow: inset 0 0 0 3px #c0923a, inset 0 0 0 8px #fbf4df, inset 0 0 0 9px #c0923a, 6px 6px 0 -1px #f2e8cd,
+    8px 8px 0 -1px #b99b5c, 11px 11px 0 -1px #f2e8cd, 14px 18px 34px rgba(0, 0, 0, 0.7);
   transition: transform 0.25s ease-out;
 }
 
+/* Golden spine with its vine */
 .diary-cover::before {
   content: "";
   position: absolute;
-  inset: 1rem 1rem 1rem 1.9rem;
-  border: 3px double #c8973f;
-  border-radius: 10px;
+  inset: 9px auto 9px 9px;
+  width: 2.75rem;
+  background: url("../../../../assets/images/vine.svg") center top / 2.2rem auto repeat-y, #f7edd2;
+  border-right: 5px solid;
+  border-image: var(--gold) 1;
 }
 
 .diary-cover:hover {
@@ -29,35 +33,153 @@
 }
 
 .diary-cover__title {
-  font-family: "Pirata One", cursive;
-  font-size: 3.25rem;
-  line-height: 1;
+  font-family: "Uncial Antiqua", serif;
+  font-size: clamp(1.9rem, 6vh, 2.6rem);
+  line-height: 1.1;
+  color: #55713f;
+}
+
+.diary-cover__title b {
+  font-size: 1.35em;
+  font-weight: 400;
+  color: #b27a1b;
+}
+
+.diary-cover > img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: 50% 35%;
+  border: 6px solid;
+  border-image: var(--gold) 1;
+  box-shadow: 0 0 0 1px #7a5212;
 }
 
 .diary-cover__clasp {
+  position: absolute;
+  top: calc(50% - 2rem);
+  right: -1.4rem;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  color: #5b3a08;
+  background: radial-gradient(circle at 35% 30%, #fff0b8, #d9a53c 60%, #8f6218);
+  border: 2px solid #7a5212;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+}
+
+.diary-cover__clasp svg {
+  width: 1.9rem;
+}
+
+.diary-cover__note {
+  font-family: "Grenze Gotisch", serif;
+  font-size: 1.3rem;
+}
+
+/* Open diary */
+.diary {
+  --red: #b3211a;
+  --blue: #234f9c;
+  --gilt: #a87413;
+}
+
+.diary .book {
+  background: #f6ecd0;
+  border: 9px solid #f6ecd0;
+  outline: 3px solid #c0923a;
+  box-shadow: inset 0 0 0 2px #c0923a, 0 18px 40px rgba(0, 0, 0, 0.6);
+}
+
+.diary .page {
+  padding-inline: 2rem;
+  font-family: "Grenze Gotisch", serif;
+  font-size: 1.3rem;
+  background-color: #fbf5e1;
+}
+
+.diary .page--left {
+  background-image: linear-gradient(to left, rgba(91, 65, 25, 0.35), transparent 3rem),
+    radial-gradient(circle at 50% 40%, #fffdf3, #fbf5e1 65%, #efe2bb);
+}
+
+.diary .page--right {
+  background-image: linear-gradient(to right, rgba(91, 65, 25, 0.35), transparent 3rem),
+    radial-gradient(circle at 50% 40%, #fffdf3, #fbf5e1 65%, #efe2bb);
+}
+
+.diary h1 {
+  font-family: "Uncial Antiqua", serif;
+  font-size: 2.2rem;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--red);
+}
+
+.diary h1::first-letter {
+  color: var(--gilt);
+}
+
+/* Takes whatever height the calendar leaves */
+.diary__picture {
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  margin-top: 0.6rem;
+  object-fit: cover;
+  object-position: 50% 42%;
+  border: 4px double #c0923a;
+  border-radius: 50% 50% 6px 6px / 28% 28% 6px 6px;
+}
+
+/* The day, with an illuminated letter */
+.diary .diary__date {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  font-family: "Uncial Antiqua", serif;
+  color: var(--red);
+}
+
+.diary__letter {
+  position: relative;
+  grid-row: span 2;
   display: grid;
   place-items: center;
   width: 5rem;
   height: 5rem;
-  color: #4c1f14;
-  background: radial-gradient(circle at 35% 30%, #f6dc96, #c8973f 65%, #8f6420);
-  border-radius: 50%;
+  font-size: 3.4rem;
+  line-height: 1;
+  color: #fff6d6;
+  background: radial-gradient(circle, #6f9bd8 0 25%, #234f9c 60%);
+  border: 5px solid #b3211a;
+  border-radius: 1.4rem;
+  box-shadow: 0 0 0 3px #e0b64f, 0 0 0 4px #7a5212, inset 0 0 0 3px #e0b64f;
 }
 
-.diary-cover__clasp svg {
-  width: 2.4rem;
+.diary__letter img {
+  position: absolute;
+  top: -1.5rem;
+  right: -0.9rem;
+  width: 2.1rem;
 }
 
-/* Open diary */
-.diary .book {
-  flex: 1;
-}
-
-.diary h1 {
-  font-family: "Pirata One", cursive;
-  font-size: 2.5rem;
+.diary__weekday {
+  align-self: end;
+  font-size: 1.9rem;
   line-height: 1.1;
-  text-align: center;
+}
+
+.diary__day {
+  align-self: start;
+  font-family: "Grenze Gotisch", serif;
+  font-size: 1.5rem;
+  color: var(--ink);
 }
 
 .diary .pantry__actions {
@@ -65,8 +187,7 @@
 }
 
 .diary__hint {
-  margin-top: auto;
-  padding-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
   text-align: center;
   font-style: italic;
   color: var(--ink-soft);
@@ -76,13 +197,15 @@
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  margin: 1rem 0;
+  margin: 0.6rem 0 0.3rem;
 }
 
 .diary-calendar h2 {
   margin: 0;
-  font-size: 1.6rem;
+  font-family: "Uncial Antiqua", serif;
+  font-size: 1.35rem;
   text-align: center;
+  color: var(--blue);
 }
 
 .diary-calendar .wood-signpost {
@@ -93,7 +216,8 @@
 .diary-calendar__days {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 0.2rem;
+  gap: 0.1rem;
+  line-height: 1.4;
   text-align: center;
 }
 
@@ -104,7 +228,7 @@
 
 .diary-calendar__days button {
   position: relative;
-  height: clamp(2.2rem, 7vh, 3.1rem);
+  height: clamp(1.9rem, 4.2vh, 2.6rem);
   border-radius: 8px;
 }
 
@@ -118,7 +242,7 @@
 
 .diary-calendar__days button[aria-pressed="true"] {
   color: #fdf6dc;
-  background: var(--moss);
+  background: var(--red);
 }
 
 .diary-calendar__days img {
@@ -128,16 +252,13 @@
   width: 1.1rem;
 }
 
-.diary .page--right h2 {
-  font-size: 1.7rem;
-}
-
 .diary__entry {
   flex: 1;
   min-height: 0;
   margin-bottom: 0.75rem;
-  padding-right: 0.5rem;
+  padding: 0.25rem 0.5rem 0 3.25rem;
   overflow-y: auto;
+  background: url("../../../../assets/images/vine.svg") left top / 2.4rem auto repeat-y;
   scrollbar-color: #a57c4b transparent;
   scrollbar-width: thin;
 }
@@ -148,8 +269,10 @@
   align-items: center;
   gap: 0.75rem;
   margin: 0.25rem 0 0.5rem;
-  font-family: inherit; /* clear numbers for the time */
-  font-size: 1rem;
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-style: normal;
+  color: var(--blue);
 }
 
 .diary-part h3::before,
@@ -159,10 +282,50 @@
   border-top: 2px dotted #a57c4b;
 }
 
-.diary-part p {
-  line-height: 1.6;
+.story {
+  display: flow-root;
+  font-size: 1.45rem;
+  line-height: 1.4;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+.story__initial {
+  float: left;
+  min-width: 1.35em;
+  margin: 0.08em 0.18em 0 0;
+  padding: 0.1em 0.12em;
+  font-family: "Uncial Antiqua", serif;
+  font-size: 2.3rem;
+  line-height: 1;
+  text-align: center;
+  color: #fff6d6;
+  background: radial-gradient(circle, #d8493c, #a51c15 70%);
+  border: 2px solid #e0b64f;
+  border-radius: 0.6rem;
+  box-shadow: 0 0 0 1px #7a5212;
+}
+
+.diary-part:nth-of-type(even) .story__initial {
+  background: radial-gradient(circle, #5d8bd0, #234f9c 70%);
+}
+
+.story__capital {
+  font-size: 1.3em;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.story__capital--red {
+  color: var(--red);
+}
+
+.story__capital--blue {
+  color: var(--blue);
+}
+
+.story__capital--gold {
+  color: var(--gilt);
 }
 
 .diary-part footer {
@@ -170,7 +333,7 @@
   justify-content: flex-end;
   gap: 1rem;
   margin-bottom: 0.75rem;
-  font-size: 0.95rem;
+  font-size: 1.1rem;
   color: var(--ink-soft);
 }
 
@@ -191,6 +354,7 @@
 .diary textarea {
   width: 100%;
   padding: 0 0.75rem;
+  font-size: 1.35rem;
   line-height: 2rem;
   resize: vertical;
   background: repeating-linear-gradient(transparent 0 calc(2rem - 1px), #d3b57c calc(2rem - 1px) 2rem) local,
@@ -223,8 +387,19 @@
     border-radius: 0;
   }
 
+  .diary .page {
+    padding-inline: 1.1rem;
+  }
+
+  .diary__picture {
+    flex: none;
+    height: 13rem;
+  }
+
   .diary__entry {
+    padding-left: 2.6rem;
     overflow: visible;
+    background-size: 1.9rem auto;
   }
 }
 

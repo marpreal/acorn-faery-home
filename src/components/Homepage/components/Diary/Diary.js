@@ -4,8 +4,12 @@ import axios from "axios";
 import { LockClosedIcon } from "@heroicons/react/24/solid";
 import { API_URL } from "../../../../api";
 import acorn from "../../../../assets/images/image18.png";
+import squirrel from "../../../../assets/images/image01.png";
+import fairyWood from "../../../../assets/images/fairy-wood.jpg";
+import midsummerEve from "../../../../assets/images/midsummer-eve.jpg";
 import { usePassword } from "../../../Password/PasswordContext";
 import { fromKey, longDate, monthDays, partLabel, toKey } from "./diaryUtils";
+import StoryText from "./StoryText";
 import "../wood.css";
 import "../Recipes/Recipes.css";
 import "../Recipes/components/Details/RecipeBook.css";
@@ -83,7 +87,7 @@ const Part = ({ label, part, onSave, onDelete }) => {
     <section className="diary-part">
       <h3>{label}</h3>
       {text === null ? (
-        <p>{part.text}</p>
+        <StoryText text={part.text} />
       ) : (
         <textarea value={text} onChange={({ target }) => setText(target.value)} rows="6" aria-label="Edit text" autoFocus />
       )}
@@ -160,6 +164,7 @@ const OpenDiary = ({ onLock }) => {
   }, []);
 
   const parts = entries[selected]?.parts || [];
+  const [weekday, day] = longDate(selected).split(/,? (.*)/);
   const marked = useMemo(
     () => new Set(Object.values(entries).filter(({ parts }) => parts.length).map(({ date }) => date)),
     [entries]
@@ -212,6 +217,11 @@ const OpenDiary = ({ onLock }) => {
       <article className="book">
         <div className="page page--left">
           <h1>My Diary</h1>
+          <img
+            className="diary__picture"
+            src={fairyWood}
+            alt="A princess and little gnomes in a wood full of bluebells, painted by Henry Meynell Rheam"
+          />
           <Calendar selected={selected} marked={marked} onSelect={selectDay} />
           <p className="diary__hint">
             {status === "loading" && "Turning the key... it can take a minute."}
@@ -224,7 +234,14 @@ const OpenDiary = ({ onLock }) => {
         </div>
 
         <div className="page page--right">
-          <h2>{longDate(selected)}</h2>
+          <h2 className="diary__date">
+            <span className="diary__letter">
+              {weekday[0]}
+              <img src={squirrel} alt="" />
+            </span>
+            <span className="diary__weekday">{weekday.slice(1)}</span>
+            <span className="diary__day">{day}</span>
+          </h2>
           <div className="diary__entry">
             {parts.map((part, index) => (
               <Part
@@ -274,11 +291,14 @@ const Diary = () => {
   return (
     <main className="pantry pantry--centered">
       <button type="button" className="diary-cover" onClick={() => showPasswordPrompt(() => {})}>
-        <span className="diary-cover__title">My Diary</span>
+        <span className="diary-cover__title">
+          <b>M</b>y <b>D</b>iary
+        </span>
+        <img src={midsummerEve} alt="" />
         <span className="diary-cover__clasp">
           <LockClosedIcon />
         </span>
-        <span>Private. Tap to unlock</span>
+        <span className="diary-cover__note">Private. Tap to unlock</span>
       </button>
       <Link to="/" className="wood-plaque">
         Back to Homepage
