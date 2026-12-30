@@ -5,10 +5,10 @@ import { LockClosedIcon } from "@heroicons/react/24/solid";
 import { API_URL } from "../../../../api";
 import acorn from "../../../../assets/images/image18.png";
 import squirrel from "../../../../assets/images/image01.png";
-import fairyWood from "../../../../assets/images/fairy-wood.jpg";
 import midsummerEve from "../../../../assets/images/midsummer-eve.jpg";
 import { usePassword } from "../../../Password/PasswordContext";
 import { fromKey, longDate, monthDays, partLabel, toKey } from "./diaryUtils";
+import { monthPicture } from "./monthPictures";
 import StoryText from "./StoryText";
 import "../wood.css";
 import "../Recipes/Recipes.css";
@@ -23,25 +23,19 @@ const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 const drafts = {};
 const corrections = {};
 
-const Calendar = ({ selected, marked, onSelect }) => {
-  const [month, setMonth] = useState(() => {
-    const date = fromKey(selected);
-    return new Date(date.getFullYear(), date.getMonth(), 1);
-  });
-  const move = (months) =>
-    setMonth((previous) => new Date(previous.getFullYear(), previous.getMonth() + months, 1));
+const Calendar = ({ month, selected, marked, onMove, onSelect }) => {
   const today = toKey(new Date());
 
   return (
     <div className="diary-calendar">
       <header>
-        <button type="button" className="wood-signpost wood-signpost--left" onClick={() => move(-1)} aria-label="Previous month">
+        <button type="button" className="wood-signpost wood-signpost--left" onClick={() => onMove(-1)} aria-label="Previous month">
           Back
         </button>
         <h2 aria-live="polite">
           {month.toLocaleDateString("en-GB", { month: "long" })} <span>{month.getFullYear()}</span>
         </h2>
-        <button type="button" className="wood-signpost wood-signpost--right" onClick={() => move(1)} aria-label="Next month">
+        <button type="button" className="wood-signpost wood-signpost--right" onClick={() => onMove(1)} aria-label="Next month">
           Next
         </button>
       </header>
@@ -132,6 +126,11 @@ const OpenDiary = ({ onLock }) => {
   const [status, setStatus] = useState("loading");
   const [error, setError] = useState("");
   const [selected, setSelected] = useState(() => toKey(new Date()));
+  // First day of the month on show, which also decides the painting
+  const [month, setMonth] = useState(() => {
+    const date = fromKey(selected);
+    return new Date(date.getFullYear(), date.getMonth(), 1);
+  });
   const [draft, setDraft] = useState(drafts[selected] || "");
   const [isSaving, setIsSaving] = useState(false);
 
@@ -169,6 +168,10 @@ const OpenDiary = ({ onLock }) => {
     () => new Set(Object.values(entries).filter(({ parts }) => parts.length).map(({ date }) => date)),
     [entries]
   );
+
+  const picture = monthPicture(month.getMonth());
+  const moveMonth = (months) =>
+    setMonth((previous) => new Date(previous.getFullYear(), previous.getMonth() + months, 1));
 
   const changeDraft = (text) => {
     drafts[selected] = text;
@@ -218,11 +221,20 @@ const OpenDiary = ({ onLock }) => {
         <div className="page page--left">
           <h1>My Diary</h1>
           <img
+            key={picture.src}
             className="diary__picture"
-            src={fairyWood}
-            alt="A princess and little gnomes in a wood full of bluebells, painted by Henry Meynell Rheam"
+            src={picture.src}
+            alt={picture.title}
+            title={picture.title}
+            style={{ objectPosition: picture.position }}
           />
-          <Calendar selected={selected} marked={marked} onSelect={selectDay} />
+          <Calendar
+            month={month}
+            selected={selected}
+            marked={marked}
+            onMove={moveMonth}
+            onSelect={selectDay}
+          />
           <p className="diary__hint">
             {status === "loading" && "Turning the key... it can take a minute."}
             {status === "error" && "The diary would not open. Reload the page to try again."}

@@ -130,9 +130,15 @@
   min-height: 0;
   margin-top: 0.6rem;
   object-fit: cover;
-  object-position: 50% 42%;
   border: 4px double #c0923a;
   border-radius: 50% 50% 6px 6px / 28% 28% 6px 6px;
+  animation: diary-picture 0.6s ease-out;
+}
+
+@keyframes diary-picture {
+  from {
+    opacity: 0;
+  }
 }
 
 /* The day, with an illuminated letter */
@@ -404,6 +410,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .diary__picture {
+    animation: none;
+  }
+
   .diary-cover {
     transition: none;
   }
