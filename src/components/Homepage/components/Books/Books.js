@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
+import { API_URL } from "../../../../api";
 import { PencilSquareIcon, TrashIcon } from "@heroicons/react/24/solid";
 import bgImage from "../../../../assets/images/bg.jpg";
 import frameImage from "../../../../assets/images/container07.png";
 import AddBookForm from "./components/AddBookForm";
 import { usePassword } from "../../../Password/PasswordContext";
-import PasswordPrompt from "../../../Password/PasswordPrompt";
 import loadingGif from "../../../../assets/images/image29.gif";
 import "../wood.css";
 import "./Books.css";
@@ -14,7 +14,7 @@ import { validMonths } from "./constants";
 import BookCover from "./components/BookCover";
 import acorn from "../../../../assets/images/image18.png";
 
-const BASE_URL = "https://my-backend-1-y6yu.onrender.com/books";
+const BASE_URL = `${API_URL}/books`;
 
 const transformBooksData = (books) => {
   if (!Array.isArray(books)) {
@@ -71,8 +71,6 @@ const Books = () => {
   const {
     isAuthenticated,
     showPasswordPrompt,
-    isPasswordPromptVisible,
-    hidePasswordPrompt,
   } = usePassword();
   const sortMonths = (months) => {
     return months.sort(
@@ -154,7 +152,6 @@ const Books = () => {
   const handleSubmit = (book) => {
     if (isAuthenticated) {
       handleAction(editingBook ? "update" : isMultiple ? "add" : "add", book);
-      hidePasswordPrompt();
     } else {
       showPasswordPrompt(() =>
         handleAction(editingBook ? "update" : isMultiple ? "add" : "add", book)
@@ -332,7 +329,6 @@ const Books = () => {
           initialBook={editingBook}
         />
       )}
-      {isPasswordPromptVisible && <PasswordPrompt />}
     </div>
   );
 };

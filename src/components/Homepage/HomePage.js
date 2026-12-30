@@ -5,6 +5,7 @@ import frameImage from "../../assets/images/container07.png";
 import avatarImage from "../../assets/images/image07.gif";
 import image01 from "../../assets/images/image01.png";
 import image18 from "../../assets/images/image18.png";
+import "./HomePage.css";
 
 const HomePage = () => (
   <div
@@ -102,26 +103,17 @@ const HomePage = () => (
           </div>
         </div>
 
-        <div className="w-1/3 flex flex-row justify-start sm:justify-center sm:flex-col items-center space-x-4 sm:space-x-0 sm:space-y-4">
-          <Link
-            to="/books"
-            className="text-yellow-800 px-4 py-2  sm:mb-0 rounded-lg hover:text-yellow-700 transition text-2xl"
-          >
-            📖
+        <nav className="home-menu" aria-label="Sections">
+          <Link to="/books">
+            <span aria-hidden="true">📖</span> Books
           </Link>
-          {/* <Link
-              to="/movies"
-              className="text-yellow-800 px-4 py-2  sm:mb-0 rounded-lg hover:text-yellow-700 transition text-2xl"
-            >
-              🎬
-            </Link> */}
-          <Link
-            to="/recipes"
-            className="text-yellow-800 px-4 py-2  sm:mb-0 rounded-lg hover:text-yellow-700 transition text-2xl"
-          >
-            🍯
+          <Link to="/recipes">
+            <span aria-hidden="true">🍯</span> Recipes
           </Link>
-        </div>
+          <Link to="/diary">
+            <span aria-hidden="true">🪶</span> Diary
+          </Link>
+        </nav>
       </div>
     </div>
   </div>

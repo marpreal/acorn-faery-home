@@ -1,0 +1,48 @@
+/* Little wooden signs, one per section */
+.home-menu {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  gap: 0.75rem;
+  width: 7.9rem;
+}
+
+.home-menu a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1.4rem 0.5rem 0.75rem;
+  color: #f8e7b5;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  background: linear-gradient(rgba(150, 92, 40, 0.65), rgba(92, 50, 18, 0.7)),
+    url("../../assets/images/wood.jpg") center / cover;
+  clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 50%, calc(100% - 1rem) 100%, 0 100%, 0.35rem 50%);
+  transition: transform 0.2s ease-out, filter 0.2s ease-out;
+}
+
+.home-menu a:hover {
+  filter: brightness(1.2);
+  transform: translateX(5px);
+}
+
+.home-menu a:focus-visible {
+  outline: none;
+  color: #3b2314;
+  background: #e9b949;
+}
+
+@media (max-width: 639px) {
+  .home-menu {
+    flex-flow: row wrap;
+    justify-content: center;
+    width: 100%;
+    margin-top: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-menu a {
+    transition: none;
+  }
+}

@@ -4,7 +4,6 @@ import axios from "axios";
 import acorn from "../../../../assets/images/image18.png";
 import loadingGif from "../../../../assets/images/image29.gif";
 import { usePassword } from "../../../Password/PasswordContext";
-import PasswordPrompt from "../../../Password/PasswordPrompt";
 import AddRecipeForm from "./components/Form/AddRecipeForm";
 import {
   CATEGORIES,
@@ -77,8 +76,7 @@ const Recipes = () => {
   const [selectedCategory, setSelectedCategory] = useState("");
   // null: closed, {}: new recipe, recipe: editing it
   const [formRecipe, setFormRecipe] = useState(null);
-  const { isAuthenticated, showPasswordPrompt, isPasswordPromptVisible } =
-    usePassword();
+  const { isAuthenticated, showPasswordPrompt } = usePassword();
 
   useEffect(() => {
     axios
@@ -207,7 +205,6 @@ const Recipes = () => {
           onClose={() => setFormRecipe(null)}
         />
       )}
-      {isPasswordPromptVisible && <PasswordPrompt />}
     </main>
   );
 };

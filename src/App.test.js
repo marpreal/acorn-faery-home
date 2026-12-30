@@ -1,8 +1,14 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { render, screen } from "@testing-library/react";
+import App from "./App";
 
-test('renders learn react link', () => {
+beforeAll(() => {
+  // jsdom cannot play audio
+  jest.spyOn(window.HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
+});
+
+test("the homepage links to every section", () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  ["Books", "Recipes", "Diary"].forEach((name) =>
+    expect(screen.getByRole("link", { name: new RegExp(name) })).toBeInTheDocument()
+  );
 });

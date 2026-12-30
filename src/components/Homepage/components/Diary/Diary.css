@@ -1,0 +1,235 @@
+/* Closed diary: a leather book with a clasp */
+.diary-cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: min(20rem, 80vw);
+  aspect-ratio: 3 / 4;
+  padding: 2.75rem 2rem 2rem;
+  color: #f0d48c;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.45) 0 6%, rgba(255, 255, 255, 0.08) 8%, transparent 12%),
+    radial-gradient(circle at 55% 40%, #7a3a26, #4c1f14);
+  border-radius: 6px 16px 16px 6px;
+  box-shadow: 8px 8px 0 -2px #e4cf98, 10px 12px 28px rgba(0, 0, 0, 0.6);
+  transition: transform 0.25s ease-out;
+}
+
+.diary-cover::before {
+  content: "";
+  position: absolute;
+  inset: 1rem 1rem 1rem 1.9rem;
+  border: 3px double #c8973f;
+  border-radius: 10px;
+}
+
+.diary-cover:hover {
+  transform: rotate(-1.5deg) scale(1.02);
+}
+
+.diary-cover__title {
+  font-family: "Pirata One", cursive;
+  font-size: 3.25rem;
+  line-height: 1;
+}
+
+.diary-cover__clasp {
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  color: #4c1f14;
+  background: radial-gradient(circle at 35% 30%, #f6dc96, #c8973f 65%, #8f6420);
+  border-radius: 50%;
+}
+
+.diary-cover__clasp svg {
+  width: 2.4rem;
+}
+
+/* Open diary */
+.diary .book {
+  flex: 1;
+}
+
+.diary h1 {
+  font-family: "Pirata One", cursive;
+  font-size: 2.5rem;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.diary .pantry__actions {
+  margin-top: 0;
+}
+
+.diary__hint {
+  margin-top: auto;
+  padding-bottom: 0.75rem;
+  text-align: center;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.diary-calendar header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  margin: 1rem 0;
+}
+
+.diary-calendar h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+.diary-calendar .wood-signpost {
+  height: 2.1rem;
+  font-size: 1.1rem;
+}
+
+.diary-calendar__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.2rem;
+  text-align: center;
+}
+
+.diary-calendar__days > span {
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.diary-calendar__days button {
+  position: relative;
+  height: clamp(2.2rem, 7vh, 3.1rem);
+  border-radius: 8px;
+}
+
+.diary-calendar__days button:hover {
+  background: rgba(165, 124, 75, 0.3);
+}
+
+.diary-calendar__days button[aria-current] {
+  box-shadow: inset 0 0 0 2px #a57c4b;
+}
+
+.diary-calendar__days button[aria-pressed="true"] {
+  color: #fdf6dc;
+  background: var(--moss);
+}
+
+.diary-calendar__days img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1.1rem;
+}
+
+.diary .page--right h2 {
+  font-size: 1.7rem;
+}
+
+.diary__entry {
+  flex: 1;
+  min-height: 0;
+  margin-bottom: 0.75rem;
+  padding-right: 0.5rem;
+  overflow-y: auto;
+  scrollbar-color: #a57c4b transparent;
+  scrollbar-width: thin;
+}
+
+/* The pause: a line with the time in the middle */
+.diary-part h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.25rem 0 0.5rem;
+  font-family: inherit; /* clear numbers for the time */
+  font-size: 1rem;
+}
+
+.diary-part h3::before,
+.diary-part h3::after {
+  content: "";
+  flex: 1;
+  border-top: 2px dotted #a57c4b;
+}
+
+.diary-part p {
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.diary-part footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.diary-part footer span {
+  font-style: italic;
+}
+
+.diary-part footer button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.diary-part footer button:hover {
+  color: var(--berry);
+}
+
+/* Ruled paper */
+.diary textarea {
+  width: 100%;
+  padding: 0 0.75rem;
+  line-height: 2rem;
+  resize: vertical;
+  background: repeating-linear-gradient(transparent 0 calc(2rem - 1px), #d3b57c calc(2rem - 1px) 2rem) local,
+    #fdf8e6;
+  border: 1px solid #c9a566;
+  border-radius: 6px;
+}
+
+.diary form [role="alert"] {
+  color: #8f2314;
+}
+
+.diary form .wood-plaque {
+  display: block;
+  margin: 0.5rem 0 0.5rem auto;
+}
+
+.diary button:disabled {
+  opacity: 0.55;
+}
+
+@media (max-width: 760px) {
+  .diary.pantry--reading {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .diary .page {
+    height: auto;
+    border-radius: 0;
+  }
+
+  .diary__entry {
+    overflow: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diary-cover {
+    transition: none;
+  }
+}

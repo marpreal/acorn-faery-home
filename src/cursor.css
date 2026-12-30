@@ -1,0 +1,18 @@
+/* Carved wooden pointer; the second one has a leaf, for things to click */
+html,
+body {
+  cursor: url("./assets/cursors/wood.png") 3 3, auto;
+}
+
+a,
+button,
+label,
+select,
+input[type="checkbox"],
+input[type="file"] {
+  cursor: url("./assets/cursors/wood-leaf.png") 3 3, pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}

@@ -1,4 +1,5 @@
-export const API_URL = "https://my-backend-1-y6yu.onrender.com";
+import { API_URL } from "../../../../api";
+
 export const RECIPES_URL = `${API_URL}/recipes`;
 
 export const CATEGORIES = [
