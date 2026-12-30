@@ -17,3 +17,75 @@
     background-color: #7a491b;
   }
   
+
+.books-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: -0.5rem 0 1rem;
+  padding-bottom: 0.75rem;
+  font-family: "Pirata One", cursive;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: #5b3719;
+  border-bottom: 3px double #a57c4b;
+}
+
+.books-count strong {
+  font-size: 2.75rem;
+  font-weight: 400;
+  color: #7a2f2a;
+}
+
+.books-count img {
+  width: 26px;
+}
+
+.books-month {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.books-month span {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #5b3719;
+}
+
+.books-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.9rem 1rem;
+}
+
+.books-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.books-list__title {
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.book-cover {
+  flex: none;
+  width: 48px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 2px 4px 4px 2px;
+  box-shadow: 0 3px 6px rgba(40, 20, 5, 0.5);
+}
+
+.book-cover--blank {
+  padding: 8px 4px 0 7px;
+  overflow: hidden;
+  font-size: 9px;
+  line-height: 1.15;
+  color: #f8e7b5;
+  border-left: 3px solid rgba(0, 0, 0, 0.3);
+}

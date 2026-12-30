@@ -9,6 +9,8 @@ import PasswordPrompt from "../../../Password/PasswordPrompt";
 import loadingGif from "../../../../assets/images/image29.gif";
 import "./Books.css";
 import { validMonths } from "./constants";
+import BookCover from "./components/BookCover";
+import acorn from "../../../../assets/images/image18.png";
 
 const BASE_URL = "https://my-backend-1-y6yu.onrender.com/books";
 
@@ -189,6 +191,11 @@ const Books = () => {
   const booksForCurrentYear = booksData[currentYear] || {};
   const sortedMonths = sortMonths(Object.keys(booksForCurrentYear));
 
+  const yearCount = sortedMonths.reduce(
+    (total, month) => total + booksForCurrentYear[month].length,
+    0
+  );
+
   const hasPreviousYear = years[currentYearIndex - 1] !== undefined;
   const hasNextYear = years[currentYearIndex + 1] !== undefined;
 
@@ -210,7 +217,7 @@ const Books = () => {
         />
       </div>
       <div className="relative flex flex-col items-center justify-center w-4/5 max-w-lg z-10 mt-24">
-        <div className="relative w-full h-[35vh] p-4 xs:border-0 border-4 border-yellow-800 rounded-lg bg-opacity-30 bg-white xs:bg-transparent overflow-auto scroll-container">
+        <div className="relative w-full h-[45vh] xs:h-[35vh] p-4 xs:border-0 border-4 border-yellow-800 rounded-lg bg-[#f3e6bf] xs:bg-transparent overflow-auto scroll-container">
           <div className="flex justify-center items-center mb-6 relative">
             {hasPreviousYear && (
               <button
@@ -230,7 +237,14 @@ const Books = () => {
               </button>
             )}
           </div>
-          {/* </div> */}
+          {yearCount > 0 && (
+            <p className="books-count">
+              <img src={acorn} alt="" />
+              <strong>{yearCount}</strong>
+              {yearCount === 1 ? "book read" : "books read"}
+              <img src={acorn} alt="" />
+            </p>
+          )}
           {loading ? (
             <div className="flex flex-col justify-center items-center h-full">
               <img src={loadingGif} alt="Loading" className="w-16 h-16" />
@@ -239,27 +253,30 @@ const Books = () => {
           ) : sortedMonths.length > 0 ? (
             sortedMonths.map((month) => (
               <div key={month} className="mb-4">
-                <h2 className="text-lg font-semibold mb-2">{month}</h2>
-                <ul className="list-disc pl-5">
+                <h2 className="books-month text-lg font-semibold mb-2">
+                  {month}
+                  <span>{booksForCurrentYear[month].length}</span>
+                </h2>
+                <ul className="books-list">
                   {booksForCurrentYear[month].length > 0 ? (
                     booksForCurrentYear[month].map((book) => (
-                      <li
-                        key={book._id}
-                        className="mb-1 flex justify-between items-center"
-                      >
-                        {book.title}
-                        <div className="flex items-center ml-4">
+                      <li key={book._id}>
+                        <BookCover title={book.title} />
+                        <div className="min-w-0">
+                          <p className="books-list__title">{book.title}</p>
                           <button
                             onClick={() => {
                               setEditingBook(book);
                               setIsFormVisible(true);
                             }}
-                            className="mr-2 p-1 rounded-full hover:bg-yellow-500 transition-transform transform hover:scale-105"
+                            aria-label={`Edit ${book.title}`}
+                            className="mr-1 p-1 rounded-full hover:bg-yellow-500 transition-transform transform hover:scale-105"
                           >
                             ✎
                           </button>
                           <button
                             onClick={() => handleDelete(book._id)}
+                            aria-label={`Delete ${book.title}`}
                             className="p-1 rounded-full hover:bg-red-500 transition-transform transform hover:scale-105"
                           >
                             🗑
