@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
 import axios from "axios";
 import { API_URL } from "../../../../api";
 import { PencilSquareIcon, TrashIcon } from "@heroicons/react/24/solid";
@@ -13,6 +12,7 @@ import "./Books.css";
 import { validMonths } from "./constants";
 import BookCover from "./components/BookCover";
 import acorn from "../../../../assets/images/image18.png";
+import MushroomHome from "../MushroomHome";
 
 const BASE_URL = `${API_URL}/books`;
 
@@ -299,7 +299,7 @@ const Books = () => {
         </div>
       </div>
 
-      <div className="absolute bottom-8 left-8 flex flex-col gap-4">
+      <div className="books-add absolute bottom-8 left-8 flex flex-col gap-4">
         <button
           onClick={() => openAddForm(false)}
           className="wood-plaque"
@@ -314,12 +314,9 @@ const Books = () => {
         </button>
       </div>
 
-      <Link
-        to="/"
-        className="wood-plaque absolute bottom-8 right-8"
-      >
-        Back to Homepage
-      </Link>
+      <div className="home-corner">
+        <MushroomHome />
+      </div>
 
       {isFormVisible && (
         <AddBookForm

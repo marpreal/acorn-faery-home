@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
 import axios from "axios";
 import { API_URL } from "../../../../api";
 import bgImage from "../../../../assets/images/bg.jpg";
@@ -8,6 +7,7 @@ import AddBookForm from "./components/AddBookForm";
 import { usePassword } from "../../../Password/PasswordContext";
 import loadingGif from "../../../../assets/images/image29.gif";
 import "./Movies.css";
+import MushroomHome from "../MushroomHome";
 
 const BASE_URL = `${API_URL}/books`;
 
@@ -268,7 +268,7 @@ const Movies = () => {
         </div>
       </div>
 
-      <div className="absolute bottom-8 left-8 flex flex-col gap-4">
+      <div className="books-add absolute bottom-8 left-8 flex flex-col gap-4">
         <button
           onClick={() => openAddForm(false)}
           className="px-4 py-2 bg-green-600 text-white rounded-full border border-green-800 shadow-lg hover:bg-green-500 transition-transform transform hover:scale-105"
@@ -283,12 +283,9 @@ const Movies = () => {
         </button>
       </div>
 
-      <Link
-        to="/"
-        className="absolute bottom-8 right-8 px-5 py-2 bg-green-600 text-white rounded-full border border-green-800 shadow-lg hover:bg-green-500 transition-transform transform hover:scale-105"
-      >
-        Back to Homepage
-      </Link>
+      <div className="home-corner">
+        <MushroomHome />
+      </div>
 
       {isFormVisible && (
         <AddBookForm

@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import axios from "axios";
 import { LockClosedIcon } from "@heroicons/react/24/solid";
 import { API_URL } from "../../../../api";
@@ -14,6 +13,7 @@ import "../wood.css";
 import "../Recipes/Recipes.css";
 import "../Recipes/components/Details/RecipeBook.css";
 import "./Diary.css";
+import MushroomHome from "../MushroomHome";
 
 const DIARY_URL = `${API_URL}/diary`;
 const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
@@ -283,9 +283,7 @@ const OpenDiary = ({ onLock }) => {
       </article>
 
       <nav className="pantry__actions">
-        <Link to="/" className="wood-plaque">
-          Back to Homepage
-        </Link>
+        <MushroomHome />
         <button type="button" className="wood-plaque" onClick={onLock}>
           Lock the diary
         </button>
@@ -312,9 +310,7 @@ const Diary = () => {
         </span>
         <span className="diary-cover__note">Private. Tap to unlock</span>
       </button>
-      <Link to="/" className="wood-plaque">
-        Back to Homepage
-      </Link>
+      <MushroomHome />
     </main>
   );
 };

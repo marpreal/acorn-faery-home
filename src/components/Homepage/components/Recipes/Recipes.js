@@ -14,6 +14,7 @@ import {
   parseSteps,
 } from "./recipeUtils";
 import "./Recipes.css";
+import MushroomHome from "../MushroomHome";
 
 const RecipeCard = ({ recipe, onEdit, onDelete }) => {
   const [confirming, setConfirming] = useState(false);
@@ -186,9 +187,7 @@ const Recipes = () => {
       </ul>
 
       <nav className="pantry__actions">
-        <Link to="/" className="pantry-button pantry-button--quiet">
-          Back to Homepage
-        </Link>
+        <MushroomHome />
         <button
           type="button"
           className="pantry-button"
