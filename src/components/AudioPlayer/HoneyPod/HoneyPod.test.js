@@ -85,3 +85,27 @@ test("songs only for buyers appear with the password", async () => {
   await open();
   expect(screen.getByText("Nocturnal rituals, Vol II")).toBeTruthy();
 });
+
+test("an expired link is renewed and the song continues where it was", async () => {
+  setSession({ token: "t", expiresAt: Date.now() + 60000 });
+  const { audio, frame } = await openFirstAlbum();
+  axios.get.mockResolvedValueOnce({ data: { url: "https://r2.test/renewed" } });
+  audio.currentTime = 90;
+  await act(async () => fireEvent.error(audio));
+  expect(audio.src).toBe("https://r2.test/renewed");
+  audio.currentTime = 0;
+  await act(async () => fireEvent.loadedMetadata(audio));
+  expect(audio.currentTime).toBe(90);
+
+  // If the new link does not work either, it does not insist
+  await act(async () => fireEvent.error(audio));
+  expect(frame().src).toContain(`track=${first.id}`);
+});
+
+test("says so when the server has closed the music", async () => {
+  setSession({ token: "t", expiresAt: Date.now() + 60000 });
+  axios.get.mockRejectedValueOnce({ response: { status: 429, data: { code: "music-closed" } } });
+  const { frame } = await openFirstAlbum();
+  expect(screen.getByRole("alert").textContent).toContain("MUSIC_APPROVAL");
+  expect(frame()).toBeNull();
+});

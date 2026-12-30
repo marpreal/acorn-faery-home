@@ -16,7 +16,7 @@ export const AudioPlayerProvider = ({ children }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [trackIndex, setTrackIndex] = useState(0);
   const [isShuffled, setIsShuffled] = useState(false);
-  // A song from the private collection: { src, name, move, fail }. The jar
+  // A song from the private collection: { src, name, move, fail, startAt }. The jar
   // knows which one goes next, so it brings its own move().
   const [guest, setGuest] = useState(null);
 
@@ -93,7 +93,10 @@ export const AudioPlayerProvider = ({ children }) => {
         preload="none"
         loop={!guest && !isShuffled}
         onEnded={nextTrack}
-        onError={() => guest?.fail()}
+        onLoadedMetadata={() => {
+          if (guest?.startAt) audioRef.current.currentTime = guest.startAt;
+        }}
+        onError={() => guest?.fail(audioRef.current.currentTime)}
       />
     </AudioPlayerContext.Provider>
   );

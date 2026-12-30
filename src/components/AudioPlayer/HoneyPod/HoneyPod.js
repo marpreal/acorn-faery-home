@@ -109,7 +109,8 @@ const HoneyPod = ({ isOpen, onClose }) => {
   const { isAuthenticated, showPasswordPrompt } = usePassword();
   const { albums, songs } = isAuthenticated ? fullCollection : listedCollection;
   // Song from the collection, or null for the house songs. Its source is
-  // "bandcamp" (official player), "private", "loading" or "failed".
+  // "bandcamp" (official player), "private", "loading", "failed" or "closed"
+  // (too many songs in a day: the server waits for the owner's approval).
   const [song, setSong] = useState(null);
   const listRef = useRef(null);
   const moveRef = useRef(null);
@@ -144,7 +145,7 @@ const HoneyPod = ({ isOpen, onClose }) => {
     setScreens((previous) => (previous.length > 1 ? previous.slice(0, -1) : previous));
   };
 
-  const playSong = async (next) => {
+  const playSong = async (next, startAt = 0) => {
     const request = ++lastRequest.current;
     const isLatest = () => request === lastRequest.current;
     const fallBackToBandcamp = () => {
@@ -155,7 +156,7 @@ const HoneyPod = ({ isOpen, onClose }) => {
     };
 
     pauseMusic();
-    showPlaying();
+    if (!startAt) showPlaying();
     if (!isAuthenticated || !privateSongs.has(next.id)) {
       fallBackToBandcamp();
       return;
@@ -169,9 +170,19 @@ const HoneyPod = ({ isOpen, onClose }) => {
         src: data.url,
         name: next.title,
         move: (direction) => moveRef.current(direction),
-        fail: fallBackToBandcamp,
+        startAt,
+        // The links last an hour. After a long pause, a new one continues
+        fail: (time) => {
+          if (time > startAt) playSong(next, time);
+          else fallBackToBandcamp();
+        },
       });
-    } catch {
+    } catch (error) {
+      if (error.response?.data?.code === "music-closed" && isLatest()) {
+        player.leaveGuest();
+        setSong({ ...next, source: "closed" });
+        return;
+      }
       fallBackToBandcamp();
     }
   };
@@ -265,6 +276,11 @@ const HoneyPod = ({ isOpen, onClose }) => {
                 <strong>{song.title}</strong>
                 {song.source === "loading" ? (
                   <p>Pouring the honey...</p>
+                ) : song.source === "closed" ? (
+                  <p role="alert">
+                    Too many songs in one day, so the jar has closed itself. To open it, write
+                    something new in MUSIC_APPROVAL, in Render
+                  </p>
                 ) : song.source === "failed" ? (
                   <p>The honey is stuck, try again later</p>
                 ) : (
