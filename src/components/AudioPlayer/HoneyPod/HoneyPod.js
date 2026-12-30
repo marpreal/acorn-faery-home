@@ -234,6 +234,8 @@ const HoneyPod = ({ isOpen, onClose }) => {
       className={`honeypod ${isOpen ? "" : "honeypod--closed"}`}
       aria-label="Honey jar music player"
     >
+      {/* Before the jar, so that hovering or tapping the lid can move it */}
+      <button type="button" className="honeypod__lid" aria-label="Lift the lid" />
       <HoneyJar />
       <button type="button" className="honeypod__close" onClick={onClose} aria-label="Close the honey jar">
         <XMarkIcon />

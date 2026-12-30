@@ -53,6 +53,75 @@
   animation: honey-stretch 5s ease-in-out infinite alternate;
 }
 
+.honeypod__lid {
+  position: absolute;
+  top: 0;
+  left: 4.5em;
+  z-index: 1;
+  width: 9.2em;
+  height: 3.4em;
+}
+
+/* Reaches up to where the bear is, so it stays while it is being looked at */
+.honeypod__lid:hover,
+.honeypod__lid:focus {
+  top: -3.2em;
+  height: 6.8em;
+}
+
+.honey-jar {
+  overflow: visible;
+}
+
+.honey-jar__lid {
+  transform-origin: 206px 46px;
+  transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.honey-jar__bear {
+  transform: translateY(48px);
+  visibility: hidden;
+  transition: transform 0.35s ease-in, visibility 0s 0.35s;
+}
+
+.honey-jar__paws {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.12s, transform 0.2s;
+}
+
+.honeypod__lid:is(:hover, :focus) ~ .honey-jar .honey-jar__lid {
+  transform: rotate(62deg);
+}
+
+.honeypod__lid:is(:hover, :focus) ~ .honey-jar .honey-jar__bear {
+  transform: translateY(-38px);
+  visibility: visible;
+  transition: transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) 0.15s, visibility 0s;
+}
+
+.honeypod__lid:is(:hover, :focus) ~ .honey-jar .honey-jar__paws {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.15s 0.45s, transform 0.3s 0.45s;
+}
+
+.honey-jar__eyes {
+  transform-origin: 128px 52px;
+  animation: bear-blink 3.6s infinite;
+}
+
+@keyframes bear-blink {
+  0%,
+  92%,
+  100% {
+    transform: none;
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
 .honeypod__close {
   position: absolute;
   top: 0.4em;
@@ -488,7 +557,14 @@
     transition: none;
   }
 
+  .honey-jar__lid,
+  .honey-jar__bear,
+  .honey-jar__paws {
+    transition: none;
+  }
+
   .honey-jar__drip,
+  .honey-jar__eyes,
   .honey-drop,
   .bee,
   .bee__wings {
