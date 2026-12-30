@@ -2,89 +2,123 @@ import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import axios from "axios";
 import loadingGif from "../../../../../../assets/images/image29.gif";
-import foodBackground from "../../../../../../assets/images/food-background.jpg";
-
-const BASE_URL = "https://my-backend-1-y6yu.onrender.com/recipes";
+import squirrels from "../../../../../../assets/images/food-background.jpg";
+import {
+  RECIPES_URL,
+  getCategory,
+  imageUrl,
+  parseIngredients,
+  parseSteps,
+} from "../../recipeUtils";
+import "../../Recipes.css";
 
 const RecipeDetail = () => {
   const { id } = useParams();
   const [recipe, setRecipe] = useState(null);
   const [loading, setLoading] = useState(true);
-
-  const fetchRecipe = async () => {
-    try {
-      console.log(`Fetching recipe with ID: ${id}`);
-      const { data } = await axios.get(`${BASE_URL}/${id}`);
-      console.log("Recipe data:", data);
-      setRecipe(data);
-    } catch (error) {
-      console.error("Error fetching recipe:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const [photoFailed, setPhotoFailed] = useState(false);
 
   useEffect(() => {
-    fetchRecipe();
+    let ignore = false;
+    setLoading(true);
+    setPhotoFailed(false);
+    axios
+      .get(`${RECIPES_URL}/${id}`)
+      .then(({ data }) => !ignore && setRecipe(data))
+      .catch((error) => {
+        console.error("Error fetching recipe:", error);
+        if (!ignore) setRecipe(null);
+      })
+      .finally(() => !ignore && setLoading(false));
+    return () => {
+      ignore = true;
+    };
   }, [id]);
 
-  if (loading) {
+  const backLink = (
+    <Link to="/recipes" className="pantry-button">
+      Back to Recipes
+    </Link>
+  );
+
+  if (loading || !recipe) {
     return (
-      <div className="flex flex-col justify-center items-center h-screen">
-        <img src={loadingGif} alt="Loading" className="w-16 h-16" />
-        <p className="mt-2">Loading recipe...</p>
-      </div>
+      <main className="pantry pantry--centered">
+        <div className="pantry__message" role="status">
+          {loading && <img src={loadingGif} alt="" />}
+          <p>{loading ? "Finding the right page..." : "This page is missing from the book."}</p>
+        </div>
+        {!loading && backLink}
+      </main>
     );
   }
 
-  if (!recipe) {
-    return (
-      <div className="flex flex-col justify-center items-center h-screen">
-        <p>Recipe not found.</p>
-      </div>
-    );
-  }
+  const category = getCategory(recipe.category);
+  const steps = parseSteps(recipe.instructions);
+  const hasPhoto = recipe.image && !photoFailed;
+  // Numbering carries on from one section to the next
+  let stepNumber = 1;
 
   return (
-    <div
-      className="bg-cover bg-center min-h-screen flex justify-center items-center relative"
-      style={{
-        backgroundImage: `url(${foodBackground})`,
-        fontFamily: "'Playball', cursive",
-        backgroundRepeat: "no-repeat",
-        backgroundSize: "cover",
-      }}
-    >
-<div className="relative flex flex-col items-center justify-center w-full bg-white max-w-md z-10 mt-12 p-4 rounded-lg shadow-lg border border-yellow-800 bg-opacity-50 min-h-[80vh] overflow-auto">
-        <h1 className="text-3xl font-bold mb-4">{recipe.title}</h1>
-        <div className="mb-4">
-          <h2 className="text-2xl font-semibold mb-2">Ingredients</h2>
-          <p className="whitespace-pre-line">{recipe.ingredients.join('\n')}</p>
-        </div>
-        <div className="mb-4">
-          <h2 className="text-2xl font-semibold mb-2">Instructions</h2>
-          <p className="whitespace-pre-line">{recipe.instructions.join('\n')}</p>
-        </div>
-        {recipe.image && (
-          <div className="w-full flex justify-center mt-4">
-            <img
-              src={recipe.image}
-              alt={recipe.title}
-              className="max-w-full h-auto object-cover"
-            />
-          </div>
-        )}
-        <div className="mt-4">
-          <Link
-            to="/recipes"
-            className="px-4 py-2 bg-green-600 text-white rounded-full border border-green-800 shadow-lg hover:bg-green-500 transition-transform transform hover:scale-105"
-          >
-            Back to Recipes
-          </Link>
-        </div>
-      </div>
-    </div>
-  );  
+    <main className="pantry">
+      <article className="book">
+        <header className="book__title">
+          <p>
+            <span aria-hidden="true">{category.icon}</span> {category.label}
+          </p>
+          <h1>{recipe.title}</h1>
+        </header>
+
+        <section className="book__page book__page--left">
+          <h2>Ingredients</h2>
+          {parseIngredients(recipe.ingredients).map((section, sectionIndex) => (
+            <div key={sectionIndex}>
+              {section.heading && <h3>{section.heading}</h3>}
+              <ul className="book__ingredients">
+                {section.items.map((item, index) => (
+                  <li key={index}>
+                    <label>
+                      <input type="checkbox" />
+                      <span>{item}</span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <img
+            src={hasPhoto ? imageUrl(recipe.image) : squirrels}
+            alt={hasPhoto ? recipe.title : ""}
+            className={hasPhoto ? "book__photo" : "book__drawing"}
+            onError={() => setPhotoFailed(true)}
+          />
+        </section>
+
+        <section className="book__page">
+          <h2>Instructions</h2>
+          {steps.map((section, sectionIndex) => {
+            const start = stepNumber;
+            stepNumber += section.items.length;
+            return (
+              <div key={sectionIndex}>
+                {section.heading && <h3>{section.heading}</h3>}
+                <ol
+                  className="book__steps"
+                  start={start}
+                  style={{ counterReset: `step ${start - 1}` }}
+                >
+                  {section.items.map((item, index) => (
+                    <li key={index}>{item}</li>
+                  ))}
+                </ol>
+              </div>
+            );
+          })}
+        </section>
+      </article>
+      <nav className="pantry__actions">{backLink}</nav>
+    </main>
+  );
 };
 
 export default RecipeDetail;

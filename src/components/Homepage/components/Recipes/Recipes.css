@@ -1,19 +1,423 @@
-.scroll-container::-webkit-scrollbar {
-    width: 12px;
+.pantry {
+  --ink: #3b2314;
+  --ink-soft: #6b4a2c;
+  --paper: #f3e6bf;
+  --paper-deep: #e4cf98;
+  --wood: #5b3719;
+  --moss: #4d6130;
+  --berry: #46406f;
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  padding: 5rem 1.25rem 3rem;
+  color: var(--ink);
+  /* Clear numerals: in IM Fell English "11g" reads like "IIg" */
+  font-family: "Gentium Book Plus", Georgia, serif;
+  font-size: 1.125rem;
+}
+
+/* A fixed layer instead of background-attachment, which phones handle badly */
+.pantry::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgba(24, 13, 6, 0.35), rgba(24, 13, 6, 0.6)),
+    url("../../../../assets/images/bg.jpg") center / cover;
+}
+
+.pantry--centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.pantry :focus-visible {
+  outline: 3px solid #e9b949;
+  outline-offset: 3px;
+}
+
+/* Hanging wooden sign */
+.pantry__sign {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 1.25rem 3rem 1.4rem;
+  text-align: center;
+  color: #f8e7b5;
+  background: linear-gradient(rgba(70, 38, 14, 0.55), rgba(48, 25, 9, 0.7)),
+    url("../../../../assets/images/wood.jpg") center / cover;
+  border: 4px solid #7a4d24;
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+.pantry__sign::before,
+.pantry__sign::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  width: 5px;
+  height: 6rem;
+  background: repeating-linear-gradient(-35deg, #c39a5c 0 4px, #8a6532 4px 7px);
+}
+
+.pantry__sign::before {
+  left: 14%;
+}
+
+.pantry__sign::after {
+  right: 14%;
+}
+
+.pantry__sign h1 {
+  font-family: "Pirata One", cursive;
+  font-size: clamp(2.25rem, 7vw, 3.75rem);
+  line-height: 1.05;
+}
+
+.pantry__sign p {
+  font-style: italic;
+  font-size: 1.2rem;
+}
+
+.pantry__sign p,
+.book__title p,
+.book h3,
+.recipe-card__foot span {
+  font-family: "IM Fell English", Georgia, serif;
+}
+
+/* Filters */
+.pantry__filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 2rem auto 2.75rem;
+}
+
+.pantry__filters button {
+  padding: 0.35rem 1rem;
+  color: #f8e7b5;
+  background: rgba(45, 25, 11, 0.85);
+  border: 1px solid #a57c4b;
+  border-radius: 999px;
+}
+
+.pantry__filters button:hover {
+  background: var(--wood);
+}
+
+.pantry__filters button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--paper);
+}
+
+.pantry__message {
+  width: fit-content;
+  max-width: 32rem;
+  margin: 0 auto 2rem;
+  padding: 1.25rem 2rem;
+  text-align: center;
+  font-size: 1.25rem;
+  background: var(--paper);
+  border-radius: 10px;
+}
+
+.pantry__message img {
+  width: 3.5rem;
+  margin: 0 auto 0.5rem;
+  image-rendering: pixelated;
+}
+
+/* Recipe cards */
+.pantry__cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2.5rem 2rem;
+  max-width: 70rem;
+  margin: 0 auto;
+}
+
+.recipe-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 19rem;
+  max-width: 100%;
+  background: radial-gradient(circle at 50% 35%, #fbf2d5, var(--paper) 55%, var(--paper-deep));
+  border-radius: 4px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease-out;
+}
+
+.recipe-card:nth-child(3n + 1) {
+  transform: rotate(-1.5deg);
+}
+
+.recipe-card:nth-child(3n) {
+  transform: rotate(1.5deg);
+}
+
+.recipe-card:hover,
+.recipe-card:focus-within {
+  transform: translateY(-6px);
+}
+
+.recipe-card__pin {
+  position: absolute;
+  top: -14px;
+  left: calc(50% - 17px);
+  width: 34px;
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+}
+
+.recipe-card__link {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.25rem 1.5rem 1.25rem;
+  text-align: center;
+}
+
+.recipe-card__icon {
+  font-size: 3.5rem;
+  line-height: 1.2;
+}
+
+.recipe-card h2 {
+  margin: 0.75rem 0 0.5rem;
+  font-family: "Playball", cursive;
+  font-size: 1.9rem;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.recipe-card__link:hover h2 {
+  color: var(--berry);
+}
+
+.recipe-card__link p {
+  margin-top: auto;
+  color: var(--ink-soft);
+}
+
+.recipe-card__foot {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 1.5rem;
+  padding: 0.6rem 0 0.8rem;
+  border-top: 1px dashed #a57c4b;
+}
+
+.recipe-card__foot span {
+  margin-right: auto;
+  font-style: italic;
+}
+
+.recipe-card__foot button {
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.recipe-card__foot button:hover {
+  color: var(--berry);
+}
+
+/* Buttons */
+.pantry__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.pantry-button {
+  padding: 0.55rem 1.5rem;
+  color: #fdf6dc;
+  background: #4d6130;
+  border: 2px solid #33421f;
+  border-radius: 999px;
+}
+
+.pantry-button:hover {
+  background: #5d753b;
+}
+
+.pantry-button--quiet {
+  background: #5b3719;
+  border-color: #3b2314;
+}
+
+.pantry-button--quiet:hover {
+  background: #744822;
+}
+
+/* Open recipe book */
+.book {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  max-width: 68rem;
+  margin: 0 auto;
+  background: radial-gradient(circle at 50% 30%, #fbf2d5, var(--paper) 60%, var(--paper-deep));
+  border: 10px solid var(--wood);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+.book__title {
+  grid-column: 1 / -1;
+  margin: 0 2.5rem;
+  padding: 2rem 0 1.25rem;
+  text-align: center;
+  border-bottom: 3px double #a57c4b;
+}
+
+.book__title p {
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.book__title h1 {
+  font-family: "Pirata One", cursive;
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.book__page {
+  min-width: 0;
+  padding: 1.75rem 2.5rem 2.5rem;
+}
+
+/* The fold between the pages */
+.book__page--left {
+  border-right: 1px solid rgba(91, 55, 25, 0.35);
+  background: linear-gradient(to left, rgba(91, 55, 25, 0.22), transparent 2.5rem);
+}
+
+.book h2 {
+  margin-bottom: 1rem;
+  font-family: "Playball", cursive;
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--moss);
+}
+
+.book h3 {
+  margin: 1.5rem 0 0.6rem;
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--berry);
+}
+
+.book h3::first-letter {
+  text-transform: uppercase;
+}
+
+.book__ingredients label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.25rem 0;
+  cursor: pointer;
+}
+
+.book__ingredients input {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--moss);
+  transform: translateY(2px);
+}
+
+.book__ingredients input:checked + span {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+}
+
+.book__steps li {
+  position: relative;
+  min-height: 2.25rem;
+  margin-bottom: 1rem;
+  padding: 0.2rem 0 0 3.25rem;
+  line-height: 1.5;
+  white-space: pre-line;
+  counter-increment: step;
+}
+
+.book__steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: #fdf6dc;
+  background: var(--berry);
+  border-radius: 50%;
+}
+
+.book__photo,
+.book__drawing {
+  width: 100%;
+  margin-top: 2rem;
+}
+
+.book__photo {
+  border: 8px solid #fdf8e6;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.book__drawing {
+  mix-blend-mode: multiply;
+}
+
+@media (max-width: 760px) {
+  .book {
+    grid-template-columns: 1fr;
+    border-width: 6px;
   }
-  
-  .scroll-container::-webkit-scrollbar-track {
-    background-color: #8b5a2b;
-    border-radius: 10px;
+
+  .book__title {
+    margin: 0 1.25rem;
   }
-  
-  .scroll-container::-webkit-scrollbar-thumb {
-    background-image: url('../../../../assets/images/wood.jpeg');
-    background-size: cover;
-    border-radius: 10px;
+
+  .book__page {
+    padding: 1.5rem 1.25rem;
   }
-  
-  .scroll-container::-webkit-scrollbar-thumb:hover {
-    background-color: #7a491b;
+
+  .book__page--left {
+    border-right: 0;
+    border-bottom: 1px dashed #a57c4b;
+    background: none;
   }
-  
+
+  .book__drawing {
+    display: none;
+  }
+
+  .pantry__sign {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recipe-card {
+    transition: none;
+  }
+}
