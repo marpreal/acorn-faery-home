@@ -21,6 +21,7 @@ import { searchRecipes } from "./searchRecipes";
 import "./Recipes.css";
 import LittleHouse from "../LittleHouse";
 import PantrySign from "./PantrySign";
+import MouseKitchen from "./components/MouseKitchen/MouseKitchen";
 
 const RecipeCard = ({ recipe, onEdit, onDelete, onFavorite }) => {
   const [confirming, setConfirming] = useState(false);
@@ -279,6 +280,8 @@ const Recipes = () => {
           Add Recipe
         </button>
       </nav>
+
+      <MouseKitchen />
 
       {formRecipe && (
         <AddRecipeForm

@@ -4,7 +4,7 @@
 import math, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "icons")  # paint.py turns them into watercolours
+OUT = os.path.join(HERE, "icons")
 INK = "#4a2a14"
 
 def E(x, y, rx, ry, fill, w=2.2): return f'<ellipse cx="{x:g}" cy="{y:g}" rx="{rx:g}" ry="{ry:g}" fill="{fill}" stroke="{INK}" stroke-width="{w:g}"/>'
