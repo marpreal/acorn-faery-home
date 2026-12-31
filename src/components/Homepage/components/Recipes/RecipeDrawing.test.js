@@ -19,5 +19,5 @@ test("the translated recipes keep their own drawing", () => {
 
 test("all the drawings exist", () => {
   const folder = path.join(process.cwd(), "public/recipe-drawings");
-  expect(fs.readdirSync(folder).sort()).toEqual(drawings.map((name) => `${name}.svg`).sort());
+  expect(fs.readdirSync(folder).sort()).toEqual(drawings.map((name) => `${name}.webp`).sort());
 });

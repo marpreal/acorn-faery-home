@@ -47,6 +47,7 @@
   max-width: 100%;
   margin: 0 auto;
   padding: 1.25rem 3rem 1.4rem;
+  cursor: pointer;
   text-align: center;
   color: #f8e7b5;
   background: linear-gradient(rgba(70, 38, 14, 0.55), rgba(48, 25, 9, 0.7)),
@@ -90,12 +91,107 @@
   font-family: "IM Fell English", Georgia, serif;
 }
 
+/* The crockery stands on the sign, and the pans hang from it */
+.pantry__shelf,
+.pantry__hooks {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.pantry__shelf {
+  bottom: 100%;
+  left: 17%;
+  right: 17%;
+  align-items: flex-end;
+  gap: 0.6rem;
+  /* On the wooden edge, not above it */
+  margin-bottom: -3px;
+}
+
+.pantry__shelf img {
+  height: clamp(2.6rem, 9vw, 4rem);
+  transform-origin: 50% 100%;
+}
+
+.pantry__hooks {
+  top: calc(100% - 8px);
+  left: 0.5rem;
+  right: 0.5rem;
+  justify-content: space-evenly;
+  align-items: flex-start;
+}
+
+.pantry__hooks img {
+  height: clamp(4rem, 15vw, 6.25rem);
+  transform-origin: 50% 0;
+}
+
+.pantry__hooks .is-short {
+  height: clamp(3.2rem, 12vw, 5rem);
+}
+
+.pantry__shelf img,
+.pantry__hooks img {
+  width: auto;
+  max-width: none;
+  filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.45));
+}
+
+.pantry__sign.is-rattling .pantry__hooks img {
+  animation: pantry-swing 2.4s ease-out calc(var(--i) * 0.09s) both;
+}
+
+.pantry__sign.is-rattling .pantry__shelf img {
+  animation: pantry-wobble 0.9s ease-out calc(var(--i) * 0.13s) both;
+}
+
+@keyframes pantry-swing {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  12% {
+    transform: rotate(13deg);
+  }
+  30% {
+    transform: rotate(-10deg);
+  }
+  48% {
+    transform: rotate(7deg);
+  }
+  66% {
+    transform: rotate(-4deg);
+  }
+  84% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes pantry-wobble {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(-5deg);
+  }
+  45% {
+    transform: rotate(4deg);
+  }
+  70% {
+    transform: rotate(-2deg);
+  }
+}
+
 /* Search */
 .pantry__search {
   position: relative;
   width: 26rem;
   max-width: 100%;
-  margin: 2rem auto 0;
+  /* Below the pans that hang from the sign */
+  margin: calc(clamp(4rem, 15vw, 6.25rem) + 1.25rem) auto 0;
 }
 
 .pantry__search input {
@@ -374,6 +470,18 @@
   background: #744822;
 }
 
+/* The buttons of the music would cover the teapot */
+@media (max-width: 960px) {
+  .pantry__sign {
+    margin-top: 3.5rem;
+  }
+
+  .pantry__sign::before,
+  .pantry__sign::after {
+    height: 9rem;
+  }
+}
+
 @media (max-width: 760px) {
   .pantry__sign {
     padding-inline: 1.5rem;
@@ -384,10 +492,16 @@
   .recipe-card {
     transition: none;
   }
+
+  .pantry__sign.is-rattling img {
+    animation: none !important;
+  }
 }
 
 .recipe-card__icon.recipe-drawing {
-  width: 8.5rem;
-  height: 6.6rem;
+  width: 15.5rem;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 168 / 122;
   margin: 0 auto 0.35rem;
 }

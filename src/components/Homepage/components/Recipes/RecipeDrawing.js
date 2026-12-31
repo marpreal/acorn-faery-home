@@ -58,7 +58,7 @@ const RecipeDrawing = ({ recipe, className }) => {
   }
   return (
     <img
-      src={`${process.env.PUBLIC_URL}/recipe-drawings/${drawing}.svg`}
+      src={`${process.env.PUBLIC_URL}/recipe-drawings/${drawing}.webp`}
       alt=""
       loading="lazy"
       className={`${className} recipe-drawing`}

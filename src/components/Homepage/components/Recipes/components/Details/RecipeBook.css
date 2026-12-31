@@ -313,14 +313,14 @@
 .page__recipe-drawing.recipe-drawing {
   display: block;
   float: right;
-  width: 9rem;
-  height: 7.05rem;
+  width: 12.4rem;
+  height: 9rem;
   margin: 0 0 0.5rem 0.75rem;
 }
 
 @media (max-width: 760px) {
   .page__recipe-drawing.recipe-drawing {
-    width: 6.5rem;
-    height: 5.1rem;
+    width: 9rem;
+    height: 6.53rem;
   }
 }

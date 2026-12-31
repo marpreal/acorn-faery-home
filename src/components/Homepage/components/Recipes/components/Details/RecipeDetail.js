@@ -4,6 +4,7 @@ import axios from "axios";
 import loadingGif from "../../../../../../assets/images/image29.gif";
 import { RECIPES_URL } from "../../recipeUtils";
 import RecipeBook from "./RecipeBook";
+import { closeRecipe } from "../../PantrySign";
 import "../../../wood.css";
 import "../../Recipes.css";
 
@@ -27,6 +28,8 @@ const RecipeDetail = () => {
       ignore = true;
     };
   }, [id]);
+
+  useEffect(() => closeRecipe, []);
 
   const backLink = (
     <Link to="/recipes" className="wood-plaque">

@@ -20,6 +20,7 @@ import {
 import { searchRecipes } from "./searchRecipes";
 import "./Recipes.css";
 import LittleHouse from "../LittleHouse";
+import PantrySign from "./PantrySign";
 
 const RecipeCard = ({ recipe, onEdit, onDelete, onFavorite }) => {
   const [confirming, setConfirming] = useState(false);
@@ -175,10 +176,7 @@ const Recipes = () => {
 
   return (
     <main className="pantry">
-      <header className="pantry__sign">
-        <h1>The Acorn Pantry</h1>
-        <p>Recipes from a small forest kitchen</p>
-      </header>
+      <PantrySign />
 
       <div className="pantry__search" role="search">
         <span aria-hidden="true">🔍</span>
