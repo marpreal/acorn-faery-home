@@ -25,6 +25,8 @@ PICTURES = {
  "owl": (STYLE + OWL.capitalize() + ", big round eyes wide open." + ALONE, 512, 576),
  "owl-asleep": (STYLE + OWL.capitalize() + ", eyes closed, asleep." + ALONE, 512, 576),
  "book": (STYLE + "One single closed thick old red leather book with golden lines, standing upright, seen exactly from the spine side." + ALONE, 384, 576),
+ # The plate on the empty pages of the recipe book. No cutting out: it stays a whole page.
+ "squirrels": ("Antique natural history book plate, delicate watercolour and brown ink, warm autumn colors, on plain cream paper. Two red squirrels with tufted ears having a cosy tea on top of a big mossy oak stump: the left one pours tea from a little copper teapot, the right one holds an acorn cup with both paws. On the stump, a tiny loaf of acorn bread and a small jar of honey. Ferns, red toadstools and blackberries grow around the foot of the stump, a garland of oak leaves and acorns hangs along the top. Empty cream paper between. No text, no signature.", 640, 896),
  "porter": (STYLE + CARRIER.capitalize() + ", side view walking to the right on two legs, carrying with both paws a very tall wobbly stack of colorful old books, higher than its head." + ALONE, 576, 704),
 }
 

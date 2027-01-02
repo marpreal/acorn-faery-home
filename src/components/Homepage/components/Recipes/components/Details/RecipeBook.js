@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import squirrels from "../../../../../../assets/images/food-background.jpg";
+import squirrels from "../../../../../../assets/images/squirrel-plate.webp";
 import { getCategory, imageUrl, parseIngredients, parseSteps } from "../../recipeUtils";
 import RecipeDrawing, { findDrawing } from "../../RecipeDrawing";
 import { splitAmount, stainsFor, tapesFor } from "./bookDetails";
