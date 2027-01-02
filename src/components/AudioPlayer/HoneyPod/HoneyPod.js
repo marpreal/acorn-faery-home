@@ -14,6 +14,7 @@ import { randomOther, useAudioPlayer } from "../AudioPlayerContext";
 import { tracks as houseTracks } from "../Tracks/tracks";
 import { Bees, HoneyJar } from "./HoneyJar";
 import JarIcon from "./JarIcon";
+import Volume, { canSetVolume, useVolumeWheel } from "./Volume";
 import listedAlbums from "./bandcamp.json";
 import extras from "./extras.json";
 import library from "./library.json";
@@ -131,6 +132,10 @@ const HoneyPod = ({ isOpen, onOpen, onClose }) => {
   const { from = "jar" } = screen;
   const { albums, songs } = collections[from];
 
+  // Bandcamp's player does not let anyone else touch its volume
+  const hasVolume = canSetVolume && song?.source !== "bandcamp";
+  const volumeWheel = useVolumeWheel(hasVolume);
+
   // Only one of the two players should sound at a time
   useEffect(() => {
     if (isPlaying && !player.guest) setSong(null);
@@ -179,11 +184,11 @@ const HoneyPod = ({ isOpen, onOpen, onClose }) => {
   const playSong = async (next, { startAt = 0, isUnlocked = isAuthenticated } = {}) => {
     const request = ++lastRequest.current;
     const isLatest = () => request === lastRequest.current;
-    const stopAt = (source) => {
+    const stopAt = (source, details) => {
       if (!isLatest()) return;
       pauseMusic();
       player.leaveGuest();
-      setSong({ ...next, source });
+      setSong({ ...next, isUnreachable: false, source, ...details });
     };
 
     pauseMusic();
@@ -209,7 +214,9 @@ const HoneyPod = ({ isOpen, onOpen, onClose }) => {
         // The links last an hour. After a long pause, a new one continues
         fail: (time) => {
           if (time > startAt) playSongRef.current(next, { startAt: time });
-          else stopAt("failed");
+          // The server answered but the storage did not. Some Internet providers
+          // block it at times, along with many other places of Cloudflare's
+          else stopAt("failed", { isUnreachable: true });
         },
       });
     } catch (error) {
@@ -334,7 +341,11 @@ const HoneyPod = ({ isOpen, onOpen, onClose }) => {
                   </p>
                 ) : song.source === "failed" ? (
                   <>
-                    <p role="alert">The honey is stuck, try again later</p>
+                    <p role="alert">
+                      {song.isUnreachable
+                        ? "Stuck: this connection cannot reach the honey now"
+                        : "The honey is stuck, try again later"}
+                    </p>
                     {listedSongs.has(song.id) && (
                       <button type="button" onClick={() => playSong({ ...song, from: "bandcamp" })}>
                         Listen on Bandcamp
@@ -467,9 +478,14 @@ const HoneyPod = ({ isOpen, onOpen, onClose }) => {
               )}
             </ul>
           )}
+          {/* A song that is stuck needs the room for its message */}
+          {hasVolume &&
+            !(screen.name === "playing" && ["failed", "locked", "closed"].includes(song?.source)) && (
+              <Volume />
+            )}
         </div>
 
-        <div className="honeypod__wheel">
+        <div className="honeypod__wheel" {...volumeWheel}>
           <button type="button" className="honeypod__menu" onClick={goBack}>
             Menu
           </button>

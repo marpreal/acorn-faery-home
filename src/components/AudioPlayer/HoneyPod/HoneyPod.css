@@ -370,16 +370,16 @@
 }
 
 .honeypod__playing > img {
-  width: 6.5em;
-  height: 6.5em;
+  width: 5.5em;
+  height: 5.5em;
   object-fit: cover;
   border-radius: 0.5em;
 }
 
 /* Room for the message and its button */
 .honeypod__playing:has(> button) > img {
-  width: 3.8em;
-  height: 3.8em;
+  width: 3.2em;
+  height: 3.2em;
 }
 
 .honeypod__playing > strong {
@@ -418,8 +418,25 @@
   border-radius: 50%;
 }
 
-/* Click wheel */
+/* Always at the bottom of the screen */
+.honeypod__volume {
+  flex: none;
+  padding: 0.15em 0.9em 0.3em 0.6em;
+}
+
+.honeypod__volume button {
+  flex: none;
+  color: #8a4a14;
+}
+
+.honeypod__volume svg {
+  width: 1.15em;
+}
+
+/* Click wheel: sliding around it turns the volume */
 .honeypod__wheel {
+  touch-action: none;
+  user-select: none;
   position: absolute;
   top: 22.7em;
   left: 4.75em;

@@ -1,4 +1,4 @@
-import React, { createContext, useState, useRef, useContext, useEffect } from 'react';
+import React, { createContext, useState, useRef, useContext, useEffect, useCallback } from 'react';
 import { tracks } from "./Tracks/tracks";
 
 const AudioPlayerContext = createContext();
@@ -11,11 +11,23 @@ export const randomOther = (length, current) => {
   return index >= current ? index + 1 : index;
 };
 
+const VOLUME_KEY = 'acorn-volume';
+
+const storedVolume = () => {
+  try {
+    const stored = parseFloat(localStorage.getItem(VOLUME_KEY));
+    return stored >= 0 && stored <= 1 ? stored : 1;
+  } catch {
+    return 1;
+  }
+};
+
 export const AudioPlayerProvider = ({ children }) => {
   const audioRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [trackIndex, setTrackIndex] = useState(0);
   const [isShuffled, setIsShuffled] = useState(false);
+  const [volume, setVolumeState] = useState(storedVolume);
   // A song from the private collection: { src, name, move, fail, startAt }. The jar
   // knows which one goes next, so it brings its own move().
   const [guest, setGuest] = useState(null);
@@ -35,6 +47,27 @@ export const AudioPlayerProvider = ({ children }) => {
       audio.pause();
     }
   }, [trackIndex, isPlaying, guest]);
+
+  useEffect(() => {
+    // Ears hear the quiet half of a straight line as almost the same
+    audioRef.current.volume = volume ** 2;
+    try {
+      localStorage.setItem(VOLUME_KEY, volume);
+    } catch {
+      // Without storage it starts at full volume next time
+    }
+  }, [volume]);
+
+  // Takes the new volume, from 0 to 1, or a function of the current one
+  const setVolume = useCallback(
+    (next) =>
+      setVolumeState((current) => {
+        const wanted = typeof next === 'function' ? next(current) : next;
+        // Fine enough for the small steps of a slow turn of the wheel
+        return Math.round(Math.min(1, Math.max(0, wanted)) * 1e4) / 1e4;
+      }),
+    []
+  );
 
   const playPauseMusic = () =>
     outside ? outside.act() : setIsPlaying((previous) => !previous);
@@ -91,6 +124,8 @@ export const AudioPlayerProvider = ({ children }) => {
         trackIndex,
         isShuffled,
         toggleShuffle,
+        volume,
+        setVolume,
       }}
     >
       {children}
