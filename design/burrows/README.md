@@ -12,5 +12,5 @@ signature is covered:
       -quality 86 src/assets/images/squirrel-plate.webp
 
 The poses that they act in, and the fairy who waits with you, are in `poses.py`
-(seed 7) and `cut-poses.sh`. Who does what and when is in the stories of
+(seed 7, but fairy-walk-1 with 42 and fairy-walk-2 with 21) and `cut-poses.sh`. Who does what and when is in the stories of
 `Kitchen.js` and `Library.js`, and in `src/components/Fairy/useFairy.js`.

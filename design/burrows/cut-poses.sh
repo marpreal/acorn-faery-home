@@ -11,7 +11,7 @@ stand() { magick - -gravity south -background none -define trim:edges=south -tri
 for pose in stand walk-1 walk-2 throw-1 throw-2 laugh-1 laugh-2 fly; do clear fairy-$pose 4% -fuzz 1.2% -transparent white | stand 640x768 420x fairy/$pose & done
 clear fairy-sit 4% | stand 640x768 420x fairy/sit &
 # Without the twig that floats in front of her
-clear fairy-smell 4% -fuzz 1.2% -transparent white -channel A -region 130x160+464+284 -evaluate set 0 +region +channel | stand 640x768 420x fairy/smell &
+clear fairy-smell 4% -fuzz 1.2% -transparent white -channel A -region 130x150+474+291 -evaluate set 0 +region +channel | stand 640x768 420x fairy/smell &
 clear foxglove 4% | magick - -trim +repage -resize x300 -quality 84 "$OUT/fairy/foxglove.webp" &
 # As low as the one where she sits
 clear toadstool 4% | magick - -trim +repage -resize 300x215! -quality 84 "$OUT/fairy/toadstool.webp" &

@@ -3,7 +3,7 @@ import { isStill, randomOf } from "../Actor/Actor";
 
 // Places of the clearing, in widths of the fairy from its left side
 const TOADSTOOL = 0.04;
-const FOXGLOVE = 1.24;
+const FOXGLOVE = 1.17;
 const PLACES = [0.15, 0.55, 0.95, 1.5];
 
 const STAND = { pose: "stand", motion: "breathe", y: 0, over: 0 };

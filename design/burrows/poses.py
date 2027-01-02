@@ -15,7 +15,7 @@ STYLE, ALONE, COOK, OWL, FROG, APE, CARRIER = (getattr(animals, n) for n in ("ST
 
 # Our own fairy. Botanical care, an old northern forest and a bit of goblin mischief.
 FAIRY_STYLE = "Antique fairy tale book illustration from the 1910s, fine brown ink line and delicate transparent watercolour, botanical precision, muted moss green, ochre and dusty rose, soft golden light. "
-FAIRY = "a small wild woodland fairy girl with very long pointed goblin ears, freckles, wide impish face with high cheekbones and a small turned-up nose, big slanted eyes that are entirely glossy black with no white at all like a wild animal, sly crooked grin, messy long copper hair with twigs, tiny leaves and a crown of hawthorn berries, knee length dress made of overlapping pink dog rose petals over a ragged moss green leaf skirt, bare feet, two pairs of veined translucent amber dragonfly wings"
+FAIRY = "a strange wild woodland faery creature, not human, with luminous fresh spring green skin, clearly green like a young leaf, a few darker green freckles and a soft pink blush, a narrow heart shaped face with high cheekbones and a pointed chin, huge slanted eyes that are entirely glossy black with no white at all, very long thin pointed ears like leaves, sly crooked smile, long tangled dark green hair of moss and ivy with tiny white flowers, two thin curled fern antennae, a crown of twigs and small red berries, slender long arms and legs, knee length ragged dress of overlapping bright green young leaves and fern fronds with a few pale pink flowers, bare feet, two pairs of veined translucent glowing pale mint green luna moth wings"
 FULL = " Full figure, head to toes."
 
 def fairy(pose): return FAIRY_STYLE + FAIRY[0].upper() + FAIRY[1:] + ". " + pose + FULL + ALONE, 640, 768
@@ -25,8 +25,8 @@ SQUIRREL = "a red squirrel with tufted ears and a big bushy tail"
 
 PICTURES = {
  "fairy-stand": fairy("She stands facing the viewer with her hands behind her back, head tilted, curious."),
- "fairy-walk-1": fairy("Side view, walking to the right with a long step, left leg forward, right leg behind, arms swinging, a small wicker basket of flowers on her arm."),
- "fairy-walk-2": fairy("Side view, walking to the right, legs passing close together, one knee raised, a small wicker basket of flowers on her arm."),
+ "fairy-walk-1": fairy("Side view facing right, walking with a long open step, front leg stretched forward with the heel on the ground, back leg stretched behind on its toes, a small wicker basket of flowers hanging from her hand stretched in front of her."),
+ "fairy-walk-2": fairy("Side view facing right, standing upright on one straight leg, the other knee lifted in front with the foot hanging beside the standing leg, like in the middle of a march step, legs close together, a small wicker basket of flowers on her arm."),
  "fairy-smell": fairy("Side view, she bends forward to the right with closed eyes and a blissful smile, sniffing, hands on her knees. No flowers in front of her."),
  "fairy-throw-1": fairy("She holds a big heap of flower petals in both cupped hands close to her chest, looking at it with mischief."),
  "fairy-throw-2": fairy("She throws both arms up high and wide in the air with open hands, joyful open mouth, on tiptoe."),
