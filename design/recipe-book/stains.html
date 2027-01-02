@@ -1,0 +1,77 @@
+<!-- Paints one picture, chosen with #name, pixel by pixel: see paint.py -->
+<body style="margin:0;overflow:hidden"><canvas id="c" style="display:block"></canvas>
+<script>
+const name = location.hash.slice(1);
+let seed = [...name].reduce((s, c) => (s * 31 + c.charCodeAt(0)) >>> 0, 7);
+const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+const between = (a, b) => a + rnd() * (b - a);
+const grid = Array.from({ length: 65536 }, rnd);
+const smooth = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+const value = (x, y) => {
+  const i = Math.floor(x), j = Math.floor(y), u = smooth(0, 1, x - i), v = smooth(0, 1, y - j);
+  const at = (a, b) => grid[((a & 255) + ((b & 255) << 8)) & 65535];
+  return (at(i, j) * (1 - u) + at(i + 1, j) * u) * (1 - v) + (at(i, j + 1) * (1 - u) + at(i + 1, j + 1) * u) * v;
+};
+const noise = (x, y, octaves = 4) => {
+  let sum = 0, size = 0.5, total = 0;
+  for (let o = 0; o < octaves; o++) { sum += value(x + o * 17, y + o * 31) * size; total += size; x *= 2; y *= 2; size /= 2; }
+  return sum / total;
+};
+// depth: how far inside the stain, in pixels. Liquids dry darker at their edge.
+const dried = (depth, x, y, { body = 0.3, rim = 0.5, width = 7, soft = 2 } = {}) =>
+  depth <= -soft ? 0 : smooth(-soft, soft, depth) * (body * (0.55 + 0.9 * noise(x / 60, y / 60)) + rim * Math.exp(-Math.max(0, depth) / width));
+const wobble = (x, y, size, amount) => (noise(x / size, y / size, 3) - 0.5) * 2 * amount;
+const drops = (count, cx, cy, from, to, small, big) =>
+  Array.from({ length: count }, () => { const a = rnd() * 6.283, t = rnd() ** 0.7, d = from + (to - from) * t; return [cx + Math.cos(a) * d, cy + Math.sin(a) * d, small + (big - small) * rnd() ** 2.5 * (1.15 - t), a, between(1, 1.9)]; });
+const dropDepth = (list, x, y) => list.reduce((best, [dx, dy, r, a, stretch]) => {
+  const u = (x - dx) * Math.cos(a) + (y - dy) * Math.sin(a), v = -(x - dx) * Math.sin(a) + (y - dy) * Math.cos(a);
+  return Math.max(best, r - Math.hypot(u / stretch, v));
+}, -99);
+
+const near = drops(26, 300, 300, 70, 285, 3, 22), few = drops(7, 300, 300, 200, 285, 3, 11);
+const blobs = [[285, 310, 120], [360, 250, 80], [230, 240, 62], [350, 370, 60]];
+const specks = Array.from({ length: 1500 }, () => { const a = rnd() * 6.283, d = (rnd() + rnd() + rnd()) / 3 * 290 * rnd() ** 0.3; return [300 + Math.cos(a) * d, 300 + Math.sin(a) * d * 0.7, between(0.5, 2.3), between(0.25, 0.9)]; });
+
+const STAINS = {
+  ring: (x, y) => {
+    const r = Math.hypot(x - 300, (y - 300) * 1.02) + wobble(x, y, 120, 5), a = Math.atan2(y - 300, x - 300);
+    const wet = noise(3 + Math.cos(a) * 1.5, 3 + Math.sin(a) * 1.5, 3);
+    const band = 3 + 15 * smooth(0.35, 0.75, wet);
+    return dried(band - Math.abs(r - 215), x, y, { body: 0.35, rim: 0.4, width: 4 }) * smooth(0.22, 0.45, wet) + dried(dropDepth(few, x, y), x, y) + 0.05 * smooth(215, 205, r);
+  },
+  splash: (x, y) => dried(Math.max(66 - Math.hypot(x - 300, y - 300) + wobble(x, y, 40, 26), dropDepth(near, x, y) + wobble(x, y, 20, 2)), x, y, { body: 0.45, rim: 0.4, width: 6 }),
+  blot: (x, y) => dried(Math.max(...blobs.map(([a, b, r]) => r - Math.hypot(x - a, y - b))) + wobble(x, y, 70, 34), x, y, { body: 0.26, rim: 0.5, width: 9 }),
+  smear: (x, y) => {
+    const bend = y - 300 - 40 * Math.sin((x - 60) / 190), t = (x - 50) / 500;
+    const streaks = noise(x / 260, bend / 7 + 40, 3);
+    const depth = 62 * Math.sqrt(Math.max(0, Math.min(1, t * 9))) * (1 - t * 0.35) - Math.abs(bend) + wobble(x, y, 30, 7);
+    return dried(depth, x, y, { body: 0.75, rim: 0.2, width: 8 }) * smooth(0.18 + t * 0.42, 0.36 + t * 0.4, streaks + (t < 0.2 ? 0.3 : 0)) * smooth(1.02, 0.7, t);
+  },
+  grease: (x, y) => dried(Math.max(...blobs.map(([a, b, r]) => r * 0.95 - Math.hypot(x - a, y - b)), dropDepth(few, x, y)) + wobble(x, y, 110, 30), x, y, { body: 0.3, rim: 0.12, width: 14, soft: 7 }),
+  powder: (x, y) => 0.3 * smooth(0.5, 0.85, noise(x / 50, y / 40)) * smooth(260, 60, Math.hypot(x - 300, (y - 300) * 1.4)),
+};
+
+const canvas = document.getElementById("c"), pen = canvas.getContext("2d");
+const isPaper = name === "paper";
+const [w, h] = isPaper ? [900, 1100] : [600, 600];
+canvas.width = w; canvas.height = h;
+const image = pen.createImageData(w, h);
+for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+  const i = (y * w + x) * 4;
+  if (isPaper) {
+    const cloud = noise(x / 260, y / 260, 5) - 0.5, fine = rnd() - 0.5, fibre = noise(x / 3, y / 40, 2) + noise(x / 40 + 90, y / 3, 2) - 1;
+    const age = smooth(0.62, 0.8, noise(x / 75 + 50, y / 75, 5));
+    const light = cloud * 26 + fine * 7 + fibre * 9;
+    image.data.set([246 + light * 0.7 - age * 8, 232 + light - age * 15, 200 + light * 1.35 - age * 26, 255], i);
+  } else image.data.set([0, 0, 0, 255 * Math.min(1, STAINS[name](x, y) * (0.92 + rnd() * 0.16))], i);
+}
+pen.putImageData(image, 0, 0);
+if (name === "powder") specks.forEach(([x, y, r, a]) => { pen.globalAlpha = a; pen.beginPath(); pen.arc(x, y, r, 0, 7); pen.fill(); });
+if (isPaper) for (let n = 0; n < 90; n++) {
+  // Loose fibres and freckles, like in handmade paper
+  pen.strokeStyle = `rgba(120, 80, 35, ${between(0.06, 0.22)})`; pen.lineWidth = between(0.5, 1.2);
+  const x = rnd() * w, y = rnd() * h;
+  pen.beginPath(); pen.moveTo(x, y); pen.quadraticCurveTo(x + between(-14, 14), y + between(-14, 14), x + between(-22, 22), y + between(-22, 22)); pen.stroke();
+  pen.fillStyle = `rgba(130, 85, 35, ${between(0.05, 0.25)})`; pen.beginPath(); pen.arc(rnd() * w, rnd() * h, between(0.5, 2), 0, 7); pen.fill();
+}
+</script>

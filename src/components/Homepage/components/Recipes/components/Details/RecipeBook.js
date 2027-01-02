@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import squirrels from "../../../../../../assets/images/food-background.jpg";
 import { getCategory, imageUrl, parseIngredients, parseSteps } from "../../recipeUtils";
-import RecipeDrawing from "../../RecipeDrawing";
+import RecipeDrawing, { findDrawing } from "../../RecipeDrawing";
+import { splitAmount, stainsFor, tapesFor } from "./bookDetails";
 import "../../../wood.css";
 import "./RecipeBook.css";
 
@@ -19,6 +20,46 @@ const useMediaQuery = (query) => {
   }, [query]);
   return matches;
 };
+
+// Cut out of a magazine and stuck on the page with pretty tape
+const Clipping = ({ title, place, children }) => (
+  <figure className={`clipping clipping--${place}`} style={{ "--tilt": `${tapesFor(title).tilt}deg` }}>
+    <div className="clipping__paper">{children}</div>
+    {tapesFor(title).tapes.map(({ name, corner }) => (
+      <i key={corner} className={`clipping__tape clipping__tape--${corner} clipping__tape--${name}`} />
+    ))}
+  </figure>
+);
+
+const Ingredient = ({ children }) => {
+  const [amount, rest] = splitAmount(children);
+  return (
+    <span>
+      {amount && <b>{amount}</b>}
+      {rest}
+    </span>
+  );
+};
+
+// What was spilled while cooking, under the text
+const Stains = ({ recipe, index }) => (
+  <div className="page__stains" aria-hidden="true">
+    {stainsFor(recipe, index).map(({ shape, color, strength, size, x, y, turn }) => (
+      <i
+        key={shape}
+        className={`stain stain--${shape}`}
+        style={{
+          left: `${x}%`,
+          top: `${y}%`,
+          width: `${size}rem`,
+          background: color,
+          opacity: strength,
+          transform: `translate(-50%, -50%) rotate(${turn}deg)`,
+        }}
+      />
+    ))}
+  </div>
+);
 
 // The whole recipe as one text. CSS columns split it into pages that fit the
 // screen, and each <Page> is a window that shows one of those columns.
@@ -38,7 +79,11 @@ const RecipeText = React.forwardRef(
         </header>
 
         <section data-ingredients>
-          <RecipeDrawing recipe={recipe} className="page__recipe-drawing" />
+          {findDrawing(recipe.title) && (
+            <Clipping title={recipe.title} place="corner">
+              <RecipeDrawing recipe={recipe} className="clipping__picture" />
+            </Clipping>
+          )}
           <h2>Ingredients</h2>
           {parseIngredients(recipe.ingredients).map((section, sectionIndex) => (
             <React.Fragment key={sectionIndex}>
@@ -54,7 +99,7 @@ const RecipeText = React.forwardRef(
                           checked={Boolean(checked[key])}
                           onChange={() => onToggle(key)}
                         />
-                        <span>{item}</span>
+                        <Ingredient>{item}</Ingredient>
                       </label>
                     </li>
                   );
@@ -63,17 +108,19 @@ const RecipeText = React.forwardRef(
             </React.Fragment>
           ))}
           {recipe.image && !photoFailed && (
-            <img
-              src={imageUrl(recipe.image)}
-              alt={recipe.title}
-              className="page__photo"
-              onError={() => setPhotoFailed(true)}
-            />
+            <Clipping title={`${recipe.title} photo`} place="below">
+              <img
+                src={imageUrl(recipe.image)}
+                alt={recipe.title}
+                className="page__photo"
+                onError={() => setPhotoFailed(true)}
+              />
+            </Clipping>
           )}
         </section>
 
         <section className={startSteps ? "page__steps-start" : undefined}>
-          <h2>Instructions</h2>
+          <h2 className="page__steps-title">Instructions</h2>
           {parseSteps(recipe.instructions).map((section, sectionIndex) => {
             const start = stepNumber;
             stepNumber += section.items.length;
@@ -137,7 +184,8 @@ const Page = ({ index, layout, side, onLayout, text }) => {
   }, [index, layout, onLayout, text.recipe]);
 
   return (
-    <div className={`page page--${side}`}>
+    <div className={`page page--${side}`} data-category={text.recipe.category}>
+      <Stains recipe={text.recipe} index={index} />
       <div className="page__window">
         <RecipeText ref={flowRef} {...text} startSteps={layout.startSteps} index={index} />
         {!isText && <img src={squirrels} alt="" className="page__drawing" />}

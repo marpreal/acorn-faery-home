@@ -2,7 +2,7 @@
   --visit: 15s;
 
   position: fixed;
-  left: 0.5rem;
+  right: 0.5rem;
   bottom: 0.25rem;
   /* Below the form of the recipes */
   z-index: 35;
@@ -10,7 +10,7 @@
   aspect-ratio: 560 / 523;
   cursor: pointer;
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
-  transform-origin: 30% 100%;
+  transform-origin: 70% 100%;
   animation: kitchen-visit var(--visit) both;
 }
 
@@ -90,7 +90,7 @@
 
 @keyframes kitchen-visit {
   0% {
-    transform: translateY(115%) rotate(-8deg);
+    transform: translateY(115%) rotate(8deg);
     animation-timing-function: cubic-bezier(0.3, 1.5, 0.5, 1);
   }
   7%,
@@ -99,7 +99,7 @@
     animation-timing-function: ease-in;
   }
   100% {
-    transform: translateY(115%) rotate(-6deg);
+    transform: translateY(115%) rotate(6deg);
   }
 }
 
