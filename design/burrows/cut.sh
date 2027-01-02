@@ -9,9 +9,9 @@ mole() { clear mole 5% \( -size 640x640 xc:$2 -fill $1 -draw "$3" \) \( -clone 0
 save board kitchen/board 300x &
 save library library/room 640x &
 save librarian library/librarian x420 &
-save frog library/frog 260x &
+clear frog 5% -trim +repage -resize x286 -background none -gravity south -extent 330x330 -quality 86 "$OUT/library/frog.webp" &
 # Without the scribbled shadow between his feet
-clear porter 5% -trim +repage -resize x340 -fuzz 9% -fill none -draw "alpha 141,323 floodfill" -draw "alpha 20,331 floodfill" -draw "alpha 90,334 floodfill" -draw "alpha 190,330 floodfill" -quality 86 "$OUT/library/porter.webp" &
+clear porter 5% -trim +repage -resize x340 -fuzz 9% -fill none -draw "alpha 141,323 floodfill" -draw "alpha 20,331 floodfill" -draw "alpha 90,334 floodfill" -draw "alpha 190,330 floodfill" -background none -gravity south -extent 440x340 -quality 86 "$OUT/library/porter.webp" &
 save book library/book x150 &
 # Both owls in the same place, to change one for the other
 for owl in owl owl-asleep; do clear $owl 5% -crop 360x470+76+50 +repage -resize 220x -quality 86 "$OUT/library/$owl.webp" & done

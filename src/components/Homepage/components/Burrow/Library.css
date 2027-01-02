@@ -12,14 +12,7 @@
   left: 50%;
   bottom: 93%;
   width: 15%;
-  transform-origin: 50% 100%;
-  animation: library-doze var(--visit) ease-in-out both;
-}
-
-.library__owl img + img {
-  position: absolute;
-  inset: 0;
-  animation: library-eyelids var(--visit) step-end both;
+  aspect-ratio: 220 / 287;
 }
 
 .library__lantern {
@@ -36,17 +29,23 @@
 }
 
 /* Hanging from the beam by his hand */
-.library__librarian {
+.library__hanger {
   left: 42%;
   top: 23.5%;
   width: 21%;
-  transform-origin: 18% 5%;
-  animation: library-beam var(--visit) ease-in-out both;
+  aspect-ratio: 242 / 420;
 }
 
-.library__librarian img {
+.library .actor__motion--swing {
   transform-origin: 18% 5%;
   animation: library-swing 1.25s ease-in-out infinite alternate;
+}
+
+.library__ape {
+  left: 42%;
+  bottom: 17%;
+  width: 28%;
+  aspect-ratio: 4 / 5;
 }
 
 /* From his arm to its place on the shelf */
@@ -57,27 +56,20 @@
   top: 43%;
   width: 3.9%;
   opacity: 0;
-  animation: library-book var(--visit) both;
+  animation: library-book 16s both;
 }
 
 .library .library__book--second {
   --to: -525%, -50%;
 
-  animation-delay: 4s;
-}
-
-.library .library__book--third {
-  --to: -600%, -215%;
-
-  animation-delay: 7.5s;
+  animation-delay: 3.4s;
 }
 
 .library__frog {
-  left: 29%;
+  left: 26.5%;
   bottom: 25%;
-  width: 21%;
-  transform-origin: 50% 100%;
-  animation: library-study 5s ease-in-out infinite;
+  width: 26%;
+  aspect-ratio: 1;
 }
 
 .library__floor {
@@ -85,14 +77,10 @@
 }
 
 .library__porter {
-  left: 57%;
+  left: 51%;
   bottom: 9%;
-  width: 18%;
-  animation: library-porter var(--visit) linear both;
-}
-
-.library__porter img {
-  animation-duration: 0.42s;
+  width: 29.9%;
+  aspect-ratio: 440 / 340;
 }
 
 @keyframes library-visit {
@@ -110,59 +98,6 @@
   100% {
     opacity: 0;
     transform: translateY(20%) scale(0.2);
-  }
-}
-
-/* It nods off twice, and wakes up with a start */
-@keyframes library-doze {
-  0%,
-  14%,
-  44%,
-  56%,
-  91%,
-  100% {
-    transform: none;
-  }
-  26%,
-  40% {
-    transform: rotate(11deg) translateY(3%);
-  }
-  42% {
-    transform: translateY(-14%) scale(0.94, 1.1);
-  }
-  70%,
-  86% {
-    transform: rotate(-12deg) translateY(3%);
-  }
-  88% {
-    transform: translateY(-14%) scale(0.94, 1.1);
-  }
-}
-
-@keyframes library-eyelids {
-  0%,
-  41%,
-  87% {
-    visibility: hidden;
-  }
-  20%,
-  64% {
-    visibility: visible;
-  }
-}
-
-@keyframes library-beam {
-  0%,
-  30% {
-    transform: none;
-  }
-  38%,
-  56% {
-    transform: translateX(-16%);
-  }
-  64%,
-  100% {
-    transform: translateX(6%);
   }
 }
 
@@ -203,58 +138,8 @@
   }
 }
 
-@keyframes library-study {
-  0%,
-  30%,
-  100% {
-    transform: none;
-  }
-  38%,
-  52% {
-    transform: rotate(-4deg) translateY(-2%);
-  }
-  60%,
-  64% {
-    transform: none;
-  }
-  62% {
-    transform: scale(1.03, 0.95);
-  }
-  72%,
-  88% {
-    transform: rotate(4deg);
-  }
-}
-
-/* The picture looks to the right, so he comes in mirrored */
-@keyframes library-porter {
-  0%,
-  16% {
-    transform: translateX(170%) scaleX(-1);
-  }
-  42%,
-  64% {
-    transform: translateX(0) scaleX(-1);
-  }
-  66% {
-    transform: translateX(0) scaleX(1);
-  }
-  90%,
-  100% {
-    transform: translateX(170%) scaleX(1);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .library {
     animation-name: burrow-fade;
-  }
-
-  .library__owl img + img {
-    visibility: hidden;
-  }
-
-  .library__porter {
-    transform: scaleX(-1);
   }
 }

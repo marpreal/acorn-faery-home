@@ -1,0 +1,156 @@
+.actor {
+  position: absolute;
+  display: block;
+  transition: transform 0s linear;
+}
+
+.actor__side,
+.actor__body,
+.actor__motion {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+}
+
+.actor img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+.actor .actor__hidden {
+  visibility: hidden;
+  animation: none;
+}
+
+/* Two pictures that take turns */
+.actor__turn {
+  --turn: 0.56s;
+
+  animation: actor-turn var(--turn) step-end infinite;
+}
+
+.actor__turn--1 {
+  animation-delay: calc(var(--turn) / -2);
+}
+
+.actor__motion--breathe {
+  animation: actor-breathe 2.6s ease-in-out infinite alternate;
+}
+
+.actor__motion--walk {
+  animation: actor-walk 0.28s ease-in-out infinite alternate;
+}
+
+.actor__motion--run {
+  animation: actor-run 0.17s ease-in-out infinite alternate;
+}
+
+.actor__motion--shake {
+  animation: actor-shake 0.13s ease-in-out infinite alternate;
+}
+
+.actor__motion--sway {
+  animation: actor-sway 1.3s ease-in-out infinite alternate;
+}
+
+.actor__motion--nibble {
+  animation: actor-nibble 0.36s ease-in-out infinite alternate;
+}
+
+.actor__motion--hop {
+  animation: actor-hop 0.42s cubic-bezier(0.3, 0, 0.5, 1) infinite alternate;
+}
+
+.actor__motion--float {
+  animation: actor-float 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes actor-turn {
+  0% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes actor-breathe {
+  to {
+    transform: scale(1.008, 1.018);
+  }
+}
+
+@keyframes actor-walk {
+  from {
+    transform: rotate(-1.6deg);
+  }
+  to {
+    transform: translateY(-2.2%) rotate(1.6deg);
+  }
+}
+
+@keyframes actor-run {
+  from {
+    transform: rotate(4deg);
+  }
+  to {
+    transform: translateY(-9%) rotate(-5deg);
+  }
+}
+
+@keyframes actor-shake {
+  from {
+    transform: rotate(-1.3deg);
+  }
+  to {
+    transform: translateY(-1.2%) rotate(1.3deg);
+  }
+}
+
+@keyframes actor-sway {
+  from {
+    transform: rotate(-2.5deg);
+  }
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes actor-nibble {
+  to {
+    transform: scale(1.012, 0.985);
+  }
+}
+
+@keyframes actor-hop {
+  to {
+    transform: translateY(-7%);
+  }
+}
+
+@keyframes actor-float {
+  from {
+    transform: translateY(2%) rotate(1.5deg);
+  }
+  to {
+    transform: translateY(-3%) rotate(-1.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .actor,
+  .actor * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .actor__turn--1 {
+    visibility: hidden;
+  }
+}

@@ -10,3 +10,7 @@ signature is covered:
     magick squirrels-21.png -channel R -level 0,97% -channel G -level 0,94.5% \
       -channel B -level 0,86% +channel -fill white -draw 'rectangle 537,798 604,816' \
       -quality 86 src/assets/images/squirrel-plate.webp
+
+The poses that they act in, and the fairy who waits with you, are in `poses.py`
+(seed 7) and `cut-poses.sh`. Who does what and when is in the stories of
+`Kitchen.js` and `Library.js`, and in `src/components/Fairy/useFairy.js`.

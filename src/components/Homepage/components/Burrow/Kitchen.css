@@ -24,25 +24,22 @@
   overflow: hidden;
 }
 
-.kitchen__window img {
-  transform: translateY(100%);
-  animation: kitchen-squirrel var(--visit) both;
+.kitchen__peeper {
+  inset: 0;
 }
 
 .kitchen__mole {
-  --chop: 0.56s;
-
+  position: absolute;
   left: 22%;
   top: 34%;
   width: 45%;
-  transform-origin: 57% 75%;
-  animation: kitchen-nod var(--chop) ease-in-out infinite;
+  aspect-ratio: 1;
 }
 
 /* The arm with the knife, in front of the table, turns around the shoulder */
 .kitchen__mole .kitchen__arm {
   transform-origin: 36% 57%;
-  animation: kitchen-chop var(--chop) infinite;
+  animation: kitchen-chop 0.56s infinite;
 }
 
 .kitchen .kitchen__board {
@@ -85,11 +82,26 @@
   clip-path: ellipse(41% 47% at 47% 51%);
 }
 
-.kitchen__carrier {
+.kitchen__mouse {
   left: 57%;
   bottom: 7%;
   width: 31%;
-  animation: kitchen-carrier var(--visit) linear both;
+  aspect-ratio: 280 / 380;
+}
+
+/* On the table, next to the board */
+.kitchen__thief {
+  left: 36%;
+  bottom: 22%;
+  width: 32%;
+  aspect-ratio: 4 / 3;
+}
+
+.kitchen__pie {
+  left: 41%;
+  top: 64%;
+  width: 17%;
+  aspect-ratio: 4 / 3;
 }
 
 @keyframes kitchen-chop {
@@ -102,13 +114,6 @@
   55% {
     transform: rotate(-76deg);
     animation-timing-function: ease-out;
-  }
-}
-
-@keyframes kitchen-nod {
-  40%,
-  55% {
-    transform: rotate(-1.5deg) scale(1.01, 0.985);
   }
 }
 
@@ -135,55 +140,8 @@
   }
 }
 
-@keyframes kitchen-squirrel {
-  0%,
-  46%,
-  86%,
-  100% {
-    transform: translateY(100%);
-  }
-  53%,
-  80% {
-    transform: translateY(12%);
-  }
-  62%,
-  70% {
-    transform: translateY(12%) rotate(-7deg);
-  }
-  66% {
-    transform: translateY(12%) rotate(7deg);
-  }
-}
-
-/* The picture looks to the right, so he comes in mirrored */
-@keyframes kitchen-carrier {
-  0%,
-  12% {
-    transform: translateX(170%) scaleX(-1);
-  }
-  35%,
-  66% {
-    transform: translateX(0) scaleX(-1);
-  }
-  68% {
-    transform: translateX(0) scaleX(1);
-  }
-  88%,
-  100% {
-    transform: translateX(170%) scaleX(1);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .kitchen__window img {
-    transform: translateY(12%);
-  }
-
   .kitchen__mole .kitchen__arm {
     transform: rotate(-60deg);
-  }
-
-  .kitchen__carrier {
-    transform: scaleX(-1);
   }
 }
