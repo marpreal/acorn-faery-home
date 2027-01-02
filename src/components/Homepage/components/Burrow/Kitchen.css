@@ -1,0 +1,189 @@
+/* The places are parts of the picture of the room */
+.kitchen {
+  width: clamp(9.5rem, 19vw, 15.5rem);
+  aspect-ratio: 560 / 523;
+}
+
+/* The table again, in front of the mole */
+.kitchen__table {
+  clip-path: polygon(0 71.7%, 9.6% 69%, 9.6% 62%, 19% 62%, 19% 68%, 28% 66.5%, 64% 78.8%, 64% 83%, 58% 98%, 0 98%);
+}
+
+.kitchen__fire {
+  left: 61%;
+  top: 50%;
+  width: 20%;
+}
+
+.kitchen__window {
+  left: 15.5%;
+  top: 27%;
+  width: 14%;
+  height: 17.6%;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.kitchen__window img {
+  transform: translateY(100%);
+  animation: kitchen-squirrel var(--visit) both;
+}
+
+.kitchen__mole {
+  --chop: 0.56s;
+
+  left: 22%;
+  top: 34%;
+  width: 45%;
+  transform-origin: 57% 75%;
+  animation: kitchen-nod var(--chop) ease-in-out infinite;
+}
+
+/* The arm with the knife, in front of the table, turns around the shoulder */
+.kitchen__mole .kitchen__arm {
+  transform-origin: 36% 57%;
+  animation: kitchen-chop var(--chop) infinite;
+}
+
+.kitchen .kitchen__board {
+  left: 15%;
+  top: 66%;
+  width: 27%;
+}
+
+.kitchen__chips i {
+  position: absolute;
+  width: 0.4rem;
+  height: 0.28rem;
+  background: #f0782a;
+  border: 1px solid #a8480f;
+  border-radius: 50%;
+  opacity: 0;
+  animation: kitchen-chip 1.12s ease-out infinite;
+}
+
+.kitchen__chips {
+  left: 24%;
+  top: 72%;
+}
+
+.kitchen__chips i:nth-child(1) {
+  --far: -1.6rem;
+}
+
+.kitchen__chips i:nth-child(2) {
+  --far: 1.1rem;
+  animation-delay: 0.56s;
+}
+
+.kitchen__chips i:nth-child(3) {
+  --far: -0.7rem;
+  animation-delay: 0.56s;
+}
+
+.kitchen__floor {
+  clip-path: ellipse(41% 47% at 47% 51%);
+}
+
+.kitchen__carrier {
+  left: 57%;
+  bottom: 7%;
+  width: 31%;
+  animation: kitchen-carrier var(--visit) linear both;
+}
+
+@keyframes kitchen-chop {
+  0%,
+  100% {
+    transform: rotate(-38deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+  }
+  40%,
+  55% {
+    transform: rotate(-76deg);
+    animation-timing-function: ease-out;
+  }
+}
+
+@keyframes kitchen-nod {
+  40%,
+  55% {
+    transform: rotate(-1.5deg) scale(1.01, 0.985);
+  }
+}
+
+@keyframes kitchen-chip {
+  0%,
+  19% {
+    opacity: 0;
+    transform: none;
+  }
+  20% {
+    opacity: 1;
+  }
+  42% {
+    transform: translate(calc(var(--far) * 0.6), -1.1rem) rotate(160deg);
+    animation-timing-function: ease-in;
+  }
+  65% {
+    opacity: 1;
+  }
+  72%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--far), 0.5rem) rotate(330deg);
+  }
+}
+
+@keyframes kitchen-squirrel {
+  0%,
+  46%,
+  86%,
+  100% {
+    transform: translateY(100%);
+  }
+  53%,
+  80% {
+    transform: translateY(12%);
+  }
+  62%,
+  70% {
+    transform: translateY(12%) rotate(-7deg);
+  }
+  66% {
+    transform: translateY(12%) rotate(7deg);
+  }
+}
+
+/* The picture looks to the right, so he comes in mirrored */
+@keyframes kitchen-carrier {
+  0%,
+  12% {
+    transform: translateX(170%) scaleX(-1);
+  }
+  35%,
+  66% {
+    transform: translateX(0) scaleX(-1);
+  }
+  68% {
+    transform: translateX(0) scaleX(1);
+  }
+  88%,
+  100% {
+    transform: translateX(170%) scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kitchen__window img {
+    transform: translateY(12%);
+  }
+
+  .kitchen__mole .kitchen__arm {
+    transform: rotate(-60deg);
+  }
+
+  .kitchen__carrier {
+    transform: scaleX(-1);
+  }
+}

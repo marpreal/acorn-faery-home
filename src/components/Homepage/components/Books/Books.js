@@ -14,6 +14,7 @@ import AcornScroll from "./components/AcornScroll";
 import BookCover from "./components/BookCover";
 import acorn from "../../../../assets/images/image18.png";
 import LittleHouse from "../LittleHouse";
+import Library from "../Burrow/Library";
 
 const BASE_URL = `${API_URL}/books`;
 
@@ -318,6 +319,8 @@ const Books = () => {
       <div className="home-corner">
         <LittleHouse house="toadstool" />
       </div>
+
+      <Library />
 
       {isFormVisible && (
         <AddBookForm

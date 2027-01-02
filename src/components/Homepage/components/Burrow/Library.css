@@ -1,0 +1,260 @@
+/* The places are parts of the picture of the room. It stands above the buttons
+   and the little house that are in the corner of the books. */
+.library {
+  bottom: 9.25rem;
+  width: clamp(9.5rem, 20vw, 16.5rem);
+  aspect-ratio: 640 / 582;
+  transform-origin: 50% 100%;
+  animation-name: library-visit;
+}
+
+.library__owl {
+  left: 50%;
+  bottom: 93%;
+  width: 15%;
+  transform-origin: 50% 100%;
+  animation: library-doze var(--visit) ease-in-out both;
+}
+
+.library__owl img + img {
+  position: absolute;
+  inset: 0;
+  animation: library-eyelids var(--visit) step-end both;
+}
+
+.library__lantern {
+  left: 57%;
+  top: 28%;
+  width: 19%;
+}
+
+.library__candle {
+  left: 19.5%;
+  top: 58%;
+  width: 13%;
+  animation-duration: 0.5s;
+}
+
+/* Hanging from the beam by his hand */
+.library__librarian {
+  left: 42%;
+  top: 23.5%;
+  width: 21%;
+  transform-origin: 18% 5%;
+  animation: library-beam var(--visit) ease-in-out both;
+}
+
+.library__librarian img {
+  transform-origin: 18% 5%;
+  animation: library-swing 1.25s ease-in-out infinite alternate;
+}
+
+/* From his arm to its place on the shelf */
+.library .library__book {
+  --to: -520%, -215%;
+
+  left: 55.5%;
+  top: 43%;
+  width: 3.9%;
+  opacity: 0;
+  animation: library-book var(--visit) both;
+}
+
+.library .library__book--second {
+  --to: -525%, -50%;
+
+  animation-delay: 4s;
+}
+
+.library .library__book--third {
+  --to: -600%, -215%;
+
+  animation-delay: 7.5s;
+}
+
+.library__frog {
+  left: 29%;
+  bottom: 25%;
+  width: 21%;
+  transform-origin: 50% 100%;
+  animation: library-study 5s ease-in-out infinite;
+}
+
+.library__floor {
+  clip-path: polygon(0 0, 84% 0, 83% 62%, 79% 82%, 76% 100%, 0 100%);
+}
+
+.library__porter {
+  left: 57%;
+  bottom: 9%;
+  width: 18%;
+  animation: library-porter var(--visit) linear both;
+}
+
+.library__porter img {
+  animation-duration: 0.42s;
+}
+
+@keyframes library-visit {
+  0% {
+    opacity: 0;
+    transform: translateY(20%) scale(0.2);
+    animation-timing-function: cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  6%,
+  94% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: ease-in;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(20%) scale(0.2);
+  }
+}
+
+/* It nods off twice, and wakes up with a start */
+@keyframes library-doze {
+  0%,
+  14%,
+  44%,
+  56%,
+  91%,
+  100% {
+    transform: none;
+  }
+  26%,
+  40% {
+    transform: rotate(11deg) translateY(3%);
+  }
+  42% {
+    transform: translateY(-14%) scale(0.94, 1.1);
+  }
+  70%,
+  86% {
+    transform: rotate(-12deg) translateY(3%);
+  }
+  88% {
+    transform: translateY(-14%) scale(0.94, 1.1);
+  }
+}
+
+@keyframes library-eyelids {
+  0%,
+  41%,
+  87% {
+    visibility: hidden;
+  }
+  20%,
+  64% {
+    visibility: visible;
+  }
+}
+
+@keyframes library-beam {
+  0%,
+  30% {
+    transform: none;
+  }
+  38%,
+  56% {
+    transform: translateX(-16%);
+  }
+  64%,
+  100% {
+    transform: translateX(6%);
+  }
+}
+
+@keyframes library-swing {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes library-book {
+  0%,
+  10% {
+    opacity: 0;
+    transform: none;
+  }
+  12% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+  18% {
+    filter: none;
+    transform: translate(var(--to));
+  }
+  /* Pushed in, only its spine can be seen */
+  21%,
+  97% {
+    filter: brightness(0.72);
+    opacity: 1;
+    transform: translate(var(--to)) scale(0.34, 0.97);
+  }
+  100% {
+    filter: brightness(0.72);
+    opacity: 0;
+    transform: translate(var(--to)) scale(0.34, 0.97);
+  }
+}
+
+@keyframes library-study {
+  0%,
+  30%,
+  100% {
+    transform: none;
+  }
+  38%,
+  52% {
+    transform: rotate(-4deg) translateY(-2%);
+  }
+  60%,
+  64% {
+    transform: none;
+  }
+  62% {
+    transform: scale(1.03, 0.95);
+  }
+  72%,
+  88% {
+    transform: rotate(4deg);
+  }
+}
+
+/* The picture looks to the right, so he comes in mirrored */
+@keyframes library-porter {
+  0%,
+  16% {
+    transform: translateX(170%) scaleX(-1);
+  }
+  42%,
+  64% {
+    transform: translateX(0) scaleX(-1);
+  }
+  66% {
+    transform: translateX(0) scaleX(1);
+  }
+  90%,
+  100% {
+    transform: translateX(170%) scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .library {
+    animation-name: burrow-fade;
+  }
+
+  .library__owl img + img {
+    visibility: hidden;
+  }
+
+  .library__porter {
+    transform: scaleX(-1);
+  }
+}

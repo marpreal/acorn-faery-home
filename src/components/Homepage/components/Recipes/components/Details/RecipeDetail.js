@@ -4,7 +4,7 @@ import axios from "axios";
 import loadingGif from "../../../../../../assets/images/image29.gif";
 import { RECIPES_URL } from "../../recipeUtils";
 import RecipeBook from "./RecipeBook";
-import MouseKitchen from "../MouseKitchen/MouseKitchen";
+import Kitchen from "../../../Burrow/Kitchen";
 import { closeRecipe } from "../../PantrySign";
 import "../../../wood.css";
 import "../../Recipes.css";
@@ -55,7 +55,7 @@ const RecipeDetail = () => {
       <RecipeBook key={recipe._id} recipe={recipe}>
         {backLink}
       </RecipeBook>
-      <MouseKitchen />
+      <Kitchen />
     </main>
   );
 };

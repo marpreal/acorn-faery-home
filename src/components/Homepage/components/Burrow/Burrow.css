@@ -1,0 +1,103 @@
+.burrow {
+  --visit: 15s;
+
+  position: fixed;
+  right: 0.5rem;
+  bottom: 0.25rem;
+  /* Below the forms */
+  z-index: 35;
+  cursor: pointer;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+  transform-origin: 70% 100%;
+  animation: burrow-visit var(--visit) both;
+}
+
+.burrow img {
+  display: block;
+  width: 100%;
+}
+
+.burrow > * {
+  position: absolute;
+}
+
+.burrow .burrow__room {
+  inset: 0;
+  height: 100%;
+}
+
+.burrow__glow {
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(255, 190, 70, 0.75), rgba(255, 140, 30, 0) 68%);
+  mix-blend-mode: screen;
+  animation: burrow-glow 0.7s ease-in-out infinite alternate;
+}
+
+/* The one who walks comes in and out behind the roots */
+.burrow__floor {
+  inset: 0;
+}
+
+.burrow__walker {
+  position: absolute;
+}
+
+.burrow__walker img {
+  transform-origin: 50% 100%;
+  animation: burrow-trot 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes burrow-visit {
+  0% {
+    transform: translateY(115%) rotate(8deg);
+    animation-timing-function: cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  7%,
+  93% {
+    transform: none;
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translateY(115%) rotate(6deg);
+  }
+}
+
+@keyframes burrow-glow {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.95;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes burrow-trot {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: translateY(-4%) rotate(3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burrow * {
+    animation: none !important;
+  }
+
+  .burrow {
+    animation-name: burrow-fade;
+  }
+}
+
+@keyframes burrow-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  8%,
+  92% {
+    opacity: 1;
+  }
+}
